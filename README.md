@@ -60,11 +60,7 @@ contemplando códigos-fonte, trabalhos, exercícios e materiais complementares.
 
     - C (Makefile)
     ```bash
-    make
-    ```
-
-    ```bash
-    ./bin/main
+    make run
     ```
 
 ## Documentação e mídias

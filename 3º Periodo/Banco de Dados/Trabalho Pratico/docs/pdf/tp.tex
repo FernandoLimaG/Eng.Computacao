@@ -12,6 +12,8 @@
 
 \newcommand{\sql}{./../../sql/}
 \newcommand{\pesquisa}{./../../sql/pesquisas/}
+\newcommand{\indice}{./../../sql/indices/}
+\newcommand{\view}{./../../sql/views/}
 \newcommand{\sectionbreak}{\clearpage}
 \setminted{
     linenos=true,
@@ -66,14 +68,20 @@
 \subsection{Pesquisas}
 \begin{enumerate}[label=\alph*)]
     \item
+        Listar os eventos de formatura, apresentando a descrição do evento, a data, o nome do curso, o nome do profissional responsável e 
+        seu tipo de profissional, ordenando os resultados pela data do evento em ordem crescente.
+        \inputminted{sql}{\pesquisa a.sql}
     \item 
         Identificar os profissionais escalados por menos de 4 horas em eventos, ordenando-os pela quantidade de horas de alocação.
         \inputminted{sql}{\pesquisa b.sql}
-    \item
+    \clearpage\item
         listar o nome dos profissionais, o evento e as horas escaladas para formaturas de cursos de Engenharia para o segundo semestre de 2026.
         \inputminted{sql}{\pesquisa c.sql}
-    \clearpage\item
-    \item 
+    \item
+        Listar o nome dos profissionais, seus respectivos cargos e os eventos nos quais estão escalados, considerando apenas profissionais dos tipos Garçom, 
+        Segurança e Fotógrafo, e que possuem escala cadastrada com quantidade de horas não nula.
+        \inputminted{sql}{\pesquisa d.sql}
+    \clearpage\item 
         Identificar a quantidade de profissionais escalados para cada evento, ordenando os eventos pela demanda de mão de obra em ordem decrescente.
         \inputminted{sql}{\pesquisa e.sql}
     \item 
@@ -90,7 +98,22 @@
 \end{enumerate}
 
 \clearpage\subsection{Índices}
+\begin{enumerate}
+    \item Índice sobre \texttt{escala.id\_evento}: Índice com maior utilização entre as pesquisas realizadas.
+        \inputminted{sql}{\indice idx_escala_evento.sql}
+    \item Índice sobre \texttt{evento.data\_evento}: Índice que pode otimizar tanto a filtragem de eventos por intervalos de datas quanto a ordenação cronológica.
+        \inputminted{sql}{\indice idx_data_evento.sql}
+\end{enumerate}
 
 \subsection{Views}
+\begin{enumerate}
+    \item View de escalas dos profissionais: Centraliza as informações referentes à alocação dos profissionais nos eventos,
+        simplificando consultas relacionadas à gestão de mão de obra.
+        \inputminted{sql}{\view escala_profissionais.sql}
+
+    \item View de custo dos cardápios: Centraliza o cálculo do custo por pessoa de cada cardápio, facilitando consultas relacionadas
+        ao planejamento financeiro e à comparação de preços.
+        \inputminted{sql}{\view custo_cardapio.sql}
+\end{enumerate}
 
 \end{document}

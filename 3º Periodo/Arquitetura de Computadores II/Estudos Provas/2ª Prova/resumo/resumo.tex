@@ -1,0 +1,1966 @@
+\documentclass[12pt,a4paper,titlepage]{article}
+
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{amsmath}
+\usepackage{verbatim}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{bytefield}
+\usepackage[portuguese]{babel}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+
+\graphicspath{ {.img/}{./../../../../../} }
+\newcommand{\sectionbreak}{\clearpage}
+\newcommand{\asm}{./code/asm/}
+
+\setminted{
+    style=default,
+    linenos=true,
+    frame=single,
+    framesep=3mm,
+    breaklines=true,
+    fontsize=\small,
+    tabsize=4,
+    numbersep=5pt,
+    autogobble=true
+}
+
+\title{Arquitetura de Computadores II\\Resumo para 2ª Prova}
+\author{
+    \includegraphics[scale=0.3]{puc}
+    \\[1.5em]
+    \\Fernando de Lima Gonçalves
+}
+\date{Belo Horizonte\\2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Arquitetura RISC-V (RV32I)}
+
+\subsection{Níveis de Abstração, ISA e Microarquitetura}
+
+A arquitetura de computadores pode ser compreendida por diferentes níveis
+de abstração:
+
+\begin{itemize}
+    \item \textbf{Alto nível:} representação do algoritmo em linguagens como C e Java.
+    \item 
+        \textbf{ISA (Instruction Set Architecture):} interface entre hardware e software. Define instruções, registradores, formatos
+        de instruções e organização da memória.
+    \item \textbf{Microarquitetura:} implementação física e lógica da ISA, incluindo Datapath e Control Path.
+    \item \textbf{RTL:} descrição do hardware por registradores e transferências de dados, utilizando linguagens como Verilog.
+\end{itemize}
+
+Uma mesma ISA pode possuir diferentes microarquiteturas. Portanto,
+processadores capazes de executar as mesmas instruções RISC-V podem
+apresentar diferentes desempenhos, custos e consumos energéticos.
+
+\begin{figure}[h]
+    \center
+    \caption{Níveis de Abstração}
+    \includegraphics[scale=0.25]{abstracao}
+    \label{fig:niveis_abstracao}
+\end{figure}
+
+\subsection{Características, Registradores e Memória}
+
+O RV32I corresponde à arquitetura base de inteiros de 32 bits do RISC-V.
+
+\begin{itemize}
+    \item Arquitetura RISC: conjunto de instruções relativamente simples
+    e formatos regulares.
+    \item Arquitetura Load/Store: apenas instruções de carga e
+    armazenamento acessam a memória de dados.
+    \item 32 registradores de 32 bits ($x_0$ a $x_{31}$).
+    \item O registrador $x_0$ possui valor constante zero.
+    \item Instruções de 32 bits na arquitetura base RV32I.
+    \item PC incrementado em 4 bytes na execução sequencial.
+    \item Memória endereçada por byte.
+    \item Organização Little-endian.
+\end{itemize}
+
+A arquitetura é modular, permitindo incorporar extensões conforme
+a necessidade:
+
+\begin{itemize}
+    \item M: multiplicação e divisão de inteiros.
+    \item A: operações atômicas.
+    \item F e D: operações de ponto flutuante.
+    \item C: instruções compactadas de 16 bits.
+\end{itemize}
+
+Uma word possui 32 bits (4 bytes), enquanto uma halfword possui
+16 bits (2 bytes).
+
+Na organização Little-endian, o byte menos significativo ocupa
+o menor endereço. Exemplo:
+
+\begin{center}
+\begin{tabular}{c|cccc}
+    Endereço & 100 & 101 & 102 & 103 \\ \hline
+    Conteúdo & 44 & 33 & 22 & 11
+\end{tabular}
+\end{center}
+
+Representação em memória da word \texttt{0x11223344}.
+
+\subsection{Formatos e Classes de Instruções}
+
+O RV32I possui seis formatos principais de instruções \textit{(op. = operações)}:
+
+\begin{itemize}
+    \item \textbf{R:} op. entre registradores (\texttt{add, sub, and, or, slt}).
+    \item \textbf{I:} op. com imediatos, cargas e saltos indiretos (\texttt{addi, lw, jalr}).
+    \item \textbf{S:} armazenamento em memória (\texttt{sw, sh, sb}).
+    \item \textbf{B:} desvios condicionais (\texttt{beq, bne, blt, bge}).
+    \item \textbf{U:} imediatos superiores (\texttt{lui, auipc}).
+    \item \textbf{J:} salto relativo ao PC (\texttt{jal}).
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Formatos de Instrução RISC-V (RV32I)}
+    \vspace{1em}
+
+    \begin{bytefield}[bitwidth=0.027\textwidth, bitheight=3em]{32}
+        \bitheader[endianness=big]{0,6,7,11,12,14,15,19,20,24,25,31} \\
+
+        \begin{rightwordgroup}{\textbf{R}}
+            \bitbox{7}{func7}
+            \bitbox{5}[bgcolor=orange!25]{rs2}
+            \bitbox{5}[bgcolor=blue!20]{rs1}
+            \bitbox{3}{func3}
+            \bitbox{5}[bgcolor=green!25]{rd}
+            \bitbox{7}[bgcolor=gray!20]{opcode}
+        \end{rightwordgroup} \\[1ex]
+
+        \begin{rightwordgroup}{\textbf{I}}
+            \bitbox{12}[bgcolor=yellow!20]{imm[11:0]}
+            \bitbox{5}[bgcolor=blue!20]{rs1}
+            \bitbox{3}{func3}
+            \bitbox{5}[bgcolor=green!25]{rd}
+            \bitbox{7}[bgcolor=gray!20]{opcode}
+        \end{rightwordgroup} \\[1ex]
+
+        \begin{rightwordgroup}{\textbf{S}}
+            \bitbox{7}[bgcolor=yellow!20]{imm[11:5]}
+            \bitbox{5}[bgcolor=orange!25]{rs2}
+            \bitbox{5}[bgcolor=blue!20]{rs1}
+            \bitbox{3}{func3}
+            \bitbox{5}[bgcolor=yellow!20]{imm[4:0]}
+            \bitbox{7}[bgcolor=gray!20]{opcode}
+        \end{rightwordgroup} \\[1ex]
+
+        \begin{rightwordgroup}{\textbf{B}}
+            \bitbox{7}[bgcolor=yellow!20]{imm[12$|$10:5]}
+            \bitbox{5}[bgcolor=orange!25]{rs2}
+            \bitbox{5}[bgcolor=blue!20]{rs1}
+            \bitbox{3}{func3}
+            \bitbox{5}[bgcolor=yellow!20]{\scriptsize imm[4:1$|$11]}
+            \bitbox{7}[bgcolor=gray!20]{opcode}
+        \end{rightwordgroup} \\[1ex]
+
+        \begin{rightwordgroup}{\textbf{U}}
+            \bitbox{20}[bgcolor=yellow!20]{imm[31:12]}
+            \bitbox{5}[bgcolor=green!25]{rd}
+            \bitbox{7}[bgcolor=gray!20]{opcode}
+        \end{rightwordgroup} \\[1ex]
+
+        \begin{rightwordgroup}{\textbf{J}}
+            \bitbox{20}[bgcolor=yellow!20]{imm[20$|$10:1$|$11$|$19:12]}
+            \bitbox{5}[bgcolor=green!25]{rd}
+            \bitbox{7}[bgcolor=gray!20]{opcode}
+        \end{rightwordgroup}
+    \end{bytefield}
+
+    \label{fig:formatos_riscv}
+\end{figure}
+
+Os principais campos de uma instrução são:
+
+\begin{itemize}
+    \item \texttt{opcode}: identifica a classe da instrução.
+    \item \texttt{funct3} e \texttt{funct7}: especificam sua operação.
+    \item \texttt{rs1} e \texttt{rs2}: registradores de origem.
+    \item \texttt{rd}: registrador de destino.
+    \item \texttt{imm}: valor imediato.
+\end{itemize}
+
+Quando presentes, os campos rs1, rs2 e rd ocupam posições fixas:
+
+\[
+    rs1=[19:15], \quad rs2=[24:20], \quad rd=[11:7]
+\]
+
+Essa regularidade permite iniciar a leitura do banco de registradores
+simultaneamente à decodificação do opcode, reduzindo a necessidade de
+multiplexadores e simplificando o estágio ID do processador.
+
+O bit 31 corresponde ao sinal dos imediatos com sinal, permitindo
+iniciar sua extensão sem aguardar a decodificação completa.
+
+A distribuição dos bits dos imediatos S, B e J favorece o
+reaproveitamento de conexões no gerador de imediato, reduzindo
+a complexidade do hardware.
+
+\begin{center}
+\begin{tabular}{c|c|c}
+    Formato & Bits do imediato & Faixa \\ \hline
+    I/S & 12 & $-2048$ a $2047$ \\
+    B & 13 & $-4096$ a $4094$ \\
+    U & 20 superiores & Deslocamento de 12 bits \\
+    J & 21 & $-2^{20}$ a $2^{20}-2$
+\end{tabular}
+\end{center}
+
+Nos formatos B e J, o bit menos significativo do imediato é
+implicitamente zero.
+
+As instruções \texttt{lb} e \texttt{lh} realizam extensão de sinal,
+enquanto \texttt{lbu} e \texttt{lhu} completam os bits superiores
+com zeros.
+
+% BYTEFIELD: Comparar a extensão de sinal de lb com a extensão
+% por zeros de lbu para o byte 0xB2.
+
+
+\subsection{Codificação e Decodificação de Instruções}
+
+\textbf{Codificação}: transformar uma instrução Assembly em sua representação binária de 32 bits.
+
+\begin{enumerate}
+    \item Identificar o formato pelo mnemônico.
+    \item Converter os registradores em números binários de 5 bits.
+    \item Identificar opcode, funct3 e funct7.
+    \item Representar o imediato em complemento de dois, se necessário.
+    \item Distribuir os campos nas respectivas posições.
+    \item Agrupar os bits de 4 em 4 para converter em hexadecimal.
+\end{enumerate}
+
+\begin{minted}{asm}
+addi sp, sp, -16
+\end{minted}
+
+Como sp corresponde a x2 e o imediato possui 12 bits:
+
+\[
+    2^{12}-16=4080=\texttt{0xFF0}
+\]
+
+\begin{center}
+\texttt{111111110000 00010 000 00010 0010011}
+
+\texttt{0xFF010113}
+\end{center}
+
+% BYTEFIELD: Representar a instrução addi acima no formato I,
+% identificando cada campo e seu valor binário.
+
+Na decodificação, realiza-se o processo inverso, começando pelos
+sete bits menos significativos (opcode).
+
+Para construir constantes de 32 bits, utilizam-se \texttt{lui}
+e \texttt{addi}. Quando o bit 11 da parte inferior é 1,
+a parte superior deve ser incrementada, devido à extensão de sinal.
+
+\begin{minted}{asm}
+lui  t0, 0x12346
+addi t0, t0, -1
+\end{minted}
+
+Resultado: \texttt{0x12345FFF}.
+
+Instruções customizadas devem utilizar opcodes reservados evitando conflitos com instruções existentes na ISA.
+
+\section{RISC-V Assembly}
+
+\subsection{Instruções, Pseudoinstruções e Diretivas}
+
+Assembly representa simbolicamente as instruções de máquina
+definidas pela ISA.
+
+As pseudoinstruções facilitam a programação, mas não correspondem
+diretamente a instruções implementadas pelo hardware. O montador
+realiza sua tradução para uma ou mais instruções reais.
+
+\begin{center}
+\begin{tabular}{l|l}
+    Pseudoinstrução & Instrução real \\ \hline
+    \texttt{mv rd, rs} & \texttt{addi rd, rs, 0} \\
+    \texttt{li rd, imm} & \texttt{addi rd, x0, imm} \\
+    \texttt{nop} & \texttt{addi x0, x0, 0} \\
+    \texttt{j L} & \texttt{jal x0, L} \\
+    \texttt{ret} & \texttt{jalr x0, 0(ra)} \\
+    \texttt{neg rd, rs} & \texttt{sub rd, x0, rs} \\
+    \texttt{beqz rs, L} & \texttt{beq rs, x0, L} \\
+    \texttt{bgt rs, rt, L} & \texttt{blt rt, rs, L}
+\end{tabular}
+\end{center}
+
+Imediatos maiores que a capacidade de \texttt{addi} podem exigir
+duas instruções na expansão de \texttt{li}.
+
+As diretivas orientam o montador e não representam instruções
+executadas pela CPU:
+
+\begin{itemize}
+    \item \texttt{.data}: seção de dados.
+    \item \texttt{.text}: seção de código.
+    \item \texttt{.word}: armazenamento de words.
+    \item \texttt{.space}: reserva de espaço em bytes.
+    \item \texttt{.asciz}: string terminada em zero.
+\end{itemize}
+
+Rótulos representam endereços simbólicos utilizados pelo montador
+para calcular deslocamentos de desvios e saltos.
+
+\clearpage\subsection{Estruturas Condicionais e de Repetição}
+Estruturas de controle são implementadas mediante desvios condicionais e saltos.
+
+\begin{listing}[h]
+    \caption{if-else asm}
+    \begin{minted}{asm}
+        bge a0, a1, else
+        addi t0, a0, 0
+        jal x0, fim
+    else:
+        addi t0, a1, 0
+    fim:
+    \end{minted}
+    \label{lst:if-else_asm}
+\end{listing}
+
+A condição do desvio geralmente corresponde ao inverso da
+condição escrita na linguagem de alto nível.
+
+Laços com teste no início executam um desvio condicional e
+um salto incondicional por iteração completa. Laços com teste
+no final podem executar apenas um desvio por iteração.
+
+\textbf{Contagem estática:} quantidade de instruções presentes
+no código.
+
+\textbf{Contagem dinâmica:} quantidade de instruções efetivamente
+executadas, considerando repetições e desvios.
+
+Para um laço com $n$ iterações e $k$ instruções executadas
+por iteração:
+
+\[
+    I_c = I_{\text{inicio}} + nk + I_{\text{fim}}
+\]
+
+Devem ser consideradas as instruções adicionais de teste,
+quando existentes, e a expansão das pseudoinstruções.
+
+A redução de instruções dentro de um laço reduz $I_c$ e,
+mantidos CPI e frequência, reduz o tempo de execução.
+
+% IMAGEM: Fluxograma comparativo entre laços com teste
+% no início e teste no final.
+
+
+\subsection{Endereçamento de Vetores e Matrizes}
+
+Como a memória é endereçada por byte e uma word ocupa 4 bytes,
+o endereço de um elemento de vetor é:
+
+\[
+    End(v[i]) = Base + 4i
+\]
+
+\begin{minted}{asm}
+slli t1, t0, 2
+add  t1, s0, t1
+lw   t2, 0(t1)
+\end{minted}
+
+Considerando t0 como índice e s0 como endereço base.
+
+Para uma matriz armazenada por linhas, com $NC$ colunas:
+
+\[
+    End(M[i][j]) = Base + 4(i \cdot NC + j)
+\]
+
+Exemplo: matriz com 3 colunas, endereço base 1000 e elemento
+$M[1][2]$:
+
+\[
+    End = 1000 + 4(1 \cdot 3 + 2) = 1020
+\]
+
+% IMAGEM: Matriz bidimensional convertida em memória linear.
+% BYTEFIELD: Vetor de words com endereços incrementados de 4 em 4.
+
+\textbf{Algoritmos:}
+
+\begin{itemize}
+    \item Soma: percorre todos os elementos e utiliza um acumulador.
+    \item Máximo: realiza $n-1$ comparações.
+    \item Busca linear: melhor caso com uma comparação e pior
+    caso com $n$ comparações.
+    \item Multiplicação de matrizes: utiliza três laços aninhados.
+\end{itemize}
+
+Na transposição:
+
+\[
+    T[j][i] = M[i][j]
+\]
+
+A transposição no próprio espaço de memória exige apenas a
+troca dos elementos acima da diagonal principal com seus
+correspondentes:
+
+\[
+    N_{\text{trocas}} = \frac{n(n-1)}{2}
+\]
+
+Na convolução completa de uma imagem $N \times N$ com uma
+máscara $K \times K$:
+
+\[
+    Dim_{\text{virtual}} = N+2(K-1)
+\]
+
+\[
+    Dim_{\text{saida}} = N+K-1
+\]
+
+Para uma imagem $3 \times 3$ e máscara $2 \times 2$,
+obtém-se uma matriz virtual $5 \times 5$ e uma saída
+$4 \times 4$.
+
+São necessárias:
+
+\[
+    4^2 \cdot 2^2 = 64
+\]
+
+multiplicações.
+
+Armazenar a máscara em registradores evita acessos repetidos
+à memória. Utilizar uma matriz virtual preenchida com zeros
+reduz a necessidade de testes de borda.
+
+% IMAGEM: Transposição de uma matriz 3x3.
+% IMAGEM: Convolução com matriz virtual 5x5 e máscara 2x2.
+
+
+\subsection{Convenção de Chamada, Funções e Pilha}
+
+A ABI estabelece convenções para utilização dos registradores
+durante chamadas de funções.
+
+\begin{center}
+\begin{tabular}{l|l}
+    Registradores & Finalidade \\ \hline
+    zero & Constante zero \\
+    ra & Endereço de retorno \\
+    sp & Ponteiro da pilha \\
+    t0--t6 & Registradores temporários \\
+    s0--s11 & Registradores preservados \\
+    a0--a7 & Argumentos \\
+    a0--a1 & Valores de retorno
+\end{tabular}
+\end{center}
+
+Os registradores temporários são preservados pelo chamador,
+quando necessário (caller-saved).
+
+Os registradores s0--s11 utilizados pela função devem ser
+preservados pela própria função (callee-saved).
+
+A pilha segue a organização LIFO e cresce em direção aos
+menores endereços. O registrador sp deve permanecer alinhado
+a 16 bytes.
+
+\begin{minted}{asm}
+func:
+    addi sp, sp, -16
+    sw   ra, 12(sp)
+    sw   s0, 8(sp)
+
+    # Corpo da funcao
+
+    lw   s0, 8(sp)
+    lw   ra, 12(sp)
+    addi sp, sp, 16
+    jalr x0, 0(ra)
+\end{minted}
+
+O prólogo reserva espaço e preserva os registradores.
+O epílogo restaura os registradores e libera a pilha.
+
+A instrução \texttt{jal} armazena $PC+4$ em rd.
+Quando rd corresponde a ra, uma nova chamada sobrescreve
+o endereço de retorno anterior.
+
+Portanto, funções que chamam outras funções precisam preservar
+ra caso necessitem do endereço original. Uma função folha
+normalmente não precisa salvá-lo.
+
+% IMAGEM: Stack Frame de 16 bytes, indicando sp, ra, s0
+% e direção de crescimento da pilha.
+
+\section{Microarquitetura e Implementação}
+
+\subsection{Lógica Combinacional e Sequencial}
+
+\begin{itemize}
+    \item\textbf{Lógica combinacional:} 
+        a saída depende exclusivamente dos valores atuais das entradas, não armazenando estado.
+        \begin{itemize}
+            \item Exemplos no RISC-V: ALU, multiplexadores, somadores, gerador de imediato e unidade de controle.
+        \end{itemize}
+
+    \item\textbf{Lógica sequencial:} 
+        possui estado interno, podendo armazenar valores entre ciclos de clock.
+
+        \begin{itemize}
+            \item Exemplos no RISC-V: PC, banco de registradores, memória de dados e registradores de pipeline.
+        \end{itemize}
+\end{itemize}
+
+No modelo estudado, a leitura do banco de registradores é
+combinacional e sua escrita é sequencial.
+
+Assim, em uma instrução como:
+
+\begin{minted}{asm}
+add t0, t0, t1
+\end{minted}
+
+a ALU utiliza o valor antigo de t0 durante o ciclo, enquanto
+o novo valor é armazenado na borda de clock seguinte.
+
+% IMAGEM: Comparação entre circuito combinacional e sequencial.
+% IMAGEM: Forma de onda demonstrando leitura e escrita
+% em um registrador.
+
+
+\subsection{Processador Monociclo}
+
+No processador monociclo, cada instrução é executada
+integralmente durante um único ciclo de clock.
+
+As operações realizadas são:
+
+\begin{enumerate}
+    \item Busca da instrução.
+    \item Decodificação e leitura dos registradores.
+    \item Execução da operação.
+    \item Acesso à memória, quando necessário.
+    \item Escrita do resultado, quando necessário.
+\end{enumerate}
+
+Essas operações constituem etapas lógicas, mas não ciclos
+independentes.
+
+Consequentemente:
+
+\[
+    CPI_{\text{monociclo}} = 1
+\]
+
+O período de clock deve ser suficiente para executar a
+instrução que percorre o caminho de maior latência.
+
+Instruções mais simples utilizam apenas parte dos recursos
+disponíveis, mas possuem o mesmo tempo de execução que
+as instruções mais complexas.
+
+% IMAGEM: Datapath completo do processador monociclo RV32I.
+
+\subsection{Datapath: Componentes e Funcionamento}
+
+O Datapath corresponde ao conjunto de componentes e conexões
+responsáveis pelo armazenamento, transporte e processamento
+dos dados.
+
+\begin{itemize}
+    \item \textbf{PC:} armazena o endereço da instrução atual.
+    \item \textbf{Instruction Memory:} fornece a instrução.
+    \item \textbf{Register File:} fornece operandos e armazena
+    resultados.
+    \item \textbf{Immediate Generator:} extrai e estende
+    os imediatos.
+    \item \textbf{ALU:} realiza operações aritméticas,
+    lógicas e comparações.
+    \item \textbf{Data Memory:} permite cargas e armazenamentos.
+    \item \textbf{Multiplexadores:} selecionam valores entre
+    diferentes entradas.
+    \item \textbf{Somadores:} calculam PC+4 e endereços
+    de destino de desvios.
+\end{itemize}
+
+O banco de registradores recebe diretamente os campos \texttt{rs1, rs2} e \texttt{rd} da instrução.
+
+O gerador de imediato reorganiza os bits conforme o formato e realiza extensão de sinal quando necessário.
+
+A posição fixa desses campos na ISA reduz a complexidade das conexões do Datapath.
+
+% IMAGEM: Datapath com destaque exclusivo para os caminhos
+% percorridos pelos dados.
+% BYTEFIELD: Relação entre os campos da instrução e as
+% entradas do Register File e Immediate Generator.
+
+
+\clearpage\subsection{Control Path: Unidades e Sinais de Controle}
+
+O Control Path corresponde à lógica responsável por coordenar o funcionamento dos componentes do Datapath.
+
+Enquanto o Datapath processa os dados, o Control Path determina quais operações devem ser realizadas.
+
+O controle é dividido em dois níveis:
+\begin{itemize}
+    \item \textbf{Control Unit:} decodifica o opcode e gera os sinais de controle principais.
+    \item \textbf{ALU Control:} combina ALUOp, funct3 e, quando necessário, funct7 para selecionar a operação da ALU.
+\end{itemize}
+
+Principais sinais:
+\begin{itemize}
+    \item \texttt{RegWrite}: habilita escrita no banco de registradores.
+    \item \texttt{ALUSrc}: seleciona registrador ou imediato como operando da ALU.
+    \item \texttt{MemRead}: habilita leitura da memória.
+    \item \texttt{MemWrite}: habilita escrita na memória.
+    \item \texttt{MemtoReg}: seleciona o resultado encaminhado ao banco.
+    \item \texttt{Branch}: indica desvio condicional.
+    \item \texttt{Jump}: indica salto.
+    \item \texttt{PCSrc}: seleciona o próximo PC.
+    \item \texttt{ALUOp}: orienta o controle da ALU.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{c|ccccccc}
+    Instr. & RegW & ALUSrc & MemR & MemW & MtoReg & Branch & ALUOp
+    \\ \hline
+    add  & 1 & 0 & 0 & 0 & 0 & 0 & 10 \\
+    addi & 1 & 1 & 0 & 0 & 0 & 0 & 10 \\
+    lw   & 1 & 1 & 1 & 0 & 1 & 0 & 00 \\
+    sw   & 0 & 1 & 0 & 1 & X & 0 & 00 \\
+    beq  & 0 & 0 & 0 & 0 & X & 1 & 01
+\end{tabular}
+\end{center}
+
+Os valores apresentados correspondem ao modelo de controle
+estudado, podendo variar conforme a implementação.
+
+O valor X (don't care) indica que o sinal não interfere
+no resultado da instrução.
+
+Por exemplo, em \texttt{sw}, MemtoReg é irrelevante,
+pois RegWrite está desativado.
+
+Sinais de habilitação de escrita precisam estar corretamente
+definidos para evitar alterações indevidas no estado.
+
+\subsection{Relação entre Datapath e Control Path:}
+enquanto o Datapath executa as operações sobre os dados, o Control Path determina quais operações devem ser realizadas, quais caminhos devem ser 
+selecionados e quais componentes podem alterar seu estado.
+
+O Control Path também recebe informações produzidas pelo Datapath, como o sinal Zero da ALU, utilizado na determinação do próximo PC em desvios condicionais.
+
+% IMAGEM: Control Unit e ALU Control conectados ao Datapath.
+% Destacar os sinais de controle com uma cor diferente.
+
+\subsection{Execução de Instruções e Caminho Crítico}
+O caminho percorrido por uma instrução depende de sua classe.
+
+\begin{itemize}
+    \item \texttt{add}: banco de registradores, ALU
+    e escrita no banco.
+    \item \texttt{addi}: banco de registradores,
+    gerador de imediato, ALU e escrita no banco.
+    \item \texttt{lw}: banco de registradores,
+    imediato, ALU, memória de dados e escrita no banco.
+    \item \texttt{sw}: banco de registradores,
+    imediato, ALU e escrita na memória.
+    \item \texttt{beq}: banco de registradores,
+    comparação e cálculo do próximo PC.
+    \item \texttt{jal}: cálculo do destino relativo ao PC
+    e armazenamento de PC+4.
+    \item \texttt{jalr}: cálculo do destino a partir de
+    rs1 e imediato, com o bit 0 zerado, e armazenamento
+    de PC+4.
+\end{itemize}
+
+No modelo estudado, a instrução \texttt{beq} utiliza a \texttt{ALU} para realizar uma subtração:
+
+\[
+    Zero = (rs1-rs2=0) \quad e \quad PCSrc = Branch \land Zero
+\]
+
+O caminho crítico corresponde ao caminho de maior atraso entre elementos de armazenamento de estado.
+
+No monociclo, normalmente corresponde ao caminho da instrução lw.
+
+Considerando as latências:
+\begin{center}
+    \begin{tabular}{l|r}
+        Componente & Latência \\ \hline
+        Memória de instruções & 250 ps \\
+        Leitura do banco & 150 ps \\
+        ALU & 200 ps \\
+        Memória de dados & 250 ps \\
+        Escrita no banco & 100 ps
+    \end{tabular}
+\end{center}
+
+Desprezando os atrasos dos multiplexadores:
+\[
+    T_{clk}=250+150+200+250+100=950\text{ ps}
+\]
+
+\[
+    f_{\max}=\frac{1}{950\cdot10^{-12}}
+    \approx 1{,}053\text{ GHz}
+\]
+
+Uma instrução add precisaria de apenas 700 ps, mas também utiliza um ciclo de 950 ps.
+
+A utilização ineficiente dos componentes motiva a divisão do processamento em múltiplos ciclos ou estágios de pipeline.
+
+\subsubsection{Consequência de sinais de controle incorretos:}
+Considere a instrução \texttt{sw ra, 12(sp)}. Caso RegWrite seja ativado incorretamente e o multiplexador selecione o resultado da ALU,
+o endereço sp+12 será escrito indevidamente em x12, pois os bits [11:7] do formato S correspondem ao imediato, e não a rd.
+
+Isso demonstra que o funcionamento correto dos componentes do Datapath não garante a execução correta da instrução caso o Control Path apresente falhas.
+
+% IMAGEM: Caminhos ativos de add, lw, sw e beq.
+% IMAGEM: Destacar o caminho crítico da instrução lw.
+
+\subsection{Implementação em Verilog e Simulação}
+Verilog é uma linguagem de descrição de hardware (HDL).
+Diferentemente de uma linguagem de programação convencional,
+descreve componentes que operam concorrentemente.
+
+Principais elementos:
+\begin{itemize}
+    \item \texttt{module}: componente de hardware.
+    \item \texttt{wire}: conexão entre componentes.
+    \item \texttt{reg}: variável atribuída proceduralmente,
+    podendo ou não representar armazenamento.
+    \item \texttt{assign}: atribuição combinacional contínua.
+    \item \texttt{always @(*)}: bloco combinacional.
+    \item \texttt{always @(posedge clk)}: bloco sequencial.
+\end{itemize}
+
+Atribuições bloqueantes (=) são normalmente utilizadas em lógica combinacional.
+
+Atribuições não bloqueantes (\texttt{<=}) são normalmente utilizadas em lógica sequencial, permitindo que as atualizações representem a amostragem simultânea dos
+flip-flops.
+
+Exemplo de implementação do PC:
+\begin{minted}{verilog}
+always @(posedge clk) begin
+    if (rst)
+        pc <= 32'b0;
+    else
+        pc <= pc_next;
+end
+\end{minted}
+
+O reset acima é síncrono, pois depende da borda do clock.
+
+Para um reset assíncrono:
+
+\begin{minted}{verilog}
+always @(posedge clk or posedge rst)
+\end{minted}
+
+Exemplo de extensão de sinal do imediato tipo I:
+
+\begin{minted}{verilog}
+assign imm = {{20{inst[31]}}, inst[31:20]};
+\end{minted}
+
+O bit de sinal é replicado 20 vezes, completando 32 bits.
+
+Em blocos combinacionais, todas as possibilidades devem
+atribuir uma saída. Caso contrário, pode ocorrer inferência
+indesejada de um latch.
+
+A implementação do RISC-V pode ser modularizada em IF,
+ID, EX, MEM e WB. Entretanto, a existência desses módulos
+não caracteriza um pipeline sem registradores intermediários.
+
+O testbench é responsável por validar o comportamento
+do hardware em simulação, não sendo sintetizado.
+
+Um testbench deve:
+
+\begin{itemize}
+    \item Instanciar o componente testado (DUT).
+    \item Gerar clock e estímulos.
+    \item Comparar resultados obtidos e esperados.
+    \item Registrar erros e formas de onda.
+\end{itemize}
+
+Para simular um processador em C ou Java, deve-se calcular
+primeiramente a lógica combinacional utilizando o estado
+atual e, somente ao final do ciclo, atualizar o estado.
+
+Essa separação reproduz o comportamento das atribuições
+não bloqueantes em Verilog.
+
+% IMAGEM: Hierarquia dos módulos Verilog do processador.
+% IMAGEM: Formas de onda de clock, reset, PC e escrita.
+% BYTEFIELD: Concatenação e replicação dos bits
+% no Immediate Generator.
+
+\section{Pipeline}
+
+\subsection{Funcionamento e Estágios do Pipeline}
+
+O pipeline divide o processamento de uma instrução
+em estágios separados por registradores intermediários,
+permitindo a execução simultânea de diferentes instruções.
+
+O pipeline clássico RISC-V possui cinco estágios:
+
+\begin{enumerate}
+    \item \textbf{IF (Instruction Fetch):} busca da
+    instrução e cálculo de PC+4.
+    \item \textbf{ID (Instruction Decode):} decodificação,
+    leitura dos registradores e geração do imediato.
+    \item \textbf{EX (Execution):} operações da ALU,
+    cálculo de endereços e comparação de desvios.
+    \item \textbf{MEM (Memory Access):} acesso à
+    memória de dados.
+    \item \textbf{WB (Write Back):} escrita do
+    resultado no banco de registradores.
+\end{enumerate}
+
+Os registradores intermediários são \texttt{IF/ID}, \texttt{ID/EX}, \texttt{EX/MEM} e \texttt{MEM/WB} e transportam dados e sinais de controle
+entre os estágios, incluindo o registrador de destino \texttt{rd}.
+
+Os sinais são gerados em \texttt{ID} e utilizados nos respectivos estágios:
+
+\begin{itemize}
+    \item \texttt{EX}: \texttt{ALUSrc} e controle da \texttt{ALU}.
+    \item \texttt{MEM}: \texttt{MemRead} e \texttt{MemWrite}.
+    \item \texttt{WB}: \texttt{RegWrite} e \texttt{MemtoReg}.
+\end{itemize}
+
+O transporte de \texttt{rd} e dos sinais de controle garante que
+cada operação seja realizada sobre a instrução correta.
+
+% IMAGEM: Datapath RISC-V com pipeline de cinco estágios.
+% Destacar os quatro registradores intermediários.
+% IMAGEM: Diagrama temporal com três instruções
+% executadas simultaneamente.
+
+
+\subsection{Hazards e Mecanismos de Resolução}
+
+Hazards são conflitos que impedem a execução normal de instruções em um pipeline e podem ser agrupados em:
+
+\begin{itemize}
+    \item \textbf{Hazard Estrutural}
+    \item \textbf{Hazard de Dados}
+    \item \textbf{Hazard de Controle}
+\end{itemize}
+
+\subsubsection{Hazard Estrutural}
+Ocorre quando duas instruções necessitam simultaneamente do mesmo recurso como, \texttt{IF} buscando uma instrução e \texttt{MEM} acessando 
+dados em uma memória compartilhada. Como solução deve se separar as memórias ou caches de instruções e dados.
+
+\subsubsection{Hazard de Dados}
+Ocorre quando uma instrução necessita de um resultado ainda não disponibilizado pela instrução anterior.
+
+\begin{minted}{asm}
+add t0, t1, t2
+sub t3, t0, t4
+\end{minted}
+
+\sloppy O mecanismo de \textbf{\textit{forwarding}} encaminha diretamente o resultado de \texttt{EX/MEM} ou \texttt{MEM/WB} para as entradas da ALU,
+sem esperar pela escrita no banco de registradores.
+
+\paragraph{Caso especial - \textit{Load-use hazard:}}
+
+\begin{minted}{asm}
+lw  t0, 0(a0)
+add t1, t0, t2
+\end{minted}
+
+\begin{enumerate}
+    \item O dado de \texttt{lw} estará disponível somente ao final de \texttt{MEM}. A instrução \texttt{add} necessita desse dado em \texttt{EX}.
+    \item Mesmo com \textit{\textbf{forwarding}}, é necessário inserir uma bolha de um ciclo no pipeline clássico estudado.
+    \item A unidade de detecção congela \texttt{PC} e \texttt{IF/ID} e insere sinais de controle zerados em \texttt{ID/EX}.
+    \item O compilador pode evitar essa bolha posicionando uma instrução independente entre \texttt{lw} e \texttt{add}.
+\end{enumerate}
+
+\clearpage\subsubsection{Hazard de Controle}
+Ocorre quando o próximo PC depende de um desvio ainda não resolvido e seus mecanismos de resolução são:
+
+\begin{itemize}
+    \item \textbf{Stall:} suspende temporariamente o avanço.
+    \item \textbf{Bubble:} introduz uma operação sem efeito.
+    \item \textbf{Flush:} descarta instruções buscadas incorretamente.
+    \item \textbf{Branch Prediction:} prevê o resultado do desvio.
+\end{itemize}
+
+Uma predição incorreta aumenta o número de ciclos necessários e, consequentemente, o CPI.
+
+% IMAGEM: Forwarding de EX/MEM para a ALU.
+% IMAGEM: Diagrama temporal de load-use com uma bolha.
+% IMAGEM: Flush das instruções após um desvio mal previsto.
+
+
+\subsection{Latência, Vazão e Desempenho}
+
+\textbf{Latência:} tempo necessário para concluir uma
+instrução individual.
+
+\textbf{Vazão (Throughput):} quantidade de instruções
+concluídas por unidade de tempo.
+
+O pipeline aumenta a vazão, não necessariamente
+reduzindo a latência individual.
+
+Para $n$ instruções e $k$ estágios, sem hazards:
+
+\[
+    C_{\text{pipeline}}=k+n-1
+\]
+
+O período de clock é determinado pelo estágio mais lento:
+
+\[
+    T_p=\max(t_1,t_2,\ldots,t_k)+t_{reg}
+\]
+
+O tempo total de execução é:
+
+\[
+    T_{\text{pipeline}}=(k+n-1)T_p
+\]
+
+Considerando estágios com latências de 200, 100, 200,
+200 e 100 ps, desprezando o atraso dos registradores:
+
+\[
+    T_{\text{mono}}=800\text{ ps}
+\]
+
+\[
+    T_p=200\text{ ps}
+\]
+
+Para 100 instruções:
+
+\[
+    T_{\text{mono,total}}=100\cdot800
+    =80000\text{ ps}=80\text{ ns}
+\]
+
+\[
+    T_{\text{pipeline}}=(5+100-1)\cdot200
+    =20800\text{ ps}=20{,}8\text{ ns}
+\]
+
+\[
+    Speedup=\frac{80}{20{,}8}\approx3{,}85
+\]
+
+O ganho ideal aproxima-se do número de estágios quando
+estes são equilibrados e o número de instruções é elevado.
+
+Considerando hazards:
+
+\[
+    CPI \approx 1+
+    F_{lu}P_{lu}+
+    F_bE_bP_b
+\]
+
+Onde:
+
+\begin{itemize}
+    \item $F_{lu}$: fração de instruções com load-use.
+    \item $P_{lu}$: penalidade de load-use.
+    \item $F_b$: fração de instruções de desvio.
+    \item $E_b$: taxa de erro de predição.
+    \item $P_b$: penalidade de erro de predição.
+\end{itemize}
+
+Exemplo: 20\% das instruções são loads, metade possui
+dependência imediata; 15\% são desvios, com taxa de erro
+de 20\% e penalidade de dois ciclos.
+
+\[
+    CPI=1+(0{,}20\cdot0{,}50\cdot1)
+    +(0{,}15\cdot0{,}20\cdot2)
+\]
+
+\[
+    CPI=1+0{,}10+0{,}06=1{,}16
+\]
+
+Pipelines mais profundos podem aumentar a frequência,
+mas também aumentar as penalidades dos hazards.
+
+Portanto, aumentar a frequência não garante maior
+desempenho, pois o CPI também pode aumentar.
+
+% IMAGEM: Comparação temporal monociclo versus pipeline.
+
+\section{Avaliação de Desempenho}
+
+\subsection{Clock, Instruct.Count, CPI e Tempo de Execução}
+
+O desempenho de um processador é inversamente proporcional
+ao tempo necessário para executar determinada tarefa.
+
+\[
+    D=\frac{1}{T}
+\]
+
+A equação fundamental de desempenho é:
+
+\[
+    \boxed{T_{CPU}=I_c\cdot CPI\cdot T_{clk}
+    =\frac{I_c\cdot CPI}{f}}
+\]
+
+Onde:
+
+\begin{itemize}
+    \item $I_c$: quantidade dinâmica de instruções executadas.
+    \item $CPI$: quantidade média de ciclos por instrução.
+    \item $f$: frequência de clock.
+    \item $T_{clk}$: período de clock.
+\end{itemize}
+
+Relações fundamentais:
+
+\[
+    T_{clk}=\frac{1}{f}
+\]
+
+\[
+    C_{\text{total}}=I_c\cdot CPI
+\]
+
+\[
+    CPI=\frac{C_{\text{total}}}{I_c}
+    \qquad
+    IPC=\frac{1}{CPI}
+\]
+
+Conversões:
+
+\begin{align*}
+    1\text{ GHz} &= 10^9\text{ Hz} \\
+    1\text{ MHz} &= 10^6\text{ Hz} \\
+    1\text{ ms} &= 10^{-3}\text{ s} \\
+    1\text{ }\mu\text{s} &= 10^{-6}\text{ s} \\
+    1\text{ ns} &= 10^{-9}\text{ s} \\
+    1\text{ ps} &= 10^{-12}\text{ s}
+\end{align*}
+
+O CPI médio é calculado por uma média ponderada:
+
+\[
+    CPI_{\text{medio}}=\sum_{i=1}^{n}F_i\cdot CPI_i
+\]
+
+Onde $F_i$ corresponde à fração de instruções da classe i.
+
+Exemplo: 50\% de instruções ALU com CPI 1, 30\%
+de memória com CPI 2 e 20\% de desvios com CPI 3.
+
+\[
+    CPI=0{,}5\cdot1+0{,}3\cdot2+0{,}2\cdot3=1{,}7
+\]
+
+Considerando $10^9$ instruções e frequência de 2 GHz:
+
+\[
+    T=\frac{10^9\cdot1{,}7}{2\cdot10^9}
+    =0{,}85\text{ s}
+\]
+
+Os três fatores da equação dependem de diferentes
+níveis de abstração:
+
+\begin{itemize}
+    \item $I_c$: algoritmo, compilador e ISA.
+    \item $CPI$: microarquitetura, pipeline, cache
+    e composição das instruções.
+    \item $f$: caminho crítico e tecnologia de fabricação.
+\end{itemize}
+
+Assim, a análise de desempenho deve considerar os
+três fatores simultaneamente.
+
+
+\subsection{Speedup, MIPS e Lei de Amdahl}
+
+O Speedup representa o ganho relativo de desempenho
+entre duas implementações.
+
+\[
+    \boxed{S=\frac{T_{\text{antes}}}{T_{\text{depois}}}}
+\]
+
+Se um programa inicialmente executado em 10 segundos
+passa a executar em 4 segundos:
+
+\[
+    S=\frac{10}{4}=2{,}5
+\]
+
+Portanto, o desempenho aumentou 2,5 vezes, enquanto
+o tempo de execução foi reduzido em 60\%.
+
+MIPS representa milhões de instruções executadas
+por segundo:
+
+\[
+    MIPS=\frac{I_c}{T\cdot10^6}
+    =\frac{f}{CPI\cdot10^6}
+\]
+
+Para frequência de 2 GHz e CPI de 1,7:
+
+\[
+    MIPS=\frac{2\cdot10^9}{1{,}7\cdot10^6}
+    \approx1176{,}47
+\]
+
+MIPS não é uma medida confiável para comparação entre
+ISAs diferentes, pois uma mesma tarefa pode exigir
+quantidades diferentes de instruções.
+
+A Lei de Amdahl determina o ganho global obtido
+ao otimizar apenas parte de um sistema.
+
+\[
+    \boxed{S=\frac{1}{(1-F)+\frac{F}{k}}}
+\]
+
+Onde F é a fração do tempo original afetada pela
+melhoria e k é o fator de aceleração dessa fração.
+
+Exemplo: otimização de 80\% do tempo de execução,
+tornando essa parte quatro vezes mais rápida:
+
+\[
+    S=\frac{1}{(1-0{,}8)+\frac{0{,}8}{4}}
+    =\frac{1}{0{,}4}=2{,}5
+\]
+
+O limite máximo de aceleração é:
+
+\[
+    S_{\max}=\frac{1}{1-F}
+\]
+
+Nesse exemplo, mesmo com aceleração infinita
+da parte melhorada, o ganho máximo seria 5.
+
+Portanto, devem ser priorizadas as otimizações
+das operações que dominam o tempo de execução.
+
+% IMAGEM: Gráfico da Lei de Amdahl demonstrando
+% o limite de aceleração para diferentes valores de F.
+
+
+\subsection{Benchmarks, SPEC e Normalização}
+
+Benchmarks são programas representativos utilizados
+para avaliar e comparar o desempenho de sistemas.
+
+O SPEC utiliza tempos de referência para normalizar
+os resultados de diferentes programas.
+
+\[
+    r_i=\frac{T_{\text{ref},i}}{T_i}
+\]
+
+A pontuação final é calculada utilizando a
+média geométrica das razões:
+
+\[
+    SPEC=\sqrt[n]{\prod_{i=1}^{n}r_i}
+\]
+
+Exemplo:
+
+\begin{align*}
+    SPEC_A&=\sqrt{4\cdot9}=6 \\
+    SPEC_B&=\sqrt{1\cdot25}=5
+\end{align*}
+
+Portanto, A apresenta melhor resultado.
+
+A média geométrica é adequada para razões normalizadas,
+pois a comparação relativa permanece independente
+da escolha da máquina de referência.
+
+A média aritmética pode produzir classificações
+diferentes conforme a normalização utilizada.
+
+
+\subsection{Medição Experimental e Contadores de Hardware}
+
+O tempo de CPU corresponde ao tempo de processamento
+consumido pelo processo.
+
+O tempo de parede corresponde ao tempo real transcorrido,
+incluindo esperas.
+
+Principais funções de medição em C:
+
+\begin{itemize}
+    \item \texttt{time()}: resolução de segundos.
+    \item \texttt{clock()}: tempo de CPU do processo.
+    \item \texttt{gettimeofday()}: tempo de parede
+    com unidade de microssegundos.
+    \item \texttt{clock\_gettime(CLOCK\_MONOTONIC)}:
+    tempo transcorrido com unidade nominal de
+    nanossegundos e relógio monotônico.
+\end{itemize}
+
+A resolução nominal corresponde à unidade apresentada
+pela função, enquanto a resolução efetiva corresponde
+ao menor intervalo efetivamente distinguível.
+
+O custo da medição corresponde ao tempo consumido
+pela própria chamada da função.
+
+Para operações muito rápidas, recomenda-se realizar
+múltiplas execuções dentro do intervalo medido:
+
+\[
+    T_{\text{medio}}=\frac{T_{\text{medido}}}{N}
+\]
+
+O perf permite obter contadores de desempenho:
+
+\begin{verbatim}
+perf stat -e instructions,cycles,branches,\
+branch-misses,cache-references,cache-misses ./programa
+\end{verbatim}
+
+A partir desses valores:
+
+\[
+    CPI=\frac{\text{cycles}}{\text{instructions}}
+\]
+
+\[
+    IPC=\frac{\text{instructions}}{\text{cycles}}
+\]
+
+\[
+    Taxa_{\text{branch}}=
+    \frac{\text{branch-misses}}{\text{branches}}\cdot100
+\]
+
+\[
+    Taxa_{\text{cache}}=
+    \frac{\text{cache-misses}}{\text{cache-references}}
+    \cdot100
+\]
+
+Exemplo: $3\cdot10^9$ ciclos e $2\cdot10^9$ instruções:
+
+\[
+    CPI=\frac{3}{2}=1{,}5
+    \qquad
+    IPC=\frac{2}{3}\approx0{,}67
+\]
+
+Boas práticas de medição:
+
+\begin{itemize}
+    \item Utilizar as mesmas entradas.
+    \item Repetir as medições.
+    \item Calcular média e desvio padrão.
+    \item Separar leitura de arquivos do algoritmo medido.
+    \item Registrar hardware, compilador e otimizações.
+    \item Considerar o aquecimento de linguagens com JIT.
+\end{itemize}
+
+O compilador pode reduzir $I_c$ mediante otimizações.
+O forwarding e a predição de desvios podem reduzir o CPI.
+Alterações no caminho crítico podem aumentar a frequência.
+
+Essas melhorias devem ser analisadas conjuntamente
+pela equação fundamental de desempenho.
+
+% IMAGEM: Relação entre algoritmo, compilador, ISA,
+% microarquitetura e os fatores Ic, CPI e frequência.
+
+\section{Microprocessadores e Microcontroladores}
+
+\subsection{Características e Organização Arquitetural}
+
+Microprocessadores são destinados principalmente
+ao processamento de propósito geral, priorizando
+desempenho e flexibilidade.
+
+Microcontroladores integram CPU, memória e periféricos
+em um único circuito integrado, priorizando custo,
+consumo energético, tamanho e previsibilidade.
+
+A largura de dados representa o tamanho natural
+dos registradores e das operações da ALU, não
+necessariamente a largura dos endereços de memória.
+
+Um processador de 8 bits pode operar sobre valores
+de 32 bits utilizando múltiplas instruções e
+propagação do carry, como add e adc na arquitetura AVR.
+
+Quanto à organização da memória:
+
+\begin{itemize}
+    \item \textbf{Von Neumann:} instruções e dados
+    compartilham memória e caminho de acesso.
+    \item \textbf{Harvard:} instruções e dados possuem
+    memórias e barramentos separados.
+    \item \textbf{Harvard modificada:} separação dos
+    caminhos de instruções e dados em determinados
+    níveis da hierarquia, como caches L1.
+\end{itemize}
+
+A separação entre instruções e dados permite
+que a busca de uma instrução ocorra simultaneamente
+ao acesso de dados.
+
+Essa característica relaciona-se diretamente
+à resolução de hazards estruturais no pipeline
+RISC-V, evitando conflitos entre IF e MEM.
+
+% IMAGEM: Arquitetura Von Neumann versus Harvard.
+% IMAGEM: Microprocessador com componentes externos
+% versus microcontrolador com componentes integrados.
+
+
+\subsection{Memórias, Periféricos e Dispositivos}
+
+Principais componentes de um microcontrolador:
+
+\begin{itemize}
+    \item \textbf{Flash:} armazenamento não volátil
+    do programa.
+    \item \textbf{SRAM:} armazenamento volátil
+    de variáveis e pilha.
+    \item \textbf{EEPROM:} armazenamento não volátil
+    de configurações.
+    \item \textbf{GPIO:} entrada e saída digital.
+    \item \textbf{ADC:} conversão analógico-digital.
+    \item \textbf{PWM:} geração de pulsos para controle.
+    \item \textbf{Timers:} temporização de operações.
+    \item \textbf{UART, SPI, I2C e CAN:} comunicação.
+    \item \textbf{Interrupções:} tratamento de eventos.
+    \item \textbf{Watchdog:} recuperação de travamentos.
+\end{itemize}
+
+Dispositivos estudados:
+
+\begin{center}
+\small
+\begin{tabular}{l|c|c|c}
+    Dispositivo & Bits & Clock & Flash \\ \hline
+    ATtiny85 & 8 & 20 MHz & 8 KB \\
+    ATmega2560 & 8 & 16 MHz & 256 KB \\
+    STM32F103C8 & 32 & 72 MHz & 64 KB \\
+    PIC32MX & 32 & 80 MHz & Até 512 KB \\
+    ESP8266 & 32 & 160 MHz & Externa \\
+    ESP32 & 32 & 240 MHz & Externa
+\end{tabular}
+\end{center}
+
+Valores de referência dos dispositivos apresentados
+no roteiro.
+
+Microcontroladores AVR utilizam arquitetura Harvard,
+permitindo a sobreposição da busca e da execução
+de instruções.
+
+Dispositivos como ESP8266 e ESP32 possuem recursos
+de comunicação sem fio, sendo adequados para
+aplicações IoT.
+
+% IMAGEM: Diagrama de blocos de um microcontrolador,
+% incluindo CPU, memórias, barramentos e periféricos.
+
+
+\subsection{Evolução, Desempenho e Critérios de Aplicação}
+
+A evolução dos processadores caracteriza-se pelo
+aumento da frequência, integração de componentes,
+paralelismo e eficiência energética.
+
+\begin{itemize}
+    \item \textbf{SAP-1:} arquitetura didática,
+    8 bits de dados, 4 bits de endereço e
+    conjunto reduzido de instruções.
+    \item \textbf{Intel 8080:} processador CISC
+    de 8 bits, endereçamento de 16 bits.
+    \item \textbf{Intel 8088:} arquitetura interna
+    de 16 bits, barramento externo de 8 bits
+    e endereçamento de 20 bits.
+    \item \textbf{Processadores modernos:} pipelines,
+    caches, execução superescalar e múltiplos núcleos.
+\end{itemize}
+
+A capacidade de memória endereçável por byte é
+determinada pela largura dos endereços:
+
+\[
+    M=2^n\text{ bytes}
+\]
+
+Para o Intel 8080:
+
+\[
+    2^{16}=65536\text{ bytes}=64\text{ KiB}
+\]
+
+Para o Intel 8088:
+
+\[
+    2^{20}=1048576\text{ bytes}=1\text{ MiB}
+\]
+
+A escolha de um microcontrolador deve considerar
+os requisitos da aplicação, incluindo periféricos,
+memória, capacidade de processamento, consumo,
+custo e restrições temporais.
+
+Em sistemas de tempo real, a previsibilidade
+pode ser mais importante que a velocidade média.
+
+Exemplo: um microcontrolador operando a 16 MHz
+possui, durante 1 ms:
+
+\[
+    C=16\cdot10^6\cdot10^{-3}=16000
+\]
+
+ciclos disponíveis para executar uma tarefa.
+
+O consumo energético pode ser analisado por:
+
+\[
+    E=P\cdot T
+\]
+
+Um processador mais rápido pode concluir determinada
+tarefa em menos tempo e retornar antecipadamente
+ao estado de baixo consumo (race to sleep).
+
+A arquitetura RISC-V permite implementar núcleos
+simples com RV32I ou núcleos de maior complexidade
+com extensões adicionais.
+
+A modularidade da ISA permite adaptar o hardware
+aos requisitos da aplicação sem implementar
+recursos desnecessários.
+
+A mesma ISA pode ser implementada por diferentes
+microarquiteturas, desde processadores monociclo
+até processadores com pipelines e execução
+superescalar.
+
+% IMAGEM: Evolução arquitetural SAP-1, 8080, 8088
+% e processadores contemporâneos.
+% IMAGEM: Comparação entre núcleo RV32I mínimo e núcleo
+% RISC-V com extensões e pipeline.
+
+\section{Relacionamentos Importantes}
+
+\subsection{ISA, Datapath e Control Path}
+
+% Questões E1 e E2
+
+A organização dos formatos de instrução RISC-V possui
+consequências diretas na implementação da microarquitetura.
+
+\begin{itemize}
+    \item A posição fixa de rs1, rs2 e rd permite conectar
+    diretamente os campos da instrução ao Register File,
+    reduzindo a necessidade de multiplexadores.
+
+    \item A leitura dos registradores pode ocorrer
+    paralelamente à decodificação do opcode pela
+    Control Unit.
+
+    \item O posicionamento do sinal do imediato no
+    bit 31 permite iniciar a extensão de sinal antes
+    da decodificação completa da instrução.
+
+    \item A distribuição dos bits dos imediatos permite
+    reaproveitar conexões entre os diferentes formatos,
+    simplificando o Immediate Generator.
+\end{itemize}
+
+Essas decisões da ISA reduzem a complexidade do Datapath,
+simplificam o Control Path e podem reduzir a latência
+do estágio ID do pipeline.
+
+Caso ID seja o estágio limitante, sua otimização permite
+reduzir o período de clock e aumentar a frequência máxima.
+
+O custo dessas decisões é uma codificação menos intuitiva
+para humanos, compensada pela simplificação do hardware.
+
+
+\subsection{Assembly, Memória e Desempenho}
+
+% Questões E3 e E4
+
+A instrução jal armazena PC+4 no registrador de destino.
+Quando utilizada em chamadas de funções, esse registrador
+normalmente corresponde a ra.
+
+Uma chamada interna sobrescreve o endereço de retorno
+anterior. Portanto, o prólogo deve preservar ra na pilha
+quando necessário, enquanto o epílogo deve restaurá-lo.
+
+A ausência desse procedimento pode fazer com que ret
+retorne ao endereço incorreto.
+
+Além disso, os registradores s utilizados pela função
+devem ser preservados conforme a ABI.
+
+A escolha do algoritmo também influencia diretamente
+a quantidade de instruções executadas e os acessos
+à memória.
+
+Na transposição de uma matriz quadrada no próprio
+espaço de memória:
+
+\[
+    N_{\text{trocas}}=\frac{n(n-1)}{2}
+\]
+
+Enquanto a transposição para uma matriz nova exige
+$n^2$ cópias e espaço adicional de memória.
+
+A escolha do algoritmo influencia:
+
+\begin{itemize}
+    \item Instruction Count ($I_c$).
+    \item Quantidade de instruções lw e sw.
+    \item Utilização dos registradores.
+    \item Utilização da memória.
+    \item Tempo de execução.
+\end{itemize}
+
+
+\subsection{Datapath, Control Path e Verilog}
+
+% Questões E5, E6, E7 e E8
+
+Os componentes do Datapath podem apresentar comportamento
+combinacional ou sequencial.
+
+A ALU, os multiplexadores, o gerador de imediato e as
+unidades de controle são circuitos combinacionais.
+
+O PC e os elementos responsáveis por armazenar estado
+possuem comportamento sequencial.
+
+Em uma instrução como:
+
+\begin{minted}{asm}
+add t0, t0, t1
+\end{minted}
+
+a leitura combinacional fornece o valor antigo de t0,
+enquanto a escrita sequencial armazena o novo valor
+somente na borda do clock.
+
+Em Verilog, esse comportamento é representado por:
+
+\begin{itemize}
+    \item Lógica combinacional: assign ou always @(*),
+    normalmente com atribuições bloqueantes.
+    \item Lógica sequencial: always @(posedge clk),
+    normalmente com atribuições não bloqueantes.
+\end{itemize}
+
+Ao simular o processador em uma linguagem sequencial,
+como C ou Java, deve-se calcular os resultados utilizando
+o estado atual e atualizar os elementos de armazenamento
+somente ao final do ciclo.
+
+Os sinais de controle classificados como don't care (X)
+não influenciam o resultado da instrução quando o
+caminho correspondente não é utilizado.
+
+Por exemplo, MemtoReg é irrelevante durante sw,
+pois RegWrite está desativado.
+
+Entretanto, um erro em RegWrite pode transformar
+um caminho anteriormente irrelevante em uma escrita
+indevida no banco de registradores.
+
+
+\subsection{Verilog, Simulação e Validação}
+
+% Questões E9 e E10
+
+O comportamento observado em uma forma de onda deve
+ser interpretado considerando simultaneamente a ISA,
+o programa Assembly e a microarquitetura.
+
+Caso o PC apresente a sequência:
+
+\[
+    0 \rightarrow 4 \rightarrow 8 \rightarrow 0
+\]
+
+deve-se verificar:
+
+\begin{itemize}
+    \item A instrução armazenada no endereço 8 da ROM.
+    \item Os sinais Branch, Jump e PCSrc.
+    \item O imediato gerado.
+    \item O resultado da comparação da ALU.
+    \item O comportamento do reset.
+\end{itemize}
+
+A sequência pode representar um laço válido ou
+uma falha na implementação do processador.
+
+Um testbench que apenas exibe resultados não garante
+a correção do hardware.
+
+A validação exige comparar os resultados obtidos
+com os resultados esperados, considerando as
+especificações da ISA e as tabelas de controle.
+
+Para testar a Control Unit, devem ser fornecidos
+diferentes opcodes e comparados os sinais produzidos
+com os valores esperados.
+
+
+\subsection{Monociclo, Pipeline e Desempenho}
+
+% Questões E5, E11 e E13
+
+No monociclo, todas as instruções possuem o mesmo
+período de clock, determinado pelo caminho crítico.
+
+Entretanto, diferentes instruções utilizam diferentes
+componentes do Datapath:
+
+\begin{itemize}
+    \item add não utiliza a memória de dados.
+    \item sw não utiliza a escrita no Register File.
+    \item beq não utiliza a memória de dados nem
+    a escrita no Register File.
+\end{itemize}
+
+Essa ociosidade motiva a implementação do pipeline,
+permitindo que diferentes componentes sejam utilizados
+simultaneamente por diferentes instruções.
+
+A transformação do monociclo em pipeline exige:
+
+\begin{itemize}
+    \item Registradores intermediários entre os estágios.
+    \item Propagação dos dados e sinais de controle.
+    \item Propagação do registrador de destino rd.
+    \item Mecanismos de detecção e resolução de hazards.
+\end{itemize}
+
+Os sinais de controle devem acompanhar suas respectivas
+instruções, garantindo que RegWrite, MemWrite e os
+demais sinais sejam utilizados no estágio correto.
+
+O aumento da profundidade do pipeline pode reduzir
+o período de clock, mas aumentar as penalidades
+associadas aos hazards.
+
+Consequentemente, uma frequência maior pode ser
+acompanhada de um CPI maior.
+
+\[
+    T_{CPU}=\frac{I_c \cdot CPI}{f}
+\]
+
+Portanto, aumentar a frequência não garante,
+isoladamente, maior desempenho.
+
+
+\subsection{Hazards, Compilador e Desempenho}
+
+% Questões E12 e E16
+
+A sequência:
+
+\begin{minted}{asm}
+lw  t2, 0(t0)
+add a0, a0, t2
+addi t0, t0, 4
+\end{minted}
+
+apresenta um Load-use Hazard, pois add depende
+imediatamente do resultado de lw.
+
+O resultado da carga somente estará disponível
+ao final de MEM, exigindo Stall e Forwarding
+no pipeline clássico de cinco estágios.
+
+O compilador pode reorganizar instruções independentes:
+
+\begin{minted}{asm}
+lw  t2, 0(t0)
+addi t0, t0, 4
+add a0, a0, t2
+\end{minted}
+
+Essa reorganização preserva o resultado do programa
+e elimina a necessidade da bolha.
+
+Nesse caso:
+
+\begin{itemize}
+    \item $I_c$ permanece constante.
+    \item A quantidade de ciclos diminui.
+    \item O CPI diminui.
+    \item O tempo de execução diminui.
+\end{itemize}
+
+Portanto, programas com a mesma quantidade de
+instruções podem apresentar diferentes desempenhos.
+
+Outros fatores incluem a predição de desvios,
+alinhamento na cache de instruções, faltas na cache
+e variações na frequência.
+
+% IMAGEM: Diagrama temporal das duas sequências,
+% comparando a quantidade de ciclos com e sem Stall.
+
+
+\subsection{Linguagens, Compiladores e Avaliação de Desempenho}
+
+% Questões E14, E15, E17 e E22
+
+A equação fundamental de desempenho relaciona
+diferentes níveis de abstração:
+
+\[
+    T_{CPU}=\frac{I_c \cdot CPI}{f}
+\]
+
+\begin{itemize}
+    \item Algoritmo, linguagem, compilador e ISA
+    influenciam $I_c$.
+
+    \item Pipeline, memória, cache e hazards
+    influenciam CPI.
+
+    \item Caminho crítico e tecnologia de fabricação
+    influenciam a frequência.
+\end{itemize}
+
+Linguagens interpretadas podem exigir uma quantidade
+maior de instruções de máquina para realizar
+determinada operação.
+
+No Java, a compilação JIT pode reduzir essa quantidade
+após repetidas execuções, tornando necessária
+uma etapa de aquecimento (warm-up).
+
+Ao medir um programa completo, operações como leitura
+de arquivos podem dominar o tempo de execução,
+ocultando diferenças entre algoritmos.
+
+A Lei de Amdahl explica essa limitação:
+
+\[
+    S=\frac{1}{(1-F)+\frac{F}{k}}
+\]
+
+Portanto, deve-se isolar a região de interesse,
+utilizar instrumentos com resolução adequada
+e repetir as medições.
+
+Na comparação entre máquinas, benchmarks normalizados
+devem utilizar a média geométrica das razões:
+
+\[
+    GM=\sqrt[n]{\prod_{i=1}^{n}r_i}
+\]
+
+Essa média preserva a comparação relativa entre
+máquinas independentemente da referência escolhida.
+
+Aumentar exclusivamente a frequência reduz o tempo
+de execução quando os demais fatores permanecem
+constantes. Entretanto, alterações na microarquitetura
+podem modificar o CPI e comprometer esse ganho.
+
+
+\subsection{Organização da Memória e Hazards Estruturais}
+
+% Questão E18
+
+Na arquitetura Von Neumann, instruções e dados
+compartilham o caminho de acesso à memória.
+
+Em um pipeline RISC-V, isso pode provocar disputa
+entre os estágios IF e MEM:
+
+\begin{itemize}
+    \item IF necessita buscar uma instrução.
+    \item MEM necessita acessar um dado.
+\end{itemize}
+
+Essa disputa caracteriza um Hazard Estrutural.
+
+A arquitetura Harvard utiliza caminhos separados
+para instruções e dados, permitindo que ambos
+os acessos ocorram simultaneamente.
+
+Processadores modernos aplicam esse conceito
+por meio da separação das caches L1 de instruções
+e dados (Harvard modificada).
+
+Assim, uma decisão de organização da memória
+influencia diretamente o funcionamento do pipeline,
+o CPI e o desempenho.
+
+
+\subsection{ISA, Microcontroladores e Eficiência Energética}
+
+% Questões E19, E20 e E23
+
+A evolução dos processadores envolve o aumento
+da integração, do paralelismo e da capacidade
+de processamento.
+
+Enquanto o SAP-1 possui uma estrutura didática
+simples e o Intel 8080 possui recursos limitados
+pela tecnologia de sua época, processadores atuais
+podem utilizar pipelines, caches e múltiplos núcleos.
+
+A modularidade do RISC-V permite adaptar a ISA
+às necessidades de diferentes aplicações.
+
+Um microcontrolador pode implementar somente
+a base RV32I, reduzindo custo e complexidade.
+
+Um processador de alto desempenho pode implementar
+extensões adicionais e microarquiteturas mais
+sofisticadas.
+
+A eficiência energética depende tanto da potência
+quanto do tempo de execução:
+
+\[
+    E=P\cdot T
+\]
+
+Substituindo a equação de desempenho:
+
+\[
+    E=P\cdot\frac{I_c\cdot CPI}{f}
+\]
+
+Considerando P como a potência média durante
+a execução.
+
+Um processador com frequência maior pode concluir
+uma tarefa mais rapidamente e retornar ao modo
+de baixo consumo (race to sleep).
+
+Entretanto, a avaliação deve considerar também
+a potência ativa, a potência em repouso e o
+consumo dos periféricos.
+
+Portanto, maior frequência não implica
+necessariamente maior consumo de energia,
+assim como menor frequência não garante
+maior eficiência energética.
+
+\clearpage\subsection{Integração: Execução de uma Instrução}
+% Questão E21
+Considere a instrução RISC-V:
+
+\begin{minted}{asm}
+lw t2, 8(sp)
+\end{minted}
+
+No nível ISA, corresponde ao formato I:
+
+\begin{itemize}
+    \item opcode = 0000011.
+    \item funct3 = 010.
+    \item rs1 = x2 (sp).
+    \item rd = x7 (t2).
+    \item imm = 8.
+\end{itemize}
+
+Código de máquina:
+
+\begin{center}
+    \texttt{0x00812383}
+\end{center}
+
+% BYTEFIELD: Representar a instrução com todos os
+% campos preenchidos em binário.
+
+\textbf{Datapath:}
+
+\begin{enumerate}
+    \item O PC fornece o endereço à memória de instruções.
+    \item O Register File fornece o conteúdo de sp.
+    \item O Immediate Generator gera o imediato 8.
+    \item A ALU calcula o endereço sp+8.
+    \item A memória de dados fornece a word armazenada.
+    \item O multiplexador de Write Back seleciona
+    o dado da memória.
+    \item O Register File armazena o resultado em t2.
+\end{enumerate}
+
+\clearpage\textbf{Control Path:}
+
+\begin{align*}
+    RegWrite &= 1 \\
+    ALUSrc   &= 1 \\
+    MemRead  &= 1 \\
+    MemWrite &= 0 \\
+    MemtoReg &= 1 \\
+    Branch   &= 0 \\
+    ALUOp    &= 00
+\end{align*}
+
+\textbf{Pipeline}:
+
+\begin{itemize}
+    \item \texttt{IF}: busca da instrução.
+    \item \texttt{ID}: decodificação, leitura de sp e geração
+    do imediato.
+    \item \texttt{EX}: cálculo do endereço efetivo.
+    \item \texttt{MEM}: leitura da memória.
+    \item \texttt{WB}: escrita do resultado em t2.
+\end{itemize}
+
+Em Verilog, a extração do imediato, a soma da \texttt{ALU} e a seleção dos multiplexadores são representadas por lógica combinacional.
+
+A atualização do \texttt{PC} e a escrita no \texttt{Register File} são representadas por lógica sequencial.
+
+Caso a próxima instrução utilize imediatamente \texttt{t2}, ocorrerá um Load-use \texttt{Hazard}, exigindo \texttt{Stall} e \texttt{Forwarding}, 
+aumentando o \texttt{CPI}.
+
+Dessa maneira, uma única instrução permite relacionar ISA, Assembly, Datapath, Control Path, Verilog, Pipeline e Desempenho.
+
+% IMAGEM: Datapath completo com o caminho percorrido
+% pela instrução lw destacado.
+
+\end{document}

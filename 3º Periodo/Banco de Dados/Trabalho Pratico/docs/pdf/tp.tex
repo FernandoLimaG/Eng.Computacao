@@ -75,7 +75,7 @@
         Identificar os profissionais escalados por menos de 4 horas em eventos, ordenando-os pela quantidade de horas de alocação.
         \inputminted{sql}{\pesquisa b.sql}
     \clearpage\item
-        listar o nome dos profissionais, o evento e as horas escaladas para formaturas de cursos de Engenharia para o segundo semestre de 2026.
+        Listar o nome dos profissionais, o evento e as horas escaladas para formaturas de cursos de Engenharia para o segundo semestre de 2026.
         \inputminted{sql}{\pesquisa c.sql}
     \item
         Listar o nome dos profissionais, seus respectivos cargos e os eventos nos quais estão escalados, considerando apenas profissionais dos tipos Garçom, 
@@ -88,18 +88,24 @@
         Identificar os cardápios cujo custo por pessoa seja inferior a R\$ 30,00.
         \inputminted{sql}{\pesquisa f.sql}
     \item
+        Identificar os profissionais que possuem salário superior à média salarial de todos os profissionais cadastrados, ordenando-os pelo salário 
+        em ordem decrescente.
+        \inputminted{sql}{\pesquisa g.sql}
     \clearpage\item
+        Identificar os eventos cujo número de convidados seja superior à média de convidados dos eventos pertencentes à mesma formatura, 
+        apresentando a descrição do evento, o curso e o número de convidados.
+        \inputminted{sql}{\pesquisa h.sql}
     \item
-        listar o curso e a faculdade das formaturas que possuem pelo menos um evento com mais de 100 convidados.
+        Listar o curso e a faculdade das formaturas que possuem pelo menos um evento com mais de 100 convidados.
         \inputminted{sql}{\pesquisa i.sql}
     \item
-        listar o nome de cada buffet e a quantidade de cardápios associados, apenas para buffets com mais de 2 cardápios.
+        Listar o nome de cada buffet e a quantidade de cardápios associados, apenas para buffets com mais de 2 cardápios.
         \inputminted{sql}{\pesquisa j.sql}
 \end{enumerate}
 
 \clearpage\subsection{Índices}
 \begin{enumerate}
-    \item Índice sobre \texttt{escala.id\_evento}: Índice com maior utilização entre as pesquisas realizadas.
+    \item Índice sobre \texttt{escala.id\_evento}: Índice que pode otimizar as junções entre as tabelas escala e evento, presentes em diversas pesquisas realizadas.
         \inputminted{sql}{\indice idx_escala_evento.sql}
     \item Índice sobre \texttt{evento.data\_evento}: Índice que pode otimizar tanto a filtragem de eventos por intervalos de datas quanto a ordenação cronológica.
         \inputminted{sql}{\indice idx_data_evento.sql}

@@ -23,6 +23,8 @@ out/
 *.a
 *.out
 *.app
+**/build/
+**/bin/
 
 # LaTeX
 *.aux

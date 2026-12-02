@@ -1,0 +1,125 @@
+\documentclass[12pt,a4paper,titlepage]{article}
+
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[portuguese]{babel}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+
+\graphicspath{ {./img/}{./../../der/}{./../../relacional} }
+
+\newcommand{\sql}{./../../sql/}
+\newcommand{\pesquisa}{./../../sql/pesquisas/}
+\newcommand{\indice}{./../../sql/indices/}
+\newcommand{\view}{./../../sql/views/}
+\newcommand{\sectionbreak}{\clearpage}
+\setminted{
+    linenos=true,
+    style=default,
+    frame=single,
+    framesep=3mm,
+    breaklines=true,
+    fontsize=\small,
+    tabsize=4,
+    numbersep=5pt,
+    autogobble=true
+}
+
+\title{Trabalho Prático - Banco de Dados}
+\author{
+    \includegraphics[scale=0.28]{./../../../../../puc.png}
+    \\[1.5em]
+    \\Fernando de Lima Gonçalves
+    \\Igor Luiz Santos de Lima
+    \\Laura Martins de Souza
+    \\Matheus de Oliveira Chaves Teixeira
+}
+\date{Belo Horizonte\\2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Modelos e Diagramas}
+\subsection{Entidade-Relacionamento}
+\begin{figure}[h]
+    \center
+    \caption{DER Trabalho Prático}
+    \includegraphics[width=\textwidth]{der}
+    \\\small{Elaborado pelos integrantes do grupo}
+    \label{fig:der}
+\end{figure}
+
+\clearpage\subsection{Relacional}
+\begin{figure}[h]
+    \center
+    \caption{DR Trabalho Prático}
+    \includegraphics[width=\textwidth]{relacional}
+    \\\small{Elaborado pelos integrantes do grupo}
+    \label{fig:dr}
+\end{figure}
+
+\section{Scripts SQL}
+\subsection{Banco de Dados}
+\inputminted{sql}{\sql ini.sql}
+
+\subsection{Pesquisas}
+\begin{enumerate}[label=\alph*)]
+    \item
+        Listar os eventos de formatura, apresentando a descrição do evento, a data, o nome do curso, o nome do profissional responsável e 
+        seu tipo de profissional, ordenando os resultados pela data do evento em ordem crescente.
+        \inputminted{sql}{\pesquisa a.sql}
+    \item 
+        Identificar os profissionais escalados por menos de 4 horas em eventos, ordenando-os pela quantidade de horas de alocação.
+        \inputminted{sql}{\pesquisa b.sql}
+    \clearpage\item
+        Listar o nome dos profissionais, o evento e as horas escaladas para formaturas de cursos de Engenharia para o segundo semestre de 2026.
+        \inputminted{sql}{\pesquisa c.sql}
+    \item
+        Listar o nome dos profissionais, seus respectivos cargos e os eventos nos quais estão escalados, considerando apenas profissionais dos tipos Garçom, 
+        Segurança e Fotógrafo, e que possuem escala cadastrada com quantidade de horas não nula.
+        \inputminted{sql}{\pesquisa d.sql}
+    \clearpage\item 
+        Identificar a quantidade de profissionais escalados para cada evento, ordenando os eventos pela demanda de mão de obra em ordem decrescente.
+        \inputminted{sql}{\pesquisa e.sql}
+    \item 
+        Identificar os cardápios cujo custo por pessoa seja inferior a R\$ 30,00.
+        \inputminted{sql}{\pesquisa f.sql}
+    \item
+        Identificar os profissionais que possuem salário superior à média salarial de todos os profissionais cadastrados, ordenando-os pelo salário 
+        em ordem decrescente.
+        \inputminted{sql}{\pesquisa g.sql}
+    \clearpage\item
+        Identificar os eventos cujo número de convidados seja superior à média de convidados dos eventos pertencentes à mesma formatura, 
+        apresentando a descrição do evento, o curso e o número de convidados.
+        \inputminted{sql}{\pesquisa h.sql}
+    \item
+        Listar o curso e a faculdade das formaturas que possuem pelo menos um evento com mais de 100 convidados.
+        \inputminted{sql}{\pesquisa i.sql}
+    \item
+        Listar o nome de cada buffet e a quantidade de cardápios associados, apenas para buffets com mais de 2 cardápios.
+        \inputminted{sql}{\pesquisa j.sql}
+\end{enumerate}
+
+\clearpage\subsection{Índices}
+\begin{enumerate}
+    \item Índice sobre \texttt{escala.id\_evento}: Índice que pode otimizar as junções entre as tabelas escala e evento, presentes em diversas pesquisas realizadas.
+        \inputminted{sql}{\indice idx_escala_evento.sql}
+    \item Índice sobre \texttt{evento.data\_evento}: Índice que pode otimizar tanto a filtragem de eventos por intervalos de datas quanto a ordenação cronológica.
+        \inputminted{sql}{\indice idx_data_evento.sql}
+\end{enumerate}
+
+\subsection{Views}
+\begin{enumerate}
+    \item View de escalas dos profissionais: Centraliza as informações referentes à alocação dos profissionais nos eventos,
+        simplificando consultas relacionadas à gestão de mão de obra.
+        \inputminted{sql}{\view escala_profissionais.sql}
+
+    \item View de custo dos cardápios: Centraliza o cálculo do custo por pessoa de cada cardápio, facilitando consultas relacionadas
+        ao planejamento financeiro e à comparação de preços.
+        \inputminted{sql}{\view custo_cardapio.sql}
+\end{enumerate}
+
+\end{document}

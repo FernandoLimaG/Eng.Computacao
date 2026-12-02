@@ -1,0 +1,9 @@
+# LaTeX
+*.tex linguist-documentation=true
+*.sty linguist-documentation=true
+*.cls linguist-documentation=true
+
+# BibTeX
+*.bib linguist-documentation=true
+*.bibtex linguist-documentation=true
+*.bst linguist-documentation=true

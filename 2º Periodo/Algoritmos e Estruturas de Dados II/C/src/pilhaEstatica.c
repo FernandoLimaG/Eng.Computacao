@@ -69,7 +69,7 @@ void pilha_estatica_imprimir (PilhaEstatica* p)
     else {
         printf("===== Pilha Estática =====\n");
         printf("[");
-        for (int i = 0; i < p->n; i++) { printf("%s%s",p->pilha[i],(i < p->n - 1 ? ", " : "")); }
+        for (int i = p->n - 1; i >= 0; i--) { printf("%s%s",p->pilha[i],(i == 0 ? "" : ", ")); }
         printf("]\n");
     }
 }

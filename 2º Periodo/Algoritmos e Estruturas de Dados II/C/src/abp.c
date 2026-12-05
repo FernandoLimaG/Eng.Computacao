@@ -28,7 +28,7 @@ void abp_free(Abp** abp)
     }
 }
 
-NoAbp* novo_no(int x)
+static NoAbp* novo_no(int x)
 {
     NoAbp* novo = (NoAbp*)malloc(sizeof(NoAbp));
     if (novo != NULL) {

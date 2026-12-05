@@ -29,9 +29,14 @@
 //  4. Trees
 #include "abp.h"
 //#include "avl.h"
-//#include "trie.h"
+#include "trie.h"
 
-//  5. Aux
+//  5. Tables
+#include "hashReserva.h"
+//#include "hashRehash.h"
+//#include "hashIndireta.h"
+
+//  6. Aux
 #include "menu.h"
 #include "auxiliar.h"
 

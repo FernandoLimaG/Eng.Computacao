@@ -26,63 +26,17 @@ int menu_estruturas()
 {
     int op;
     printf("===== Menu Estruturas =====\n");
-    printf("1. Fila Estática\n2. Pilha Estática\n3. Lista Estática\n");
-    printf("4. Fila Dinâmica\n5. Pilha Dinâmica\n6. Lista Dinâmica\n");
-    printf("7. Árvore ABP\n8. Árvore AVL\n9. Árvore TRIE\n0. Sair\n");
+    printf("01. Fila Estática\n02. Pilha Estática\n03. Lista Estática\n");
+    printf("04. Fila Dinâmica\n05. Pilha Dinâmica\n06. Lista Dinâmica\n");
+    printf("07. Fila Dupla\n08. Pilha Dupla\n09. Lista Dupla\n");
+    printf("10. Árvore ABP\n11. Árvore AVL\n12. Árvore TRIE\n");
+    printf("13. Tabela Hash c/ Reserva\n14. Tabela Hash c/ Rehash\n15. Tabela Hash Indireta c/ Lista Simples\n0. Sair\n");
     printf("Escolha: ");
     scanf("%d",&op);
     return op;
 }
 
-void menuAbp()
-{
-    Abp* abp = abp_inicializar();
-    if (abp != NULL) {
-        while (1) {
-            int op = menu_metodos("Árvore ABP");
-            printf("\n");
-            if (!op) { 
-                printf("FIM: Árvore ABP\n\n");
-                break;
-            }
-            switch (op) {
-                case 1:{
-                           int x;
-                           printf("Elemento para inserir: ");
-                           scanf("%d", &x);
-                           abp_inserir(abp,x);
-                           break;
-                       }
-                case 2:{
-                           printf("[INOP]\n");
-                           break;
-                       }
-                case 3:{
-                           int x;
-                           printf("Elemento para pesquisar: ");
-                           scanf("%d", &x);
-                           if (abp_pesquisar(abp,x)) {
-                               printf("Elemento encontrado\n");
-                           } else {
-                               printf("Elemento não encontrado\n");
-                           }
-                           break;
-                       }
-                case 4:{
-                           abp_imprimir(abp);
-                           break;
-                       }
-                default:{
-                            printf("Opção inválida\n");
-                            break;
-                        }
-            }
-            printf("\n");
-        }
-        abp_free(&abp);
-    }
-}
-
+// ===== ESTRUTURAS LINEARES =====
 void menuPilhaEstatica()
 {
     PilhaEstatica* pilha = pilha_estatica_inicializar(MAX);
@@ -247,6 +201,7 @@ void menuListaEstatica()
     }
 }
 
+// ===== ESTRUTURAS FLEXÍVEIS =====
 void menuPilhaFlexivel()
 {
     PilhaFlexivel* pilha = pilha_flexivel_inicializar();
@@ -408,5 +363,171 @@ void menuListaFlexivel()
             printf("\n");
         }
         lista_flexivel_free(&lista);
+    }
+}
+
+// ===== ÁRVORES =====
+void menuAbp()
+{
+    Abp* abp = abp_inicializar();
+    if (abp != NULL) {
+        while (1) {
+            int op = menu_metodos("Árvore ABP");
+            printf("\n");
+            if (!op) { 
+                printf("FIM: Árvore ABP\n\n");
+                break;
+            }
+            switch (op) {
+                case 1:{
+                           int x;
+                           printf("Elemento para inserir: ");
+                           scanf("%d", &x);
+                           abp_inserir(abp,x);
+                           break;
+                       }
+                case 2:{
+                           printf("[INOP]\n");
+                           break;
+                       }
+                case 3:{
+                           int x;
+                           printf("Elemento para pesquisar: ");
+                           scanf("%d", &x);
+                           if (abp_pesquisar(abp,x)) {
+                               printf("Elemento encontrado\n");
+                           } else {
+                               printf("Elemento não encontrado\n");
+                           }
+                           break;
+                       }
+                case 4:{
+                           abp_imprimir(abp);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        abp_free(&abp);
+    } else { nullErr("<ABP> Árvore ABP"); }
+}
+
+// void menuAvl() {}
+
+void menuTrie()
+{
+    Trie* trie = trie_inicializar();
+    if (trie != NULL) {
+        while (1) {
+            int op = menu_metodos("Árvore TRIE");
+            printf("\n");
+            if (!op) { 
+                printf("FIM: Árvore TRIE\n\n");
+                break;
+            }
+            switch (op) {
+                case 1:{
+                           char* x = new_string ("Elemento para inserir: ");
+                           if (x != NULL) { trie_inserir(trie,x); }
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string ("Elemento para remover: ");
+                           if (x != NULL) {
+                               if(trie_remover(trie,x)) {
+                                   printf("REMOVIDO: %s\n", x);
+                                   free(x);
+                               } else { printf("Elemento não encontrado na estrutura\n"); }
+                           }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string ("Elemento para pesquisar: ");
+                           if (x != NULL) {
+                               if (trie_pesquisar(trie,x)) {
+                                   printf("Elemento encontrado\n");
+                               } else {
+                                   printf("Elemento não encontrado\n");
+                               }
+                           }
+                           break;
+                       }
+                case 4:{
+                           trie_imprimir(trie);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        trie_free(&trie);
+    } else { nullErr("<TRIE> Árvore TRIE"); }
+}
+
+void menuHashReserva()
+{
+    int m,r;
+    do {
+        printf("Digite a capacidade principal da tabela [mínimo: 2]: ");
+        scanf("%d",&m);
+        printf("Digite a capacidade reserva da tabela [mínimo: 2]: ");
+        scanf("%d",&r);
+        if (m < 2 || r < 2) { printf("Capacidade inválida, tente novamente\n\n"); }
+    } while (m < 2 || r < 2);
+    printf("\n");
+
+    Reserva* reserva = hash_reserva_inicializar(m,r);
+    if (reserva != NULL) {
+        while (1) {
+            int op = menu_metodos("Tabela Hash c/ Reserva");
+            printf("\n");
+            if (!op) { break; }
+            switch (op) {
+                case 1:{
+                           char* x = new_string ("Elemento para inserir: ");
+                           if (x != NULL) { reserva_inserir(reserva,x); }
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string ("Elemento para remover: ");
+                           if (x != NULL) {
+                               if(reserva_remover(reserva,x)) {
+                                   printf("REMOVIDO: %s\n", x);
+                                   free(x);
+                               } else { printf("Elemento não encontrado na estrutura\n"); }
+                           }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string ("Elemento para pesquisar: ");
+                           if (x != NULL) {
+                               if (reserva_pesquisar(reserva,x)) {
+                                   printf("Elemento encontrado\n");
+                               } else {
+                                   printf("Elemento não encontrado\n");
+                               }
+                           }
+                           break;
+                       }
+                case 4:{
+                           reserva_imprimir(reserva);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        hash_reserva_free(&reserva);
+        printf("FIM: Tabela Hash c/ Reserva\n\n");
     }
 }

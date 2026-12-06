@@ -63,7 +63,7 @@ static int hash (char* s, int tam)
         printf("Invalid Argument");
         hash = -1;
     } else {
-        for (int i = 0; i < strlen(s); i++) { soma += s[i]; }
+        for (int i = 0; i < (int)strlen(s); i++) { soma += s[i]; }
         hash = soma % tam;
     }
     return hash;

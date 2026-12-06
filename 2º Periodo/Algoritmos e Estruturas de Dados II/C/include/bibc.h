@@ -33,8 +33,8 @@
 
 //  5. Tables
 #include "hashReserva.h"
-//#include "hashRehash.h"
-//#include "hashIndireta.h"
+#include "hashRehash.h"
+#include "hashIndireta.h"
 
 //  6. Aux
 #include "menu.h"

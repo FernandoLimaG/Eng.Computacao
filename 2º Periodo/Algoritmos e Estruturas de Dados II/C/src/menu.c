@@ -30,7 +30,7 @@ int menu_estruturas()
     printf("04. Fila Dinâmica\n05. Pilha Dinâmica\n06. Lista Dinâmica\n");
     printf("07. Fila Dupla\n08. Pilha Dupla\n09. Lista Dupla\n");
     printf("10. Árvore ABP\n11. Árvore AVL\n12. Árvore TRIE\n");
-    printf("13. Tabela Hash c/ Reserva\n14. Tabela Hash c/ Rehash\n15. Tabela Hash Indireta c/ Lista Simples\n0. Sair\n");
+    printf("13. Tabela Hash c/ Reserva\n14. Tabela Hash c/ Rehash\n15. Tabela Hash Indireta c/ Lista Simples\n00. Sair\n");
     printf("Escolha: ");
     scanf("%d",&op);
     return op;
@@ -471,6 +471,7 @@ void menuTrie()
     } else { nullErr("<TRIE> Árvore TRIE"); }
 }
 
+// ===== TABELAS HASH =====
 void menuHashReserva()
 {
     int m,r;
@@ -498,7 +499,7 @@ void menuHashReserva()
                 case 2:{
                            char* x = new_string ("Elemento para remover: ");
                            if (x != NULL) {
-                               if(reserva_remover(reserva,x)) {
+                               if(reserva_remover(reserva,x) != -1) {
                                    printf("REMOVIDO: %s\n", x);
                                    free(x);
                                } else { printf("Elemento não encontrado na estrutura\n"); }
@@ -508,7 +509,7 @@ void menuHashReserva()
                 case 3:{
                            char* x = new_string ("Elemento para pesquisar: ");
                            if (x != NULL) {
-                               if (reserva_pesquisar(reserva,x)) {
+                               if (reserva_pesquisar(reserva,x) != -1) {
                                    printf("Elemento encontrado\n");
                                } else {
                                    printf("Elemento não encontrado\n");
@@ -529,5 +530,122 @@ void menuHashReserva()
         }
         hash_reserva_free(&reserva);
         printf("FIM: Tabela Hash c/ Reserva\n\n");
+    }
+}
+void menuHashRehash()
+{
+    int m;
+    do {
+        printf("Digite a capacidade da tabela [mínimo: 2]: ");
+        scanf("%d",&m);
+        if (m < 2) { printf("Capacidade inválida, tente novamente\n\n"); }
+    } while (m < 2);
+    printf("\n");
+
+    Rehash* rehash = hash_rehash_inicializar(m);
+    if (rehash != NULL) {
+        while (1) {
+            int op = menu_metodos("Tabela Hash c/ Rehash");
+            printf("\n");
+            if (!op) { break; }
+            switch (op) {
+                case 1:{
+                           char* x = new_string ("Elemento para inserir: ");
+                           if (x != NULL) { rehash_inserir(rehash,x); }
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string ("Elemento para remover: ");
+                           if (x != NULL) {
+                               if(rehash_remover(rehash,x) != -1) {
+                                   printf("REMOVIDO: %s\n", x);
+                                   free(x);
+                               } else { printf("Elemento não encontrado na estrutura\n"); }
+                           }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string ("Elemento para pesquisar: ");
+                           if (x != NULL) {
+                               if (rehash_pesquisar(rehash,x) != -1) {
+                                   printf("Elemento encontrado\n");
+                               } else {
+                                   printf("Elemento não encontrado\n");
+                               }
+                           }
+                           break;
+                       }
+                case 4:{
+                           rehash_imprimir(rehash);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        hash_rehash_free(&rehash);
+        printf("FIM: Tabela Hash c/ Rehash\n\n");
+    }
+}
+
+void menuHashIndireta()
+{
+    int m;
+    do {
+        printf("Digite a capacidade da tabela [mínimo: 2]: ");
+        scanf("%d",&m);
+        if (m < 2) { printf("Capacidade inválida, tente novamente\n\n"); }
+    } while (m < 2);
+    printf("\n");
+
+    Indireta* indireta = tabela_indireta_inicializar(m);
+    if (indireta != NULL) {
+        while (1) {
+            int op = menu_metodos("Tabela Hash Indireta");
+            printf("\n");
+            if (!op) { break; }
+            switch (op) {
+                case 1:{
+                           char* x = new_string ("Elemento para inserir: ");
+                           if (x != NULL) { indireta_inserir(indireta,x); }
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string ("Elemento para remover: ");
+                           if (x != NULL) {
+                               if(indireta_remover(indireta,x)) {
+                                   printf("REMOVIDO: %s\n", x);
+                                   free(x);
+                               } else { printf("Elemento não encontrado na estrutura\n"); }
+                           }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string ("Elemento para pesquisar: ");
+                           if (x != NULL) {
+                               if (indireta_pesquisar(indireta,x)) {
+                                   printf("Elemento encontrado\n");
+                               } else {
+                                   printf("Elemento não encontrado\n");
+                               }
+                           }
+                           break;
+                       }
+                case 4:{
+                           indireta_imprimir(indireta);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        tabela_indireta_free(&indireta);
+        printf("FIM: Tabela Hash Indireta c/ Lista Simples\n\n");
     }
 }

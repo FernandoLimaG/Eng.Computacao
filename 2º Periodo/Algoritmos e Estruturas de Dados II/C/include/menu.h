@@ -32,7 +32,7 @@ void menuTrie();
 
 //  5. Tabelas
 void menuHashReserva();
-//void hashRehash();
-//void hashIndireta();
+void menuHashRehash();
+void menuHashIndireta();
 
 #endif

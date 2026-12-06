@@ -23,8 +23,8 @@ int main (void)
             //case 11:{ menuAvl(); break; }
             case 12:{ menuTrie(); break; }
             case 13:{ menuHashReserva(); break; }
-            //case 14:{ menuHashRehash(); break; }
-            //case 15:{ menuHashIndireta(); break; }
+            case 14:{ menuHashRehash(); break; }
+            case 15:{ menuHashIndireta(); break; }
             default:{ printf(/*"Opção inválida\n"*/"[INOP]\n\n"); break; }
         }
     }

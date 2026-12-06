@@ -9,4 +9,4 @@ SELECT p.nome,
     JOIN formatura f ON f.id_formatura = e.id_formatura
     WHERE f.curso LIKE 'Engenharia%'
         AND e.data_evento BETWEEN '2026-07-01' AND '2026-12-31'
-    ORDER BY e.data_evento;
+    ORDER BY e.data_evento ASC;

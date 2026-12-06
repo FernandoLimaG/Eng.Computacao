@@ -18,7 +18,6 @@ struct abp
 // -- Constructor & Destructor
 Abp* abp_inicializar();
 void abp_free(Abp** abp);
-NoAbp* novo_no(int elemento);
 
 // -- Insert
 NoAbp* abp_inserir_rec(NoAbp* no, int x);

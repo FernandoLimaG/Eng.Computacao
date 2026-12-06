@@ -68,7 +68,7 @@ contemplando códigos-fonte, trabalhos, exercícios e materiais complementares.
 Os materiais complementares são disponibilizados em diretórios específicos:
 
 - `docs/`: documentação, relatórios e materiais de referência.
-- `img/` e `midia/`: imagens, diagramas e demais recursos multimídia.
+- `img/` e `media/`: imagens, diagramas e demais recursos multimídia.
 
 Esses diretórios podem estar presentes na raiz do repositório, nas respectivas disciplinas ou nos projetos aos quais pertencem.
 

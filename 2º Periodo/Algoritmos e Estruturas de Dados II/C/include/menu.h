@@ -21,13 +21,15 @@ void menuPilhaFlexivel();
 void menuListaFlexivel();
 
 //  3. Estruturas Duplamente Encadeadas
-//void menuFilaDupla();
-//void menuPilhaDupla();
-//void menuListaDupla();
+void menuFilaDupla();
+void menuPilhaDupla();
+void menuListaDupla();
 
 //  4. Árvores
 void menuAbp();
-//void menuAvl();
+void menuAvl();
+void menuBicolor();
+void menu234();
 void menuTrie();
 
 //  5. Tabelas

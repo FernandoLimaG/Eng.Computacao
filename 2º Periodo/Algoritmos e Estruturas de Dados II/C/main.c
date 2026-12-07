@@ -1,8 +1,5 @@
 #include "include/bibc.h"
 
-// -- TESTING: MAX structure capacity
-#define MAX 5
-
 int main (void)
 {
     while (1) {
@@ -16,15 +13,17 @@ int main (void)
             case 4:{ menuFilaFlexivel(); break; }
             case 5:{ menuPilhaFlexivel(); break; }
             case 6:{ menuListaFlexivel(); break; }
-            //case 7:{ menuFilaDupla(); break; }
-            //case 8:{ menuPilhaDupla(); break; }
-            //case 9:{ menuListaDupla(); break; }
+            case 7:{ menuFilaDupla(); break; }
+            case 8:{ menuPilhaDupla(); break; }
+            case 9:{ menuListaDupla(); break; }
             case 10:{ menuAbp(); break; }
-            //case 11:{ menuAvl(); break; }
-            case 12:{ menuTrie(); break; }
-            case 13:{ menuHashReserva(); break; }
-            case 14:{ menuHashRehash(); break; }
-            case 15:{ menuHashIndireta(); break; }
+            case 11:{ menuAvl(); break; }
+            case 12:{ menuBicolor(); break; }
+            case 13:{ menu234(); break; }
+            case 14:{ menuTrie(); break; }
+            case 15:{ menuHashReserva(); break; }
+            case 16:{ menuHashRehash(); break; }
+            case 17:{ menuHashIndireta(); break; }
             default:{ printf(/*"Opção inválida\n"*/"[INOP]\n\n"); break; }
         }
     }

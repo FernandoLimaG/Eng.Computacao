@@ -22,13 +22,15 @@
 #include "filaFlexivel.h"
 #include "pilhaFlexivel.h"
 #include "listaFlexivel.h"
-//#include "filaDupla.h"
-//#include "pilhaDupla.h"
-//#include "listaDupla.h"
+#include "filaDupla.h"
+#include "pilhaDupla.h"
+#include "listaDupla.h"
 
 //  4. Trees
 #include "abp.h"
-//#include "avl.h"
+#include "avl.h"
+#include "bicolor.h"
+#include "arvore234.h"
 #include "trie.h"
 
 //  5. Tables

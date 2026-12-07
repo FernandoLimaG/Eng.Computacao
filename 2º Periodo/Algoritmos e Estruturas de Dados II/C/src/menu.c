@@ -1,7 +1,5 @@
 #include "../include/bibc.h"
 
-#define MAX 5
-
 int menu_metodos_lista(char* tipo)
 {
     int op;
@@ -29,7 +27,7 @@ int menu_estruturas()
     printf("01. Fila Estática\n02. Pilha Estática\n03. Lista Estática\n");
     printf("04. Fila Dinâmica\n05. Pilha Dinâmica\n06. Lista Dinâmica\n");
     printf("07. Fila Dupla\n08. Pilha Dupla\n09. Lista Dupla\n");
-    printf("10. Árvore ABP\n11. Árvore AVL\n12. Árvore TRIE\n");
+    printf("10. Árvore ABP\n11. Árvore AVL\n12. Árvore Bicolor\n13. Árvore 2-3-4\n14. Árvore TRIE\n");
     printf("13. Tabela Hash c/ Reserva\n14. Tabela Hash c/ Rehash\n15. Tabela Hash Indireta c/ Lista Simples\n00. Sair\n");
     printf("Escolha: ");
     scanf("%d",&op);
@@ -37,9 +35,19 @@ int menu_estruturas()
 }
 
 // ===== ESTRUTURAS LINEARES =====
+//  1. Pilha
+//  2. Fila
+//  3. Lista
 void menuPilhaEstatica()
 {
-    PilhaEstatica* pilha = pilha_estatica_inicializar(MAX);
+    int cap;
+    do {
+        printf("Digite a capacidade da estrutura [MIN: 2]: ");
+        scanf("%d", &cap);  
+        if (cap <= 2) { printf("Capacidade inválida, tente novamente\n\n"); }   
+    } while (cap <= 2);
+
+    PilhaEstatica* pilha = pilha_estatica_inicializar(cap);
     if (pilha != NULL) {
         while (1) {
             int op = menu_metodos("Pilha Linear");
@@ -85,7 +93,14 @@ void menuPilhaEstatica()
 
 void menuFilaEstatica()
 {
-    FilaEstatica* fila = fila_estatica_inicializar(MAX);
+    int cap;
+    do {
+        printf("Digite a capacidade da estrutura [MIN: 2]: ");
+        scanf("%d", &cap);  
+        if (cap <= 2) { printf("Capacidade inválida, tente novamente\n\n"); }   
+    } while (cap <= 2);
+    
+    FilaEstatica* fila = fila_estatica_inicializar(cap);
     if (fila != NULL) {
         while (1) {
             int op = menu_metodos("Fila Linear");
@@ -131,7 +146,14 @@ void menuFilaEstatica()
 
 void menuListaEstatica()
 {
-    ListaEstatica* lista = lista_estatica_inicializar(MAX);
+    int cap;
+    do {
+        printf("Digite a capacidade da estrutura [MIN: 2]: ");
+        scanf("%d", &cap);  
+        if (cap <= 2) { printf("Capacidade inválida, tente novamente\n\n"); }   
+    } while (cap <= 2);
+    
+    ListaEstatica* lista = lista_estatica_inicializar(cap);
     if (lista != NULL) {
         while (1) {
             int op = menu_metodos_lista("Linear");
@@ -202,6 +224,9 @@ void menuListaEstatica()
 }
 
 // ===== ESTRUTURAS FLEXÍVEIS =====
+//  1. Pilha
+//  2. Fila
+//  3. Lista
 void menuPilhaFlexivel()
 {
     PilhaFlexivel* pilha = pilha_flexivel_inicializar();
@@ -366,7 +391,180 @@ void menuListaFlexivel()
     }
 }
 
+// ===== DUPLAMENTE ENCADEADO =====
+//  1. Pilha
+//  2. Fila
+//  3. Lista
+void menuPilhaDupla()
+{
+    PilhaDupla* pilha = pilha_dupla_inicializar();
+    if (pilha != NULL) {
+        while (1) {
+            int op = menu_metodos("Pilha Duplamente Encadeada");
+            printf("\n");
+            if (!op) {
+                printf("FIM: Pilha Duplamente Encadeada\n\n");
+                break;
+            } 
+            switch (op) {
+                case 1:{
+                           char* x = new_string("Elemento para inserir: ");
+                           pilha_dupla_inserir(pilha,x);
+                           break;
+                       }
+                case 2:{
+                           char* x = pilha_dupla_remover(pilha);
+                           if (x != NULL) { printf("REMOVIDO: %s\n",x); }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string("Elemento para pesquisar: ");
+                           if (pilha_dupla_pesquisar(pilha,x)) {
+                               printf("Elemento encontrado\n");
+                           } else {
+                               printf("Elemento não encontrado\n");
+                           }
+                           break;
+                       }
+                case 4:{
+                           pilha_dupla_imprimir(pilha);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        pilha_dupla_free(&pilha);
+    }
+}
+
+void menuFilaDupla()
+{
+    FilaDupla* fila = fila_dupla_inicializar();
+    if (fila != NULL) {
+        while (1) {
+            int op = menu_metodos("Fila Duplamente Encadeada");
+            printf("\n");
+            if (!op) {
+                printf("FIM: Fila Duplamente Encadeada\n\n");
+                break;
+            } 
+            switch (op) {
+                case 1:{
+                           char* x = new_string("Elemento para inserir: ");
+                           fila_dupla_inserir(fila,x);
+                           break;
+                       }
+                case 2:{
+                           char* x = fila_dupla_remover(fila);
+                           if (x != NULL) { printf("REMOVIDO: %s\n",x); }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string("Elemento para pesquisar: ");
+                           if (fila_dupla_pesquisar(fila,x)) {
+                               printf("Elemento encontrado\n");
+                           } else {
+                               printf("Elemento não encontrado\n");
+                           }
+                           break;
+                       }
+                case 4:{
+                           fila_dupla_imprimir(fila);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        fila_dupla_free(&fila);
+    }
+}
+
+void menuListaDupla()
+{
+    ListaDupla* lista = lista_dupla_inicializar();
+    if (lista != NULL) {
+        while (1) {
+            int op = menu_metodos_lista("Dupla");
+            printf("\n");
+            if (!op) {
+                printf("FIM: Lista Dupla\n\n");
+                break;
+            } 
+            switch (op) {
+                case 1:{
+                           char* x = new_string("Elemento para inserir: ");
+                           lista_dupla_inserir_inicio(lista,x);
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string("Elemento para inserir: ");
+                           lista_dupla_inserir_fim(lista,x);
+                           break;
+                       }
+                case 3:{
+                           int pos;
+                           char* x = new_string("Elemento para inserir: ");
+                           printf("Índice desejado: ");
+                           scanf("%d",&pos);  
+                           lista_dupla_inserir_pos(lista,x,pos);
+                           break;
+                       }
+                case 4:{
+                           char* x = lista_dupla_remover_inicio(lista);
+                           if (x != NULL) { printf("REMOVIDO: %s\n",x); }
+                           break;
+                       }
+                case 5:{
+                           char* x = lista_dupla_remover_fim(lista);
+                           if (x != NULL) { printf("REMOVIDO: %s\n",x); }
+                           break;
+                       }
+                case 6:{
+                           int pos;
+                           printf("Índice desejado: ");
+                           scanf("%d",&pos);  
+                           char* x = lista_dupla_remover_pos(lista,pos);
+                           if (x != NULL) { printf("REMOVIDO: %s\n",x); }
+                           break;
+                       }
+                case 7:{
+                           char* x = new_string("Elemento para pesquisar: ");
+                           if (lista_dupla_pesquisar(lista,x)) {
+                               printf("Elemento encontrado\n");
+                           } else {
+                               printf("Elemento não encontrado\n");
+                           }
+                           break;
+                       }
+                case 8:{
+                           lista_dupla_imprimir(lista);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        lista_dupla_free(&lista);
+    }
+}
+
 // ===== ÁRVORES =====
+//  1. Árvore Binária de Pesquisa (ABP)
+//  2. Árvore Adelson-Velsky and Landis (AVL)
+//  3. Árvore Bicolor
+//  4. Árvore 2-3-4
+//  5. Árvore Trie
 void menuAbp()
 {
     Abp* abp = abp_inicializar();
@@ -387,7 +585,12 @@ void menuAbp()
                            break;
                        }
                 case 2:{
-                           printf("[INOP]\n");
+                           int x;
+                           printf("Elemento para remover: ");
+                           scanf("%d", &x);
+                           if (abp_remover(abp,x)) {
+                               printf("REMOVIDO: %d\n", x);
+                           } else { printf("Elemento não encontrado para remoção\n"); }
                            break;
                        }
                 case 3:{
@@ -416,7 +619,173 @@ void menuAbp()
     } else { nullErr("<ABP> Árvore ABP"); }
 }
 
-// void menuAvl() {}
+void menuAvl()
+{
+    Avl* avl = avl_inicializar();
+    if (avl != NULL) {
+        while (1) {
+            int op = menu_metodos("Árvore AVL");
+            printf("\n");
+            if (!op) { 
+                printf("FIM: Árvore AVL\n\n");
+                break;
+            }
+            switch (op) {
+                case 1:{
+                           int x;
+                           printf("Elemento para inserir: ");
+                           scanf("%d", &x);
+                           avl_inserir(avl,x);
+                           break;
+                       }
+                case 2:{
+                           int x;
+                           printf("Elemento para remover: ");
+                           scanf("%d", &x);
+                           if (avl_remover(avl,x)) {
+                               printf("REMOVIDO: %d\n", x);
+                           } else { printf("Elemento não encontrado para remoção\n"); }
+                           break;
+                       }
+                case 3:{
+                           int x;
+                           printf("Elemento para pesquisar: ");
+                           scanf("%d", &x);
+                           if (avl_pesquisar(avl,x)) {
+                               printf("Elemento encontrado\n");
+                           } else {
+                               printf("Elemento não encontrado\n");
+                           }
+                           break;
+                       }
+                case 4:{
+                           avl_imprimir(avl);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        avl_free(&avl);
+    } else { nullErr("<AVL> Árvore AVL"); }
+}
+
+void menuBicolor()
+{
+    Bicolor* arvore = bicolor_inicializar();
+    if (arvore != NULL) {
+        while (1) {
+            int op = menu_metodos("Árvore Bicolor");
+            printf("\n");
+            if (!op) {
+                printf("FIM: Árvore Bicolor\n\n");
+                break;
+            }
+            switch (op) {
+                case 1:{
+                           char* x = new_string("Elemento para inserir: ");
+                           if (x != NULL) { bicolor_inserir(arvore,x); }
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string("Elemento para remover: ");
+                           if (x != NULL) {
+                               if (bicolor_pesquisar(arvore,x)) {
+                                   bicolor_remover(arvore,x);
+                                   printf("REMOVIDO: %s\n", x);
+                               } else {
+                                   printf("Elemento não encontrado na estrutura\n");
+                               }
+                               free(x);
+                           }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string("Elemento para pesquisar: ");
+                           if (x != NULL) {
+                               if (bicolor_pesquisar(arvore,x)) {
+                                   printf("Elemento encontrado\n");
+                               } else {
+                                   printf("Elemento não encontrado\n");
+                               }
+                               free(x);
+                           }
+                           break;
+                       }
+                case 4:{
+                           bicolor_imprimir(arvore);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        bicolor_free(&arvore);
+    } else { nullErr("<Tree> Árvore Bicolor"); }
+}
+
+void menu234()
+{
+    Arvore234* arvore = arvore234_inicializar();
+    if (arvore != NULL) {
+        while (1) {
+            int op = menu_metodos("Árvore 2-3-4");
+            printf("\n");
+            if (!op) {
+                printf("FIM: Árvore 2-3-4\n\n");
+                break;
+            }
+            switch (op) {
+                case 1:{
+                           char* x = new_string("Elemento para inserir: ");
+                           if (x != NULL) { arvore234_inserir(arvore,x); }
+                           break;
+                       }
+                case 2:{
+                           char* x = new_string("Elemento para remover: ");
+                           if (x != NULL) {
+                               if (arvore234_pesquisar(arvore,x)) {
+                                   arvore234_remover(arvore,x);
+                                   printf("REMOVIDO: %s\n", x);
+                               } else {
+                                   printf("Elemento não encontrado na estrutura\n");
+                               }
+                               free(x);
+                           }
+                           break;
+                       }
+                case 3:{
+                           char* x = new_string("Elemento para pesquisar: ");
+                           if (x != NULL) {
+                               if (arvore234_pesquisar(arvore,x)) {
+                                   printf("Elemento encontrado\n");
+                               } else {
+                                   printf("Elemento não encontrado\n");
+                               }
+                               free(x);
+                           }
+                           break;
+                       }
+                case 4:{
+                           arvore234_imprimir(arvore);
+                           break;
+                       }
+                default:{
+                            printf("Opção inválida\n");
+                            break;
+                        }
+            }
+            printf("\n");
+        }
+        arvore234_free(&arvore);
+    } else { nullErr("<Tree> Árvore 2-3-4"); }
+}
 
 void menuTrie()
 {
@@ -472,6 +841,9 @@ void menuTrie()
 }
 
 // ===== TABELAS HASH =====
+//  1. Tabela Direta c/ Reserva: Linear Overflow Area
+//  2. Tabela Direta c/ Rehash: Single-Step Linear Probe
+//  3. Tabela indireta c/ Listas Lineares: Tail Insertion Linked Lists
 void menuHashReserva()
 {
     int m,r;

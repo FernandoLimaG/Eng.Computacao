@@ -3,7 +3,7 @@
 FilaFlexivel* fila_flexivel_inicializar ()
 {
     FilaFlexivel* fila = (FilaFlexivel*)malloc(sizeof(FilaFlexivel));
-    if(fila == NULL) { mallocErr("<Linked-Stack>Pilha Flexível"); }
+    if(fila == NULL) { mallocErr("<FilaFlexivel*>Fila Flexível"); }
     else {
         fila->primeiro = nova_celula(NULL);
         if (fila->primeiro == NULL) {
@@ -30,10 +30,10 @@ static int validar_estrutura (FilaFlexivel* p)
 {
     int resp;
     if(p == NULL) {
-        nullErr("<Linked-Stack>Pilha Flexível");
+        nullErr("<FilaFlexivel*>Fila Flexível");
         resp = 0;
     } else if (p->primeiro == NULL) {
-        nullErr("<Linked-Stack>Pilha Flexível");
+        nullErr("<FilaFlexivel*>Fila Flexível");
         resp = 0;
     } else { resp = 1; }
     return resp;
@@ -59,7 +59,7 @@ char* fila_flexivel_remover (FilaFlexivel* p)
 {
     char* out = NULL;
     if (validar_estrutura(p)) {
-        if (isEmpty(p)) { underflow("<Linked-Stack>Pilha Flexível"); }
+        if (isEmpty(p)) { underflow("<FilaFlexivel*>Pilha Flexível"); }
         else {
             Celula* tmp = p->primeiro->prox;
             out = tmp->elemento;

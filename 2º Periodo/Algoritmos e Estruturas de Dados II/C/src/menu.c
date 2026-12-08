@@ -34,6 +34,103 @@ int menu_estruturas()
     return op;
 }
 
+int menu_principal()
+{
+    int op;
+    printf("===== Menu Estruturas =====\n");
+    printf("1. Estruturas de Dados\n2. Algoritmos de Ordenação em Memória Primária\n0. Sair\nEscolha: ");
+    scanf("%d",&op);
+    return op;
+}
+
+// ===== ORDENAÇÃO =====
+void menu_ordenacao()
+{
+    int n;
+    int *original, *ordenado;
+
+    // Medição de Desempenho
+    struct timespec inicio,fim;
+
+
+    while (1) {
+        int op;
+        char *algoritmo = NULL;
+
+        printf("===== Menu: Ordenação =====\n");
+        printf("1. Bubble Sort\n2. Selection Sort\n3. Insertion Sort\n4. Heap Sort\n5. Merge Sort\n6. Quick sort\n0. Retornar\nEscolha: ");
+        scanf("%d",&op);
+        printf("\n");
+
+        if (!op) { break; }
+
+        // -- Criar e Duplicar o vetor para comparação lado a lado
+        original = gerar_vetor(&n);
+        ordenado = copiar_vetor(original,n);
+
+        switch(op) {
+            case 1: {
+                        algoritmo = "Bubble Sort";
+                        clock_gettime(CLOCK_MONOTONIC,&inicio);
+                        bubble_sort(ordenado,n);
+                        clock_gettime(CLOCK_MONOTONIC,&fim);
+
+                        break;
+                    }
+            case 2: {
+                        algoritmo = "Selection Sort";
+                        clock_gettime(CLOCK_MONOTONIC,&inicio);
+                        selection_sort(ordenado,n);
+                        clock_gettime(CLOCK_MONOTONIC,&fim);
+                        break;
+                    }
+            case 3: {
+                        algoritmo = "Insertion Sort";
+                        clock_gettime(CLOCK_MONOTONIC,&inicio);
+                        insertion_sort(ordenado,n);
+                        clock_gettime(CLOCK_MONOTONIC,&fim);
+                        break; 
+                    }
+            case 4: {
+                        algoritmo = "Heap Sort";
+                        clock_gettime(CLOCK_MONOTONIC,&inicio);
+                        heap_sort(ordenado,n);
+                        clock_gettime(CLOCK_MONOTONIC,&fim);
+                        break;
+                    }
+            case 5: {
+                        algoritmo = "Merge Sort";
+                        clock_gettime(CLOCK_MONOTONIC,&inicio);
+                        merge_sort(ordenado,n);
+                        clock_gettime(CLOCK_MONOTONIC,&fim);
+                        break; 
+                    }
+            case 6: {
+                        algoritmo = "Quick Sort";
+                        clock_gettime(CLOCK_MONOTONIC,&inicio);
+                        quick_sort(ordenado,n);
+                        clock_gettime(CLOCK_MONOTONIC,&fim);
+                        break;
+                    }
+            default: {
+                         printf("Opção inválida, tente novamente\n\n");
+                         break;
+                     }
+        }
+
+        // -- Cálculo de Tempo
+        double tempo = (fim.tv_sec - inicio.tv_sec) + (fim.tv_nsec - inicio.tv_nsec)/1e6;
+
+        printf("----- Ordenação: %s -----\n", algoritmo);
+        printf("Vetor Original: ");
+        printv(original,n);
+        printf("Vetor Ordenado: ");
+        printv(ordenado,n);
+        printf("Desempenho: %.6f milisegundos\n\n", tempo);
+    }
+    printf("FIM: Ordenação\n");
+}
+
 // ===== ESTRUTURAS LINEARES =====
 //  1. Pilha
 //  2. Fila

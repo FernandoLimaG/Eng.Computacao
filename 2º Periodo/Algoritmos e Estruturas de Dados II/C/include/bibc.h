@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <math.h>
 
 // ===== Custom Libs =====
@@ -41,5 +42,8 @@
 //  6. Aux
 #include "menu.h"
 #include "auxiliar.h"
+
+//  7. Ordenação
+#include "ordenacao.h"
 
 #endif //BIBC_H

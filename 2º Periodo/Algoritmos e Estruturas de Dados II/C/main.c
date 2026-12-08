@@ -1,6 +1,6 @@
 #include "include/bibc.h"
 
-int main (void)
+void estruturas ()
 {
     while (1) {
         int op = menu_estruturas();
@@ -24,8 +24,27 @@ int main (void)
             case 15:{ menuHashReserva(); break; }
             case 16:{ menuHashRehash(); break; }
             case 17:{ menuHashIndireta(); break; }
-            default:{ printf(/*"Opção inválida\n"*/"[INOP]\n\n"); break; }
+            default:{ printf("Opção inválida\n\n"); break; }
         }
+    }
+    printf("FIM: Estruturas de Dados\n");
+}
+
+int main (void)
+{
+    // -- SEED: Random Array GEN
+    srand(time(NULL));
+
+    while (1) {
+        int op = menu_principal();
+        printf("\n");
+        if (!op) { break; }
+        switch(op) {
+            case 1:{ estruturas(); break; }
+            case 2:{ menu_ordenacao(); break; }
+            default:{ printf("Opção inválida\n"); break; }
+        }
+        printf("\n");
     }
 
     printf("FIM DO PROGRAMA\n");

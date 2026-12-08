@@ -2,10 +2,10 @@
 #define MENU_H
 
 // ===== Principal =====
+int menu_principal();
 int menu_estruturas();
 
 // ===== Métodos =====
-int menu_estruturas();
 int menu_metodos(char* estrutura);
 int menu_metodos_lista(char* tipo);
 
@@ -36,5 +36,8 @@ void menuTrie();
 void menuHashReserva();
 void menuHashRehash();
 void menuHashIndireta();
+
+//  6. Ordenação
+void menu_ordenacao();
 
 #endif

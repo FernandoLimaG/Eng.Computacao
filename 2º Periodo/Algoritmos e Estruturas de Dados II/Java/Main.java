@@ -214,9 +214,9 @@ public class Main
     {
         int cap;
         do {
-            cap = Auxiliar.lerInt("Capacidade máxima: ",sc);
-            if (cap <= 0) System.out.println("Capacidade inválida, tente novamente\n");
-        } while (cap <= 0);
+            cap = Auxiliar.lerInt("Capacidade da estrutura [MIN=3;MAX=50]: ",sc);
+            if (cap < 3 || cap > 50) System.out.println("Capacidade inválida, tente novamente\n");
+        } while (cap < 3 || cap > 50);
         return cap;
     }
 }

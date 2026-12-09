@@ -1,0 +1,257 @@
+\documentclass[12pt,a4paper,titlepage]{article}
+
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage[portuguese]{babel}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+
+\newcommand{\cifra}{./img/cifras/cifra}
+\newcommand{\sectionbreak}{\clearpage}
+\setminted{
+    style=default,
+    fontsize=\small,
+    fontfamily=tt,
+    linenos=true,
+    firstnumber=1,
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    framesep=3mm,
+    framerule=0.4pt,
+    rulecolor=\color{black},
+    bgcolor=gray!5,
+    tabsize=4,
+    autogobble=true,
+    breaklines=true,
+    breakautoindent=true,
+    breakanywhere=false,
+    samepage=false
+}
+\graphicspath{ {./img}{./../../../../} }
+
+\title{Algoritmos e Estruturas de Dados III\\Resumo - P3}
+\author{
+    \includegraphics[scale=0.3]{puc}
+    \\[1.5em]
+    Fernando de Lima Gonçalves
+}
+\date{Belo Horizonte\\2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Introdução}
+
+A criptografia possui como tópicos centrais diversos aspectos pertinentes a \textbf{\textit{Segurança da Informação}} como:
+
+\begin{itemize}
+    \item \textbf{Confidencialidade:} Manter as informações privadas.
+    \item \textbf{Integridade de Dados:} Garantir os dados não alterados.
+    \item \textbf{Autenticação:} Estabelecer a identidade de um usuário ou sistema.
+    \item \textbf{Não-repúdio:} Impedir que uma pessoa ou sistema negue ter feito uma operação ou enviado uma mensagem.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Criptografia}
+    \includegraphics[width=\textwidth]{criptografia_base}
+    \label{fig:criptografia-base}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\section{Cifras}
+
+A forma mais rudimentar e antiga da criptografia pode ser ilustrada pelas Cifras. Estes modelos apresentam formas simples e lineares de cifragem sendo 
+facilmente decifrados.
+
+\subsection{Cifra de César}
+
+\begin{itemize}
+    \item \underline{Chave}: \texttt{NÃO} - Deslocamento fixo 3 caráter.
+    \item \underline{Cifragem}: Cada caráter é deslocado 3 posições para frente. \[ \boxed{E(x) = (x+3) \bmod 26} \]
+    \item \underline{Decifragem}: Deslocar caráter cifrado 3 posições para trás. \[ \boxed{D(x) = (x-3) \bmod 26 }\]
+    \item \underline{Segurança}: Praticamente nula - Não há chave e tamanho do deslocamento é público.
+\end{itemize}
+
+
+\begin{figure}[h]
+    \centering
+    \caption{Cifra de César}
+    \includegraphics[width=\textwidth]{\cifra-cesar}
+    \label{fig:cifra-cesar}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\clearpage\subsection{Cifra de Substituição}
+
+\begin{itemize}
+    \item \underline{Chave}: \texttt{SIM} - Tabela \texttt{caráter/substituto}.
+    \item \underline{Cifragem}: Substituir o caráter por respectivo da chave.
+    \item \underline{Decifragem}: Substituir o caráter cifrado por respectivo da chave.
+    \item \underline{Segurança}: Muito baixa.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Cifra de Substituição}
+    \includegraphics[width=\textwidth]{\cifra-substituicao}
+    \label{fig:cifra-substituicao}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\clearpage\subsection{Cifra de Vigenére}
+
+\begin{itemize}
+    \item \underline{Chave}: \texttt{SIM} - Delta de deslocamento.
+    \item \underline{Cifragem}: $\boxed{C(x) = char_{texto} + \Delta(char_{texto} - char_{chave})}$
+    \item \underline{Decifragem}: $\boxed{M(x) = char_{cifra} - \Delta(char_{cifra} - char_{chave})}$
+    \item \underline{Segurança}: Baixa.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Cifra de Vigenére - Tabela}
+    \includegraphics[scale=0.7]{\cifra-vigenere}
+    \label{fig:cifra-vigenere_tabela}
+    \small{\\Professor da Disciplina}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \caption{Cifra de Vigenére - Exemplo}
+    \includegraphics[scale=0.7]{\cifra-vigenere2}
+    \label{fig:cifra-vigenere_exemplo}
+    \small{\\Professor da Disciplina}
+\end{figure}
+
+\clearpage\subsection{Cifra de Transposição}
+
+\begin{itemize}
+    \item \underline{Chave}: \texttt{SIM} - valor de troca \texttt{k}.
+    \item \underline{Cifragem}: Símbolos são trocados de lugar - $\boxed{c = E(k,m)}$
+    \item \underline{Decifragem}: Símbolos são trocados de lugar - $\boxed{m = D(k,c)}$
+    \item \underline{Segurança}: Baixa.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Cifra de Transposição}
+    \includegraphics[width=\textwidth]{\cifra-transposicao}
+    \label{fig:cifra-transposicao}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\clearpage\subsection{Cifra das Colunas}
+
+\begin{itemize}
+    \item \underline{Chave}: \texttt{SIM} - Matriz de Símbolo.
+    \item \underline{Cifragem}: Escrever linha-a-linha a mensagem e cifrar coluna-a-coluna na ordem crescente da chave.
+    \item \underline{Decifragem}: Escrever coluna-a-coluna a cifra e obter a mensagem linha-a-linha na ordem crescente da chave.
+    \item \underline{Segurança}: Baixa.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Cifra das Colunas}
+    \includegraphics[width=\textwidth]{\cifra-colunas}
+    \label{fig:cifra-colunas}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \caption{Cifra das Colunas - Decifragem}
+    \label{tab:cifra-colunas-decifragem}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        C & A & R & O\\
+        \hline
+        2 & 1 & 4 & 3\\
+        \hline\hline
+        F & I & M & D\\
+        \hline
+        E & S & E & M\\
+        \hline
+        A & N & A & -\\
+        \hline
+    \end{tabular}
+    \\\small{Autor do texto}
+\end{table}
+
+\section{Criptografia Simétrica}
+
+A criptografia simétrica se refere a sistemas/algoritmos onde a \textbf{mesma chave} é utilizada no processo de cifragem e decifragem.
+
+\begin{figure}[h]
+    \centering
+    \caption{Criptografia Simétrica}
+    \includegraphics[width=\textwidth]{criptografia_simetrica}
+    \label{fig:criptografia-simetrica}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\subsection{Cifras de Fluxo}
+
+A cifragem nas chamadas \texttt{Cifras de Fluxo} é feita bit a bit (ou símbolo a símbolo) convertendo imediatamente um símbolo do texto em um símbolo cifrado.
+
+\begin{itemize}
+    \item Cifragem combina os bits de um fluxo de bits (\texttt{bitstream}) com os bits de uma chave (\texttt{keystream}).
+    \item Cifragem geralmente feita por uma simples operação \texttt{XOR}.
+\end{itemize}
+
+\begin{table}[h]
+    \centering
+    \caption{XOR - Tabela Verdade}
+    \label{tab:xor-tabela_verdade}
+    \begin{tabular}{|c|c||c|}
+        \hline
+        Mensagem(m) & Chave(k) & Cifra ($k \oplus m$)\\
+        \hline\hline
+        0 & 0 & 0\\
+        \hline
+        0 & 1 & 1\\
+        \hline
+        1 & 0 & 1\\
+        \hline
+        1 & 1 & 0\\
+        \hline
+    \end{tabular}
+    \\\small{Autor do texto}
+\end{table}
+
+\clearpage\subsection{Cifras de Bloco}
+
+A cifragem nas chamadas \texttt{Cifras de Blocos} é feita, como o próprio nome indica, em blocos contendo vários símbolos. A cifra é feita em torno de um grupo
+de símbolos.
+
+\textbf{Ex:} Transposição de Colunas.
+
+%\begin{itemize}
+%\end{itemize}
+
+\section{Criptografia Assimétrica}
+
+A criptografia assimétrica se refere a sistemas/algoritmos onde \textbf{diferentes chave} são utilizadas no processo de cifragem e decifragem, mas, 
+geralmente apresentam processo bidirecional.
+
+\begin{itemize}
+    \item \textbf{Cifragem:} $\boxed{c = E(k1,m)}$
+    \item \textbf{Decifragem:} $\boxed{m = D(k2,c)}$
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \caption{Criptografia Assimétrica}
+    \includegraphics[width=\textwidth]{criptografia_assimetrica}
+    \label{fig:criptografia-assimetrica}
+    \small{Professor da Disciplina}
+\end{figure}
+
+\section{Criptografia de Curvas Elípticas - ECC}
+
+\end{document}

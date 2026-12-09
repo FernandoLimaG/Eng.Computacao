@@ -1,0 +1,59 @@
+\documentclass[12pt,a4paper,titlepage]{article}
+
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{bytefield}
+\usepackage[portuguese]{babel}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+
+\graphicspath{ {./../../../../} }
+
+\title{Trabalho em Sala - Ponto Flutuante RISC-V}
+\author{
+    \includegraphics[scale=0.3]{puc}
+    \\[1.5em]
+    Fernando de Lima Gonçalves
+    Fernando Pinto de Queiroz
+}
+\date{Belo Horizonte\\2026}
+
+\begin{document}
+\maketitle
+
+\section{Respostas}
+
+\begin{enumerate}
+    \item
+    \begin{enumerate}
+        \item
+            \textbf{Binário:} 1011 1110 0010 0000 0000 0000 0000 0000
+        \item
+            \textbf{IEEE 754:}
+            \begin{center}
+                \resizebox{\linewidth}{!}{%
+                \begin{bytefield}[bitwidth=1.15em]{32}
+                    \bitheader[endianness=big]{0,22,23,30,31} \\
+                    \bitbox{1}{1}
+                    \bitbox{8}{01111100}
+                    \bitbox{23}{01000000000000000000000} \\
+                    \bitbox{1}{S}
+                    \bitbox{8}{Expoente}
+                    \bitbox{23}{Fração}
+                \end{bytefield}
+            }
+            \end{center}
+        \item
+            \textbf{Hexadecimal:} 0xBE200000
+    \end{enumerate}
+
+    \item
+        \begin{enumerate}
+            \item
+                Sinal: 0 ; Expoente Armazenado: 1 ; Fração: 0
+            \item
+
+        \end{enumerate}
+\end{enumerate}
+
+\end{document}

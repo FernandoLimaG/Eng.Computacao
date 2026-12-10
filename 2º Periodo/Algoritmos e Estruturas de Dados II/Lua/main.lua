@@ -1,4 +1,4 @@
--- Funções de Menu (CLI)
+-- TUI: Menu
 local menu_metodos
 local menu_arvores
 local menu_tabelas
@@ -6,7 +6,9 @@ local menu_lineares
 local menu_flexivel
 local menu_principal
 local pilha_linear
+local filha_linear
 local arvore_abp
+local hash_reserva
 
 -- Leitura de entrada
 local ler_int
@@ -29,6 +31,8 @@ local function main()
             print("INOP")
         elseif op == 3 then
             menu_arvores()
+        elseif op == 4 then
+            menu_tabelas()
         else
             print("Opção inválida\n")
         end
@@ -60,7 +64,7 @@ end
 
 menu_lineares = function()
     print("===== Estruturas Lineares =====")
-    io.write("1. Pilha Linear\n2. INOP\nEscolha: ")
+    io.write("1. Pilha Linear\n2. Fila Linear\n3. Lista Linear\nEscolha: ")
     local op = tonumber(io.read())
     print()
     if op > 0 then
@@ -68,6 +72,8 @@ menu_lineares = function()
         local cap = tonumber(io.read())
         if op == 1 then
             pilha_linear(cap)
+        elseif op == 2 then
+            fila_linear(cap)
         end
     end
 end
@@ -86,13 +92,29 @@ menu_arvores = function()
     end
 end
 
+menu_tabelas = function()
+    print("===== Tabelas Hash =====")
+    io.write("1. Hash com reserva\n2. Hash com rehash\n3. Hash indireta com Lista simples\n0. Retornar\nEscolha: ")
+    local op = tonumber(io.read())
+    print()
+    if op < 0 then
+        error("Opção inválida")
+    elseif op > 0 then
+        if op == 1 then
+            hash_reserva()
+        else
+            print("Opção inválida\n")
+        end
+    end
+end
+
 -- Pilha Linear
 pilha_linear = function(cap)
     -- Seletor de método ou saída
     local op
 
     -- Objeto Pilha Linear
-    local PilhaLinear = require("modules.PilhaLinear")
+    local PilhaLinear = require("modules.lineares.PilhaLinear")
     local pilha = PilhaLinear.new(cap)
 
     while true do
@@ -136,13 +158,63 @@ pilha_linear = function(cap)
     end
 end
 
+-- Fila Linear
+fila_linear = function(cap)
+    -- Seletor de método ou saída
+    local op
+
+    -- Objeto Fila Linear
+    local FilaLinear = require("modules.lineares.FilaLinear")
+    local fila = FilaLinear.new(cap)
+
+    while true do
+        op = menu_metodos()
+        print()
+        if op == 0 then
+            break
+
+        elseif op == 1 then
+            local x = ler_string("Elemento para inserir: ")
+            local sucesso,resultado = pcall(fila.inserir,fila,x)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 2 then
+            local sucesso,resultado = pcall(fila.remover,fila)
+
+            if sucesso then
+                print("REMOVIDO: " .. resultado)
+            else
+                print(resultado)
+            end
+
+        elseif op == 3 then
+            local x = ler_string("Elemento para pesquisar: ")
+            if fila:buscar(x) then
+                print("Elemento encontrado na estrutura")
+            else
+                print("Elemento não encontrado na estrutura")
+            end
+
+        elseif op == 4 then
+            print("===== Fila Linear =====")
+            fila:imprimir()
+
+        else 
+            print("Opção inválida\n")
+        end
+        print()
+    end
+end
+
 -- Árvore: ABP
 arvore_abp = function()
     -- Seletor de método ou saída
     local op
 
     -- Objeto Árvore ABP
-    local Abp = require("modules.Abp")
+    local Abp = require("modules.arvores.Abp")
     local arvore = Abp.new()
 
     while true do
@@ -178,6 +250,60 @@ arvore_abp = function()
 
         elseif op == 4 then
             arvore:imprimir()
+
+        else 
+            print("Opção inválida\n")
+        end
+        print()
+    end
+end
+
+-- Tabelas Hash
+hash_reserva = function()
+    -- Seletor de método ou saída
+    local op
+
+    -- Capacidade: m = Principal && r = Reserva
+    local m = ler_int("Capacidade da área PRINCIPAL da tabela: ")
+    local r = ler_int("Capacidade da área RESERVA da tabela: ")
+
+    -- Objeto: Tabela Hash com Reserva
+    local Reserva = require("modules.tabelas.Reserva")
+    local tabela = Reserva.new(m,r)
+
+    while true do
+        op = menu_metodos()
+        print()
+        if op == 0 then
+            break
+
+        elseif op == 1 then
+            local x = ler_string("Elemento para inserir: ")
+            local sucesso,resultado = pcall(tabela.inserir,tabela,x)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 2 then
+            local x = ler_string("Elemento para remover: ")
+            local sucesso,resultado = pcall(tabela.remover,tabela,x)
+
+            if sucesso then
+                print("REMOVIDO: " .. x)
+            else
+                print(resultado)
+            end
+
+        elseif op == 3 then
+            local x = ler_string("Elemento para pesquisar: ")
+            if tabela:buscar(x) then
+                print("Elemento encontrado na estrutura")
+            else
+                print("Elemento não encontrado na estrutura")
+            end
+
+        elseif op == 4 then
+            tabela:imprimir()
 
         else 
             print("Opção inválida\n")

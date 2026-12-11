@@ -1,4 +1,5 @@
 -- TUI: Menu
+local menu_listas
 local menu_metodos
 local menu_arvores
 local menu_tabelas
@@ -7,6 +8,7 @@ local menu_flexivel
 local menu_principal
 local pilha_linear
 local filha_linear
+local lista_linear
 local arvore_abp
 local hash_reserva
 
@@ -62,6 +64,14 @@ menu_metodos = function()
     return tonumber(io.read())
 end
 
+menu_listas = function()
+    print("===== Menu Métodos Lista =====")
+    print("1. Inserir Inicio\n2. Inserir Fim\n3. Inserir em posicao")
+    print("4. Remover Inicio\n5. Remover Fim\n6. Remover em posicao")
+    io.write("7. Pesquisar\n8. Imprimir\n0. Sair\nEscolha: ")
+    return tonumber(io.read())
+end
+
 menu_lineares = function()
     print("===== Estruturas Lineares =====")
     io.write("1. Pilha Linear\n2. Fila Linear\n3. Lista Linear\nEscolha: ")
@@ -74,6 +84,8 @@ menu_lineares = function()
             pilha_linear(cap)
         elseif op == 2 then
             fila_linear(cap)
+        elseif op == 3 then
+            lista_linear(cap)
         end
     end
 end
@@ -200,6 +212,93 @@ fila_linear = function(cap)
         elseif op == 4 then
             print("===== Fila Linear =====")
             fila:imprimir()
+
+        else 
+            print("Opção inválida\n")
+        end
+        print()
+    end
+end
+
+-- Lista Linear
+lista_linear = function(cap)
+    local op,x
+
+    local ListaLinear = require("modules.lineares.ListaLinear")
+    local lista = ListaLinear.new(cap)
+
+    while true do
+        op = menu_listas()
+        print()
+
+        if op >= 1 and op <= 3 then
+            x = ler_int("Elemento para inserir: ")
+        end
+
+        if op == 0 then
+            break
+
+        elseif op == 1 then
+            --local x = ler_string("Elemento para inserir: ")
+            local sucesso,resultado = pcall(lista.inserirInicio,lista,x)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 2 then
+            --local x = ler_string("Elemento para inserir: ")
+            local sucesso,resultado = pcall(lista.inserirFim,lista,x)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 3 then
+            --local x = ler_string("Elemento para inserir: ")
+            local pos = ler_int("Posicao para inserir: ")
+            local sucesso,resultado = pcall(lista.inserirPos,lista,x,pos)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 4 then
+            local sucesso,resultado = pcall(lista.removerInicio,lista)
+
+            if sucesso then
+                print("REMOVIDO: " .. resultado)
+            else
+                print(resultado)
+            end
+
+        elseif op == 5 then
+            local sucesso,resultado = pcall(lista.removerFim,lista)
+
+            if sucesso then
+                print("REMOVIDO: " .. resultado)
+            else
+                print(resultado)
+            end
+
+        elseif op == 6 then
+            local pos = ler_int("Posicao para remover: ")
+            local sucesso,resultado = pcall(lista.removerPos,lista,pos)
+
+            if sucesso then
+                print("REMOVIDO: " .. resultado)
+            else
+                print(resultado)
+            end
+
+        elseif op == 7 then
+            local x = ler_string("Elemento para pesquisar: ")
+            if lista:buscar(x) then
+                print("Elemento encontrado na estrutura")
+            else
+                print("Elemento não encontrado na estrutura")
+            end
+
+        elseif op == 8 then
+            print("===== Lista Linear =====")
+            lista:imprimir()
 
         else 
             print("Opção inválida\n")

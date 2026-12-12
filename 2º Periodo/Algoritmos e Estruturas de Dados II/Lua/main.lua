@@ -4,11 +4,16 @@ local menu_metodos
 local menu_arvores
 local menu_tabelas
 local menu_lineares
-local menu_flexivel
+local menu_flexiveis
 local menu_principal
+
+-- Estruturas
+local fila_linear
 local pilha_linear
-local filha_linear
 local lista_linear
+local fila_flexivel
+local pilha_flexivel
+--local lista_flexivel
 local arvore_abp
 local hash_reserva
 
@@ -30,7 +35,7 @@ local function main()
         elseif op == 1 then
             menu_lineares()
         elseif op == 2 then
-            print("INOP")
+            menu_flexiveis()
         elseif op == 3 then
             menu_arvores()
         elseif op == 4 then
@@ -78,14 +83,42 @@ menu_lineares = function()
     local op = tonumber(io.read())
     print()
     if op > 0 then
-        io.write("Capacidade da Estrutra: ")
-        local cap = tonumber(io.read())
+
+        local cap
+        repeat
+            cap = ler_int("Capacidade da estrutura [min:3 - max:50 | sair: -1]: ")
+            if cap == -1 then
+                print("Retornando...\n")
+                return
+            elseif cap <= 2 or cap > 50 then
+                print("Capacidade inválida - Digite um valor contido no intervalo 2 < CAPACIDADE <= 50\n")
+            end
+        until cap > 2 and cap <= 50
+        print()
+
         if op == 1 then
             pilha_linear(cap)
         elseif op == 2 then
             fila_linear(cap)
         elseif op == 3 then
             lista_linear(cap)
+        end
+    end
+end
+
+menu_flexiveis = function()
+    print("===== Estruturas Flexíveis =====")
+    io.write("1. Pilha Flexível\n2. Fila Flexível\n3. Lista Flexível\nEscolha: ")
+    local op = tonumber(io.read())
+    print()
+    if op > 0 then
+        if op == 1 then
+            pilha_flexivel()
+        elseif op == 2 then
+            fila_flexivel(cap)
+        elseif op == 3 then
+            print("[INOP]")
+            --lista_flexivel(cap)
         end
     end
 end
@@ -120,6 +153,7 @@ menu_tabelas = function()
     end
 end
 
+--[[ ========== Estruturas Lineares ========== ]]--
 -- Pilha Linear
 pilha_linear = function(cap)
     -- Seletor de método ou saída
@@ -168,6 +202,7 @@ pilha_linear = function(cap)
         end
         print()
     end
+    print("FIM: Pilha Linear\n")
 end
 
 -- Fila Linear
@@ -218,6 +253,7 @@ fila_linear = function(cap)
         end
         print()
     end
+    print("FIM: Fila Linear\n")
 end
 
 -- Lista Linear
@@ -305,8 +341,113 @@ lista_linear = function(cap)
         end
         print()
     end
+    print("FIM: Lista Linear\n")
 end
 
+--[[ ========== Estruturas Flexíveis ========== ]]--
+-- Pilha Flexível
+pilha_flexivel = function()
+    -- Seletor de método ou saída
+    local op
+
+    -- Objeto
+    local PilhaFlexivel = require("modules.flexiveis.PilhaFlexivel")
+    local pilha = PilhaFlexivel.new(cap)
+
+    while true do
+        op = menu_metodos()
+        print()
+        if op == 0 then
+            break
+
+        elseif op == 1 then
+            local x = ler_string("Elemento para inserir: ")
+            local sucesso,resultado = pcall(pilha.inserir,pilha,x)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 2 then
+            local sucesso,resultado = pcall(pilha.remover,pilha)
+
+            if sucesso then
+                print("REMOVIDO: " .. resultado)
+            else
+                print(resultado)
+            end
+
+        elseif op == 3 then
+            local x = ler_string("Elemento para pesquisar: ")
+            if pilha:buscar(x) then
+                print("Elemento encontrado na estrutura")
+            else
+                print("Elemento não encontrado na estrutura")
+            end
+
+        elseif op == 4 then
+            print("===== Pilha Flexivel =====")
+            pilha:imprimir()
+
+        else 
+            print("Opção inválida\n")
+        end
+        print()
+    end
+    print("FIM: Pilha Flexível\n")
+end
+
+-- Fila Flexível
+fila_flexivel = function()
+    -- Seletor de método ou saída
+    local op
+
+    -- Objeto
+    local FilaFlexivel = require("modules.flexiveis.FilaFlexivel")
+    local fila = FilaFlexivel.new(cap)
+
+    while true do
+        op = menu_metodos()
+        print()
+        if op == 0 then
+            break
+
+        elseif op == 1 then
+            local x = ler_string("Elemento para inserir: ")
+            local sucesso,resultado = pcall(fila.inserir,fila,x)
+            if not sucesso then
+                print(resultado)
+            end
+
+        elseif op == 2 then
+            local sucesso,resultado = pcall(fila.remover,fila)
+
+            if sucesso then
+                print("REMOVIDO: " .. resultado)
+            else
+                print(resultado)
+            end
+
+        elseif op == 3 then
+            local x = ler_string("Elemento para pesquisar: ")
+            if fila:buscar(x) then
+                print("Elemento encontrado na estrutura")
+            else
+                print("Elemento não encontrado na estrutura")
+            end
+
+        elseif op == 4 then
+            print("===== Fila Flexivel =====")
+            fila:imprimir()
+
+        else 
+            print("Opção inválida\n")
+        end
+        print()
+    end
+    print("FIM: Fila Flexível\n")
+end
+
+--[[ ========== Árvores ========== ]]--
 -- Árvore: ABP
 arvore_abp = function()
     -- Seletor de método ou saída
@@ -355,9 +496,11 @@ arvore_abp = function()
         end
         print()
     end
+    print("FIM: Árvore ABP\n")
 end
 
--- Tabelas Hash
+--[[ ========== Tabelas Hash ========== ]]--
+-- Hash com reserva
 hash_reserva = function()
     -- Seletor de método ou saída
     local op
@@ -409,6 +552,7 @@ hash_reserva = function()
         end
         print()
     end
+    print("FIM: Tabela Hash c/ Reserva\n")
 end
 
 main()

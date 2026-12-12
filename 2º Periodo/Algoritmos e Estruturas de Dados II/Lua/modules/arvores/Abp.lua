@@ -1,4 +1,4 @@
-local NoAbp = require("modules.NoAbp")
+local NoAbp = require("modules.arvores.NoAbp")
 
 local Abp = {}
 Abp.__index = Abp

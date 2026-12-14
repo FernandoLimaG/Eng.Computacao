@@ -51,7 +51,7 @@ function FilaLinear:buscar(x)
 end
 
 function FilaLinear:imprimir()
-    print("[ " .. table.concat(self.fila, ", ", 1, self.tamanho) .. " ]")
+    print("Fila: [ " .. table.concat(self.fila, ", ", 1, self.n) .. " ]")
 end
 
 return FilaLinear

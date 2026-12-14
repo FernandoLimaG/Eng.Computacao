@@ -17,7 +17,7 @@ function ListaLinear:inserirInicio(elemento)
         error("List Overflow",0)
     end
 
-    for i=self.n,-1 do
+    for i=self.n,1,-1 do
         self.lista[i+1] = self.lista[i]
     end
     self.lista[1] = elemento
@@ -111,7 +111,7 @@ function ListaLinear:buscar(x)
 end
 
 function ListaLinear:imprimir()
-    print("[ " .. table.concat(self.lista, ", ", 1, self.n) .. " ]")
+    print("Lista: [ " .. table.concat(self.lista, ", ", 1, self.n) .. " ]")
 end
 
 return ListaLinear

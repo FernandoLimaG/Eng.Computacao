@@ -48,7 +48,7 @@ function PilhaLinear:buscar(x)
 end
 
 function PilhaLinear:imprimir()
-    print("[ " .. table.concat(self.pilha, ", ", 1, self.tamanho) .. " ]")
+    print("Pilha: [ " .. table.concat(self.pilha, ", ", 1, self.n) .. " ]")
 end
 
 return PilhaLinear

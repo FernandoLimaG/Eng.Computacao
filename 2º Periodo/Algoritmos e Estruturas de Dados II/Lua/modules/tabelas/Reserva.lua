@@ -75,22 +75,26 @@ end
 
 function Reserva:buscar(elemento)
     local pos
+    local out
     if not self:validar(elemento) then
         error("Argumento inválido")
     else
         pos = self:hash(elemento)
         if self:isFree(pos) then
-            pos = 0
-        elseif self.tabela[pos] ~= elemento then
+            out = 0
+        elseif self.tabela[pos] == elemento then
+            out = pos
+        else
             for i=1,self.r do
                 pos = self.m + i
                 if self.tabela[pos] == elemento then
+                    out = pos
                     break
                 end
             end
         end
     end
-    return pos 
+    return out
 end
 
 function Reserva:remover(elemento)

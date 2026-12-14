@@ -36,7 +36,7 @@ function Menu.executar()
             print(resultado)
         end
 
-        print()
+        --print()
     end
 
     print("FIM DO PROGRAMA")

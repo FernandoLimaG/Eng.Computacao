@@ -1,0 +1,162 @@
+\documentclass[a4paper]{article}
+
+\usepackage{tikz}
+\usepackage{pdfpages}
+\usepackage[brazilian]{babel}
+
+\newcommand{\preencher}[3]{
+    \node[
+        anchor=north west,
+        inner sep=0pt,
+        text width=163.76mm,
+        align=justify,
+        font=\small
+    ] at ([xshift=#1,yshift=-#2]current page.north west) {#3};
+}
+
+\begin{document}
+
+% ========== FICHAMENTO: Pagina 1 ==========
+\includepdf[
+    pages=3,
+    fitpaper=true,
+    pagecommand={
+        \begin{tikzpicture}[remember picture,overlay]
+            % Integrantes
+            \preencher{23.12mm}{52.04mm}{
+                Fernando de Lima Gonçalves -- 905004\\
+                Fernando Pinto de Queiroz -- 887197\\
+                João Pedro Mesquita Salgado Gil -- 732922
+            }
+            % Tema / área de interesse
+            \preencher{23.12mm}{79.69mm}{
+                Segurança em hardware aplicada a sistemas embarcados RISC-V.
+            }
+            % Como o artigo foi encontrado
+            \preencher{23.12mm}{100.43mm}{
+                Busca bibliográfica pela \textit{IEEE Xplore} na área de segurança em arquitetura RISC-V.
+                O tema foi escolhido unindo o interesse do grupo na área e relacionando-a a arquitetura de estudo da disciplina, o RISC-V.
+            }
+            % Referência completa (ABNT)
+            \preencher{23.12mm}{134.03mm}{
+                \scriptsize{MAO, Dunkai; XI, Lifeng; ZHANG, Fujia. Enhancing Data Security in RISC-V Embedded Systems: A Lightweight Architecture. In: 
+                IEEE INTERNATIONAL CONFERENCE ON TRUST, SECURITY AND PRIVACY IN COMPUTING AND COMMUNICATIONS (TRUSTCOM), 24., 2025. Anais [...]. 
+                IEEE, 2025. p. 3195–3200. DOI: 10.1109/Trustcom66490.2025.00382.}
+            }
+            % Tipo de publicação, veículo e ano
+            \preencher{23.12mm}{161mm}{
+                Artigo científico de conferência, publicado na 24ª IEEE International Conference on Trust, Security and Privacy in 
+                Computing and Communications (TrustCom), em 2025.
+            }
+            % Link ou DOI
+            \preencher{23.12mm}{178.26mm}{
+                https://doi.org/10.1109/Trustcom66490.2025.00382
+            }
+            % Palavras-chave
+            \preencher{23.12mm}{194.84mm}{
+                \textit{Tradução:} Mecanismos de segurança; processadores embarcados; RISC-V; exceções
+            }
+            % Problema e motivação
+            \preencher{23.12mm}{223.60mm}{
+                Sistemas embarcados RISC-V possuem restrições de recursos que dificultam a implementação de mecanismos complexos de segurança. 
+                A ausência de proteções adequadas favorece acessos indevidos à memória e execução não autorizada de instruções, comprometendo 
+                a integridade e a confidencialidade dos dados.
+            }
+        \end{tikzpicture}
+    }
+]{../Trabalho_Fichamento_Arquitetura.pdf}
+
+% ========== FICHAMENTO: Pagina 2 ==========
+\includepdf[
+    pages=4,
+    fitpaper=true,
+    pagecommand={
+        \begin{tikzpicture}[remember picture,overlay]
+            % Objetivo do artigo
+            \preencher{23.12mm}{29.29mm}{
+                Desenvolver uma arquitetura RISC-V leve, denominada NanoSafe, que integre mecanismos de proteção de memória e 
+                controle de privilégios ao hardware por meio do tratamento de interrupções e exceções
+            }
+            % Metodologia / abordagem
+            \preencher{23.12mm}{60.93mm}{
+                Projeto de um processador RISC-V com pipeline de cinco estágios, implementado em Chisel e sintetizado em FPGA. A validação foi realizada por 
+                testes diferenciais, comparando seu comportamento com um modelo de referência mediante o conjunto oficial \texttt{riscv-tests}.
+            }
+            % Principais ideias e resultados
+            \preencher{23.12mm}{100.58mm}{%
+                \begin{itemize}
+                    \item Desenvolvimento do NanoSafe, baseado na ISA RV64IMAZicsr\_Zifencei.
+                    \item Seleção de 10 exceções e 3 interrupções.
+                    \item Definição de uma política personalizada de prioridades.
+                    \item Tratamento centralizado de traps no estágio EX.
+                    \item Verificação de acessos à memória, instruções e privilégios.
+                    \item Aprovação em todos os testes oficiais aplicáveis.
+                    \item Utilização de aproximadamente 26.878 LUTs e 32 BRAMs de 36 Kbits na FPGA.
+                \end{itemize}%
+            }
+            % Conclusões dos autores
+            \preencher{23.12mm}{166.16mm}{
+                Os autores concluem que o tratamento personalizado de exceções permite integrar mecanismos fundamentais de proteção de dados e 
+                controle de privilégios ao processador, apresentando o NanoSafe como uma alternativa para sistemas embarcados com recursos limitados.
+            }
+            % Conceitos-chave / glossário
+            \preencher{23.12mm}{200mm}{%
+                \begin{itemize}
+                    \item Trap: transferência de controle decorrente de uma interrupção ou exceção.
+                    \item CSR: registradores de controle e estado.
+                    \item PMP: proteção de regiões físicas da memória.
+                    \item Pipeline Flush: descarte de instruções do pipeline.
+                    \item M-mode/U-mode: modos de execução com diferentes privilégios.
+                    \item FPGA: dispositivo lógico reconfigurável.
+                \end{itemize}%
+            }
+            % Citação relevante
+            \preencher{23.12mm}{249.45mm}{
+                \textit{“the overall system security is contingent upon the implementation of a robust and secure trap handler” (p. 3199).}
+            }
+        \end{tikzpicture}
+    }
+]{../Trabalho_Fichamento_Arquitetura.pdf}
+
+% ========== FICHAMENTO: Pagina 3 ==========
+\includepdf[
+    pages=5,
+    fitpaper=true,
+    pagecommand={
+        \begin{tikzpicture}[remember picture,overlay]
+            % Relação com arquitetura de computadores
+            \preencher{23.12mm}{39.34mm}{
+                O artigo aplica conceitos de \texttt{ISA RISC-V, pipeline, registradores, Program Counter, instruções Load/Store e endereçamento de memória}. 
+                A proposta modifica a lógica de controle do processador para detectar exceções, controlar privilégios e impedir alterações 
+                inválidas no estado arquitetural.
+            }
+            % Análise crítica
+            \preencher{23.12mm}{108.99mm}{%
+                \begin{itemize}
+                    \item Pontos fortes: implementação prática em FPGA e validação funcional dos mecanismos de segurança.
+                    \item Limitações: ausência de proteção contra ataques físicos, dependência de um tratador de traps seguro e 
+                    falta de comparações quantitativas de desempenho, consumo energético e sobrecarga de hardware.
+                    \item Avaliação: a proposta apresenta viabilidade de implementação, mas sua eficiência comparativa e 
+                    abrangência de proteção exigem investigação complementar.
+                \end{itemize}%
+            }
+            % Dúvidas e questões para discussão
+            \preencher{23.12mm}{164.63mm}{%
+                \begin{itemize}
+                    \item Qual a sobrecarga de hardware introduzida exclusivamente pelos mecanismos de segurança?
+                    \item Como detectar acessos indevidos que permanecem dentro de regiões válidas de memória?
+                    \item Qual o impacto do tratamento de exceções no desempenho do processador?
+                \end{itemize}%
+            }
+            % Próximas leituras
+            \preencher{23.12mm}{206.28mm}{%
+                \begin{itemize}
+                    \item Referência [5]: LU, T. A survey on RISC-V security: hardware and architecture. 2021. arXiv:2107.04175.
+                    \item Referência [12]: RISC-V FOUNDATION. RISC-V shadow stacks and landing pads. Relatório técnico, 2024.
+            \end{itemize}%
+            }
+        \end{tikzpicture}
+    }
+]{../Trabalho_Fichamento_Arquitetura.pdf}
+
+\end{document}

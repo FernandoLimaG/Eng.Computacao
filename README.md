@@ -63,6 +63,18 @@ contemplando códigos-fonte, trabalhos, exercícios e materiais complementares.
     make run
     ```
 
+    - Lua
+    ```bash
+    lua main.lua
+    ```
+> [!NOTE]
+> Para executar os códigos diretamente pelo terminal, é necessário que os compiladores, interpretadores e demais ferramentas de compilação 
+> estejam previamente instalados e devidamente configurados no ambiente. Caso não possua essas ferramentas, consulte os tutoriais de instalação abaixo.
+
+- Lua: [Lua - vídeo](https://www.youtube.com/watch?v=J9iZeIk2OII)
+- C/C++: [GCC MinGW - vídeo](https://www.youtube.com/watch?v=a1ctDgH9rO8)
+- Java JDK: [Java JDK (W10) - vídeo](https://www.youtube.com/watch?v=AyEvqn4lXCE)
+
 ## Documentação e mídias
 
 Os materiais complementares são disponibilizados em diretórios específicos:

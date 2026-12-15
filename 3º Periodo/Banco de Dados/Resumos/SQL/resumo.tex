@@ -1,0 +1,327 @@
+\documentclass[12pt,a4paper,titlepage]{article}
+
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage[portuguese]{babel}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+
+\setminted{
+    style=default,
+    fontsize=\small,
+    fontfamily=tt,
+    linenos=true,
+    firstnumber=1,
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    framesep=3mm,
+    framerule=0.4pt,
+    rulecolor=\color{black},
+    bgcolor=gray!5,
+    tabsize=4,
+    autogobble=true,
+    breaklines=true,
+    breakautoindent=true,
+    breakanywhere=false,
+    samepage=false
+}
+
+\graphicspath{ {./../../../../}{./img/} }
+
+\newcommand{\sectionbreak}{\clearpage}
+\newcommand{\formato}{./code/sql/formato/}
+\newcommand{\criar}{./code/sql/exercicios/criar_bd/}
+\newcommand{\pesquisa}{./code/sql/exercicios/pesquisas/}
+
+\title{Banco de Dados\\Resumo - 3ª Prova}
+\author{
+    \includegraphics[scale=0.3]{puc}
+    \\[1.3em]
+    Fernando de Lima Gonçalves
+}
+\date{Belo Horizonte\\2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Modelo Entidade-Relacionamento (MER)}
+
+Entidade relacionamento é...
+
+\subsection{Diagrama Entidade-Relacionamento (DER)}
+
+\section{Modelo Relacional}
+
+\section{SQL}
+
+\begin{itemize}
+    \item Linguagem Padrão dos SGBDs de modelo relacional.
+    \item \texttt{DDL \text{e} DML}.
+\end{itemize}
+
+\subsection{DDL}
+
+Para definição de dados usa-se "\texttt{DDL: Data Definition Language}" e podemos modificar a estrutura do BD utilizando: 
+\texttt{CREATE, ALTER \text{e} DROP}.
+
+\begin{enumerate}
+    \item TABLE (tabela):
+        \begin{itemize}
+            \item Metadados são guardados no dicionário de dados (catálogo).
+            \item Podem existir restrições \textit{(constraints)} para colunas e para tabelas.
+            \item Restrições \textit{(constraints)} garantes que regras sejam aplicadas aos dados quando linhas são inseridas, apagadas ou modificadas.
+        \end{itemize}
+    \item INDEX (índice):
+        \begin{itemize}
+            \item item
+        \end{itemize}
+    \item VIEW (visualização):
+        \begin{itemize}
+            \item item
+        \end{itemize}
+\end{enumerate}
+
+\subsubsection{CREATE}
+
+Criar Tabela, índice ou view
+
+\inputminted{sql}{\formato create_table.sql}
+\inputminted{sql}{\formato create_index.sql}
+\inputminted{sql}{\formato create_view.sql}
+
+\subsubsection{ALTER}
+
+Modificar Tabela
+
+\inputminted{sql}{\formato alter_table.sql}
+
+\subsubsection{DROP}
+
+Deletar Tabela ou índice
+
+\inputminted{sql}{\formato drop_table.sql}
+\inputminted{sql}{\formato drop_index.sql}
+
+\subsection{DML}
+
+\texttt{DML: Data Manipulation Language}
+
+\subsubsection{INSERT}
+
+\inputminted{sql}{\formato insert.sql}
+
+\subsubsection{SELECT}
+
+\inputminted{sql}{\formato select.sql}
+
+\subsubsection{UPDATE}
+
+\inputminted{sql}{\formato update.sql}
+
+\subsubsection{DELETE}
+
+\inputminted{sql}{\formato delete.sql}
+
+\clearpage\section{Exercícios SQL}
+
+As tabelas e pesquisas foram desenvolvidas com: \texttt{LLM ChatGPT-6.2}
+
+\subsection{Criar Tabelas}
+
+\inputminted{sql}{\criar create.sql}
+
+\subsection{Popular Tabelas}
+
+\inputminted{sql}{\criar popular.sql}
+
+\clearpage\subsection{Enunciados}
+
+\subsubsection{Pesquisas Simples -- SELECT}
+
+\begin{enumerate}
+    \item Exiba todos os funcionários ativos.
+
+    \item Exiba nome, cargo e salário dos funcionários que 
+          recebem entre R\$ 7.000 e R\$ 12.000.
+
+    \item Exiba os clientes localizados em MG ou SP.
+
+    \item Exiba os projetos que ainda não possuem data 
+          de encerramento.
+
+    \item Exiba os funcionários admitidos entre 2020 e 2024.
+
+    \item Exiba todos os segmentos de clientes, sem repetições.
+\end{enumerate}
+
+
+\subsubsection{Ordenação -- ORDER BY}
+
+\begin{enumerate}
+    \item Ordene os funcionários por salário decrescente.
+
+    \item Exiba os projetos ordenados pelo status crescente 
+          e, dentro de cada status, pelo orçamento decrescente.
+
+    \item Exiba os três funcionários com os maiores salários.
+
+    \item Exiba os cinco projetos mais antigos, ordenados 
+          pela data de início.
+\end{enumerate}
+
+
+\subsubsection{Funções Agregadas}
+
+\begin{enumerate}
+    \item Determine a quantidade total de funcionários.
+
+    \item Calcule a média salarial dos funcionários ativos.
+
+    \item Determine o menor e o maior salário da empresa.
+
+    \item Calcule a soma dos orçamentos dos projetos concluídos.
+
+    \item Determine quantos salários distintos existem.
+
+    \item Calcule o custo total de mão de obra registrado 
+          em todas as alocações.
+\end{enumerate}
+
+
+\subsubsection{Agrupamento -- GROUP BY e HAVING}
+
+\begin{enumerate}
+    \item Determine a quantidade de clientes por estado.
+
+    \item Determine a quantidade de projetos por status.
+
+    \item Calcule a média salarial por departamento, utilizando 
+          seu identificador.
+
+    \item Exiba os departamentos com pelo menos três funcionários.
+
+    \item Exiba os departamentos cuja média salarial seja 
+          superior a R\$ 9.000.
+
+    \item Determine a quantidade de funcionários admitidos 
+          em cada ano.
+
+    \item Exiba os clientes cujo orçamento acumulado de 
+          projetos ultrapasse R\$ 1.000.000.
+
+    \item Exiba os funcionários que possuem mais de uma alocação.
+\end{enumerate}
+
+
+\subsubsection{Junções -- JOIN}
+
+\begin{enumerate}
+    \item Exiba o nome de cada funcionário e seu respectivo 
+          departamento.
+
+    \item Exiba o nome dos projetos e seus respectivos clientes.
+
+    \item Exiba o nome dos funcionários, dos projetos em que 
+          trabalham e as horas trabalhadas.
+
+    \item Exiba todos os departamentos, inclusive aqueles 
+          sem funcionários, e suas quantidades de funcionários.
+
+    \item Exiba todos os clientes, inclusive aqueles sem 
+          projetos, e suas quantidades de projetos.
+
+    \item Exiba todos os projetos e seus custos de mão de 
+          obra, apresentando zero quando não houver alocações.
+
+    \item Exiba o nome do funcionário, departamento, projeto 
+          e cliente em uma única consulta.
+
+    \item Exiba os pares de funcionários distintos que pertencem 
+          ao mesmo departamento, sem repetir pares.
+\end{enumerate}
+
+
+\subsubsection{Consultas Aninhadas sem Correlação}
+
+\begin{enumerate}
+    \item Exiba os funcionários que recebem acima da média 
+          salarial global.
+
+    \item Exiba os funcionários que recebem o maior salário 
+          da empresa.
+
+    \item Exiba os projetos cujo orçamento seja superior à 
+          média global dos orçamentos.
+
+    \item Exiba os funcionários que pertencem a departamentos 
+          localizados em São Paulo, utilizando \texttt{IN}.
+
+    \item Exiba os clientes que não possuem projetos, 
+          utilizando \texttt{NOT IN}.
+\end{enumerate}
+
+
+\subsubsection{Consultas Aninhadas com Correlação}
+
+\begin{enumerate}
+    \item Exiba os funcionários que recebem acima da média 
+          salarial do próprio departamento.
+
+    \item Exiba os funcionários que recebem o maior salário 
+          do próprio departamento, incluindo empates.
+
+    \item Exiba os projetos cujo orçamento seja superior à 
+          média dos projetos do mesmo cliente.
+
+    \item Exiba os clientes que possuem pelo menos um projeto 
+          em andamento, utilizando \texttt{EXISTS}.
+
+    \item Exiba os funcionários que não possuem nenhuma 
+          alocação, utilizando \texttt{NOT EXISTS}.
+
+    \item Exiba os departamentos que possuem pelo menos um 
+          funcionário com salário superior à média salarial 
+          global.
+
+    \item Exiba os clientes que possuem projetos, mas nenhum 
+          projeto cancelado.
+\end{enumerate}
+
+
+\subsubsection{Criação de Views}
+
+\begin{enumerate}
+    \item \sloppy Crie uma view \texttt{vw\_funcionarios\_ativos} 
+          contendo nome, departamento, cargo e salário 
+          dos funcionários ativos.
+
+    \item Crie uma view \texttt{vw\_projetos\_clientes} 
+          contendo nome do projeto, nome do cliente, 
+          orçamento e status.
+
+    \item Crie uma view \texttt{vw\_custo\_projetos} 
+          contendo o orçamento, custo total de mão de 
+          obra e diferença entre esses valores para cada 
+          projeto, inclusive projetos sem alocações.
+\end{enumerate}
+
+
+\subsubsection{Criação de Índices}
+
+\begin{enumerate}
+    \item Crie um índice simples sobre \texttt{salario} da tabela \texttt{funcionario}.
+
+    \item Crie um índice composto sobre os atributos \texttt{id\_cliente} e \texttt{status} da tabela \texttt{projeto}.
+
+    \item Utilize \texttt{EXPLAIN ANALYZE} para comparar 
+          uma consulta antes e depois da criação de um 
+          índice sobre \texttt{data\_inicio} da tabela 
+          \texttt{projeto}.
+\end{enumerate}
+
+\end{document}

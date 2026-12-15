@@ -122,10 +122,14 @@ function Estruturas.arvores()
         nome = "Árvore AVL"
 
     elseif op == 3 then
-        print("[INOP]")
+        local Bicolor = require("modules.arvores.Bicolor")  
+        estrutura = Bicolor.new()
+        nome = "Árvore Bicolor"
 
     elseif op == 4 then
-        print("[INOP]")
+        local Arvore234 = require("modules.arvores.Arvore234")  
+        estrutura = Arvore234.new()
+        nome = "Árvore 234"
 
     elseif op == 5 then
         local Trie = require("modules.arvores.Trie")

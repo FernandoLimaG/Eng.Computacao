@@ -16,9 +16,10 @@ Tem como propósito consolidar os conhecimentos adquiridos, acompanhar a evoluç
 
 ## Tecnologias
 - C/C++
+- Lua
 - Java
 - Assembly
-- LaTeX
+- LaTeX (produção de documentação técnica e acadêmica)
 
 ## Ambiente de Desenvolvimento
 - Neovim via Terminal

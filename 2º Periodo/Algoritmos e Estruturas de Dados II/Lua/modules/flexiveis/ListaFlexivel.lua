@@ -94,24 +94,19 @@ end
 
 function ListaFlexivel:removerFim()
     if isEmpty(self) then
-        error("List Underflow",0)
+        error("List Underflow", 0)
     end
 
     local out = self.ultimo.elemento
     local tmp = self.primeiro
-    
-    while tmp ~= nil and tmp.prox ~= self.ultimo do
+
+    while tmp.prox ~= self.ultimo do
         tmp = tmp.prox
     end
 
     self.ultimo = tmp
-    self.ultimo.prox = tmp.prox
-    tmp.prox = nil
-    self.n = self.n-1
-    
-    if isEmpty(self) then
-        self.ultimo = self.primeiro
-    end
+    self.ultimo.prox = nil
+    self.n = self.n - 1
 
     return out
 end

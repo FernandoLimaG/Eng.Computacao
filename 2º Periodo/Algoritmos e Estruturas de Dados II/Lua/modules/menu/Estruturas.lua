@@ -89,6 +89,12 @@ function Estruturas.flexiveis()
         nome = "Lista Flexível"
         tipo = "lista"
 
+    elseif op == 4 then
+        local ListaDupla = require("modules.flexiveis.ListaDupla") 
+        estrutura = ListaDupla.new()
+        nome = "Lista Duplamente Encadeada"
+        tipo = "lista"
+
     elseif op ~= 0 then
         print("Opção inválida")
     end
@@ -111,7 +117,9 @@ function Estruturas.arvores()
         nome = "Árvore ABP"
 
     elseif op == 2 then
-        print("[INOP]")
+        local Avl = require("modules.arvores.Avl")  
+        estrutura = Avl.new()
+        nome = "Árvore AVL"
 
     elseif op == 3 then
         print("[INOP]")

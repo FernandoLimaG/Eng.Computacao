@@ -63,7 +63,8 @@ function Seletores.menu_flexiveis()
     return selecionar("Estruturas Flexíveis",{
         "Pilha Flexível",
         "Fila Flexível",
-        "Lista Flexível"
+        "Lista Flexível",
+        "Lista Duplamente Encadeada"
     })
 end
 

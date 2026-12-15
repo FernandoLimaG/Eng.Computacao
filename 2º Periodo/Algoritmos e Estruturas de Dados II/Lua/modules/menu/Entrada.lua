@@ -12,7 +12,9 @@ function Entrada.ler_int(str)
             valor = math.tointeger(tonumber(linha))
 
             if valor == nil then
+                print("\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx") 
                 print("Digite um número inteiro válido.")
+                print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n") 
             end
         end
     until valor ~= nil or linha == nil

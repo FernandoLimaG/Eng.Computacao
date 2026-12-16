@@ -195,4 +195,27 @@ function Estruturas.tabelas()
     end
 end
 
+-- Ordenação
+function Estruturas.ordenacao()
+    local ordem = require("modules.ordenacao.Ordenacao")
+    local tam = Entrada.ler_int("Tamanho do vetor: ")
+
+    if tam ~= nil and tam >= 3 then
+        local vetor = {}
+
+        for i=1,tam do
+            vetor[i] = Entrada.ler_int("Elemento [" .. i .. "]: ")
+
+            if vetor[i] == nil then
+                error("Elemento inválido",0)
+            end
+        end
+
+        print()
+        Execucao.executar(ordem,"Ordenação","ordenacao",vetor)
+    else
+        print("Tamanho inválido")
+    end
+end
+
 return Estruturas

@@ -27,6 +27,9 @@ function Menu.executar()
         elseif op == 4 then
             sucesso,resultado = pcall(Estruturas.tabelas)
 
+        elseif op == 5 then
+            sucesso,resultado = pcall(Estruturas.ordenacao)
+
         else
             sucesso = true
             print("Opção inválida\n")
@@ -36,7 +39,6 @@ function Menu.executar()
             print(resultado)
         end
 
-        --print()
     end
 
     print("FIM DO PROGRAMA")

@@ -21,7 +21,8 @@ function Seletores.menu_principal()
         "Estruturas Lineares",
         "Estruturas Flexíveis",
         "Árvores",
-        "Tabelas Hash"
+        "Tabelas Hash",
+        "Ordenação"
     })
 end
 
@@ -85,6 +86,18 @@ function Seletores.menu_tabelas()
         "Hash com reserva",
         "Hash com rehash",
         "Hash indireta com Lista simples"
+    })
+end
+
+-- Ordenação
+function Seletores.menu_ordenacao()
+    return selecionar("Menu Métodos Ordenação",{
+        "Bubble Sort",
+        "Selection Sort",
+        "Insertion Sort",
+        "Heap Sort",
+        "Merge Sort",
+        "Quick Sort"
     })
 end
 

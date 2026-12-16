@@ -122,8 +122,58 @@ local function executar_geral(estrutura,op,nome,tipo)
     end
 end
 
+local function executar_ordenacao(ordem,op,nome,vetor)
+    local ordenado
+    local metodo
+    local inicio
+    local desempenho
+
+    if op == 1 then
+        metodo = "Bubble Sort"
+        inicio = os.clock()
+        ordenado = ordem.bubblesort(vetor)
+
+    elseif op == 2 then
+        metodo = "Selection Sort"
+        inicio = os.clock()
+        ordenado = ordem.selectionsort(vetor)
+
+    elseif op == 3 then
+        metodo = "Insertion Sort"
+        inicio = os.clock()
+        ordenado = ordem.insertionsort(vetor)
+
+    elseif op == 4 then
+        metodo = "Heap Sort"
+        inicio = os.clock()
+        ordenado = ordem.heapsort(vetor)
+
+    elseif op == 5 then
+        metodo = "Merge Sort"
+        inicio = os.clock()
+        ordenado = ordem.mergesort(vetor)
+
+    elseif op == 6 then
+        metodo = "Quick Sort"
+        inicio = os.clock()
+        ordenado = ordem.quicksort(vetor)
+
+    else
+        print("Opção inválida")
+    end
+
+    if ordenado ~= nil then
+        desempenho = (os.clock() - inicio) * 1000
+
+        print("===== " .. nome .. " =====")
+        print("Vetor original: [ " .. table.concat(vetor,",") .. " ]")
+        print(metodo .. ": [ " .. table.concat(ordenado,",") .. " ]")
+        print(string.format("Desempenho: %.4f ms",desempenho))
+    end
+end
+
 -- Método Público
-function Execucao.executar(estrutura,nome,tipo)
+function Execucao.executar(estrutura,nome,tipo,vetor)
     local op
     local sucesso,resultado
 
@@ -131,6 +181,8 @@ function Execucao.executar(estrutura,nome,tipo)
 
         if tipo == "lista" then
             op = Seletores.menu_listas()
+        elseif tipo == "ordenacao" then
+            op = Seletores.menu_ordenacao()
         else
             op = Seletores.menu_metodos()
         end
@@ -144,6 +196,10 @@ function Execucao.executar(estrutura,nome,tipo)
         if tipo == "lista" then
             sucesso,resultado = pcall(
                 executar_lista,estrutura,op,nome
+            )
+        elseif tipo == "ordenacao" then
+            sucesso,resultado = pcall(
+                executar_ordenacao,estrutura,op,nome,vetor
             )
         else
             sucesso,resultado = pcall(

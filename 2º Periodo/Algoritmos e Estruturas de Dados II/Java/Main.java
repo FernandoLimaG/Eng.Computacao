@@ -1,14 +1,42 @@
-import auxiliar.menu.*;
+import auxiliar.Menu;
 import auxiliar.Auxiliar;
-import estrutura.linear.*;
-import estrutura.flexivel.*;
-import estrutura.ordenacao.*;
-import estrutura.arvores.abp.*;
-import estrutura.arvores.avl.*;
-import estrutura.arvores.trie.*;
-import estrutura.tabela.*;
+
+// -- Estruturas
+//  0. Interface Genérica
+import estrutura.interfaces.Estrutura;
+
+//  1. Lineares
+//      1.1. Pilha
+//      1.2. Fila
+//      1.3. Lista
+//import estrutura.linear.*;
+
+//  2. Flexíveis
+//      2.1. Pilha
+//      2.2. Fila
+//      2.3. Lista
+//import estrutura.flexivel.*;
+
+//  3. Árvores
+//      3.1. Abp
+//      3.2. Avl
+//      3.3. Bicolor
+//      3.4. 2-3-4
+//      3.5. Trie
+import estrutura.arvore.abp.*;
+import estrutura.arvore.avl.*;
+import estrutura.arvore.trie.*;
+import estrutura.arvore.bicolor.*;
+import estrutura.arvore.arvore234.*;
+
+//  4. Tabelas
+//      4.1. Tabela hash c/ Reserva
+//      4.2. Tabela hash c/ Rehash
+//      4.3. Tabela hash indireta c/ Lista simples
+import estrutura.hash.*;
 
 import java.util.Scanner;
+import java.util.function.Function;
 
 public class Main
 {
@@ -16,207 +44,74 @@ public class Main
     {
         Scanner sc = new Scanner (System.in);
 
+        // --Entrada TUI:
         while (true) {
-            int op = Menu.principal(sc);
-            System.out.println();
-            if (op == 0) break;
-            switch (op) {
-                case 1: menuEstruturas(sc); break;
-                case 2: menuOrdenacao(sc); break;
-                default: Auxiliar.opcaoInvalida(); break;
-            }
-        }
-        sc.close();
-        System.out.println("FIM DO PROGRAMA");
-    }
-
-    private static void menuOrdenacao (Scanner sc)
-    {
-        int tipo;
-        int[] vetor;
-
-        System.out.println("Para ordenação usaremos vetores - Escolha: ");
-        do {
-            tipo = Auxiliar.lerInt("1. Criar e Preencher o vetor\n2. Gerar vetor aleatório\n0. Retornar\nEscolha: ",sc);
-        } while (tipo < 0 || tipo > 2);
-
-        if (tipo == 0) return;
-        if (tipo == 1) {
-            System.out.println();
-            vetor = Auxiliar.novoVetor(sc);
-        } else vetor = Auxiliar.novoVetor();
-
-        Ordenador sort = new Ordenador(vetor);
-        System.out.println();
-
-        while (true) {
-            String algoritmo;
-            double tempo = -0.1;
-
-            int op = Menu.ordenacao(sc);
-            System.out.println();
-            if (op == 0) break;
-            try {
-                switch (op) {
-                    case 1:{
-                               long ini = System.nanoTime(); 
-                               vetor = sort.bubble();
-                               long fim = System.nanoTime();
-                               tempo = (fim - ini) / 1_000_000.00;
-                               algoritmo = "Bubble Sort";
-                               break;
-                    }
-                    case 2:{
-                               long ini = System.nanoTime(); 
-                               vetor = sort.selection();
-                               long fim = System.nanoTime();
-                               tempo = (fim - ini) / 1_000_000.00;
-                               algoritmo = "Selection Sort";
-                               break;
-                    }
-                    case 3:{
-                               long ini = System.nanoTime(); 
-                               vetor = sort.insertion();
-                               long fim = System.nanoTime();
-                               tempo = (fim - ini) / 1_000_000.00;
-                               algoritmo = "Insertion Sort";
-                               break;
-                    }
-                    case 4:{
-                               long ini = System.nanoTime();  
-                               vetor = sort.mergesort();
-                               long fim = System.nanoTime();
-                               tempo = (fim - ini) / 1_000_000.00;
-                               algoritmo = "Merge Sort";
-                               break;
-                    }
-                    case 5:{
-                               long ini = System.nanoTime();  
-                               vetor = sort.heapsort();
-                               long fim = System.nanoTime();
-                               tempo = (fim - ini) / 1_000_000.00;
-                               algoritmo = "Heap Sort";
-                               break;
-                    }
-                    case 6:{
-                               long ini = System.nanoTime(); 
-                               vetor = sort.quicksort();
-                               long fim = System.nanoTime();
-                               tempo = (fim - ini) / 1_000_000.00;
-                               algoritmo = "Quick Sort";
-                               break;
-                    }
-                    default:{
-                                algoritmo = null;
-                                Auxiliar.opcaoInvalida();
-                                break;
-                    }
-                }
-
-                if (algoritmo != null) {
-                    System.out.println("===== Ordenação: " + algoritmo + " =====");
-                    System.out.print("Original: ");
-                    Auxiliar.imprimirVetor(sort.getOriginal());
-                    System.out.print("Ordenado: ");
-                    Auxiliar.imprimirVetor(vetor);
-                    System.out.println("Tempo de execução: " + tempo + " ms");
-                }
-                System.out.println();
-            } catch (Exception e) {
-                System.out.println ("Erro: " + e.getMessage());
-                e.printStackTrace();
-            }
-        }
-    }
-
-    private static void menuEstruturas (Scanner sc)
-    {
-        while (true) {
-            int cap = 0;
             int op = Menu.estruturas(sc);
             System.out.println();
+            
+            // --User Exit
             if (op == 0) break;
-            try {
-                switch (op) {
-                    case 1:{
-                               MenuListaLinear lista = new MenuListaLinear(coletarCapacidade(sc));
-                               lista.executar(sc);
-                               break;
+
+            switch (op) {
+                case 3: {
+                    int classe = Menu.arvores(sc);
+                    System.out.println();
+                    switch (classe) {
+                        case 1: {
+                            Estrutura<Integer> obj = new Abp<Integer>();
+                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
+                            break;
+                        }
+                        case 2: {
+                            Estrutura<Integer> obj = new Avl<Integer>();
+                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
+                            break;
+                        }
+                        case 3: {
+                            Estrutura<Integer> obj = new Bicolor<Integer>();
+                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
+                            break;
+                        }
+                        case 4: {
+                            Estrutura<Integer> obj = new Arvore234<Integer>();
+                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
+                            break;
+                        }
+                        case 5: {
+                            Estrutura<String> obj = new Trie();
+                            Menu.executar(obj, s -> s.trim(), sc);
+                            break;
+                        }
+                        default: {
+                            Auxiliar.opcaoInvalida();
+                            break;
+                        }
                     }
-                    case 2:{
-                               MenuPilhaLinear pilha = new MenuPilhaLinear(coletarCapacidade(sc));
-                               pilha.executar(sc);
-                               break;
-                    }
-                    case 3:{
-                               MenuFilaLinear fila = new MenuFilaLinear(coletarCapacidade(sc));
-                               fila.executar(sc);
-                               break;
-                    }
-                    case 4:{
-                               MenuListaFlexivel lista = new MenuListaFlexivel();
-                               lista.executar(sc);
-                               break;
-                    }
-                    case 5:{
-                               MenuPilhaFlexivel pilha = new MenuPilhaFlexivel();
-                               pilha.executar(sc);
-                               break;
-                    }
-                    case 6:{
-                               MenuFilaFlexivel fila = new MenuFilaFlexivel();
-                               fila.executar(sc);
-                               break;
-                    }
-                    case 7:{
-                               MenuAbp abp = new MenuAbp();
-                               abp.executar(sc);
-                               break;
-                    }
-                    case 8:{
-                               MenuAvl avl = new MenuAvl();
-                               avl.executar(sc);
-                               break;
-                    }
-                    case 9:{
-                               MenuTrie trie = new MenuTrie();
-                               trie.executar(sc);
-                               break;
-                    }
-                    case 10:{
-                                int principal = Auxiliar.lerInt("Capacidade principal: ",sc);
-                                int reserva = Auxiliar.lerInt("Capacidade principal: ",sc);
-                                MenuTabela tabela = new MenuTabela(principal,reserva);
-                                tabela.executar(sc);
-                                break;
-                    }
-                    case 11:{
-                                MenuTabela tabela = new MenuTabela(coletarCapacidade(sc));
-                                tabela.executar(sc);
-                                break;
-                    }
-                    case 12:{
-                                MenuTabelaIndireta tabela = new MenuTabelaIndireta(coletarCapacidade(sc));
-                                tabela.executar(sc);
-                                break;
-                    }
-                    default: Auxiliar.opcaoInvalida(); break;
+                    break;
                 }
-                System.out.println();
-            } catch (Exception e) {
-                System.out.println("Erro: " + e.getMessage());
-                e.printStackTrace();
+                case 4:{
+                    int classe = Menu.tabelas(sc);
+                    System.out.println();
+                    switch (classe) {
+                        case 1: {
+                            int principal = Auxiliar.lerInt("Capacidade principal da tabela: ",sc);
+                            int reserva = Auxiliar.lerInt("Capacidade reserva da tabela: ",sc);
+                            Estrutura<String> obj = new Reserva(principal,reserva);
+                            Menu.executar(obj, s -> s.trim(), sc);
+                            break;
+                        }
+                    }
+                    break;
+                }
+                default: {
+                    //Auxiliar.opcaoInvalida();
+                    System.out.println("[INOP]");
+                    break;
+                }
             }
         }
-    }
 
-    private static int coletarCapacidade (Scanner sc)
-    {
-        int cap;
-        do {
-            cap = Auxiliar.lerInt("Capacidade da estrutura [MIN=3;MAX=50]: ",sc);
-            if (cap < 3 || cap > 50) System.out.println("Capacidade inválida, tente novamente\n");
-        } while (cap < 3 || cap > 50);
-        return cap;
+        System.out.println("FIM DO PROGRAMA");
+        sc.close();
     }
 }

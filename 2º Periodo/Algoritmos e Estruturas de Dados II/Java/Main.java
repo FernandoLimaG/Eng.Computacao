@@ -1,7 +1,7 @@
-import auxiliar.Menu;
-import auxiliar.Auxiliar;
-
 // --[[ ===== Pacotes =====]]--
+// -- Auxiliares
+import auxiliar.*;
+
 // -- Estruturas 
 //  0. Interface Genérica
 import estrutura.interfaces.*;

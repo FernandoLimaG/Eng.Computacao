@@ -89,20 +89,40 @@ public class Main
                     break;
                 }
 
-                case 4:{
-                    int classe = Menu.tabelas(sc);
+                // Tabelas Hash
+                case 4: {
+                    int estrutura = Menu.tabelas(sc);
                     System.out.println();
-                    switch (classe) {
-                        case 1: {
-                            int principal = Auxiliar.lerInt("Capacidade principal da tabela: ",sc);
-                            int reserva = Auxiliar.lerInt("Capacidade reserva da tabela: ",sc);
+
+                    switch (estrutura) {
+                        case 1:
+                            int principal = Auxiliar.lerInt("Capacidade principal: ",sc);
+                            int reserva = Auxiliar.lerInt("Capacidade reserva: ",sc);
+                            System.out.println();
+
                             Estrutura<String> obj = new Reserva(principal,reserva);
-                            Menu.executar(obj, s -> s.trim(), sc);
+                            Menu.executar(obj,s -> s,sc);
                             break;
-                        }
+
+                        // -- Case 2 e 3 agrupados: Mesma chamada
+                        case 2:
+                        case 3:
+                            int tam = Auxiliar.lerInt("Capacidade da tabela: ",sc);
+                            System.out.println();
+
+                            escolherTipo(4,estrutura,tam,sc);
+                            break;
+
+                        case 0:
+                            break;
+
+                        default:
+                            Auxiliar.opcaoInvalida();
+                            break;
                     }
                     break;
                 }
+
                 default: {
                     //Auxiliar.opcaoInvalida();
                     System.out.println("[INOP]");
@@ -206,14 +226,27 @@ public class Main
                 }
                 break;
 
+            // Tabelas Hash
+            case 4:
+                switch (estrutura) {
+                    case 2:
+                        obj = new Rehash<>(cap);
+                        break;
+                    case 3:
+                        obj = new Indireta<>(cap);
+                        break;
+                    default:
+                        Auxiliar.opcaoInvalida();
+                        break;
+                }
+                break;
+
             default:
                 Auxiliar.opcaoInvalida();
                 break;
         }
 
-        if (obj instanceof OperacoesLista<T> lista)
-            Menu.executarLista(lista,conversor,sc);
-        else if (obj != null)
-            Menu.executar(obj,conversor,sc);
+        if (obj instanceof OperacoesLista<T> lista) Menu.executarLista(lista,conversor,sc);
+        else if (obj != null) Menu.executar(obj,conversor,sc);
     }
 }

@@ -64,6 +64,27 @@ public class Lista<T extends Comparable<T>> implements OperacoesLista<T>
         return removerPos(n-1);
     }
 
+    //  2.1.1 Remover parametrizado - Aplicação tabela hash
+    public T remover (T elemento) {
+        T out = null;
+        Celula<T> i = primeiro;
+
+        while (i.prox != null && !i.prox.elemento.equals(elemento)) i = i.prox;
+
+        if (i.prox != null) {
+            Celula<T> tmp = i.prox;
+            out = tmp.elemento;
+            i.prox = tmp.prox;
+
+            if (tmp == ultimo) ultimo = i;
+               
+            tmp.prox = null;
+            this.n--;
+        }
+
+        return out;
+    }
+
     //  2.2 Remover Início
     @Override
     public T removerInicio () {
@@ -109,9 +130,15 @@ public class Lista<T extends Comparable<T>> implements OperacoesLista<T>
 
     // 4. Imprimir
     @Override
-    public void imprimir () {
-        System.out.println("===== Lista Flexível =====");
-        System.out.print("Lista: [");
+    public void imprimir () { imprimir(true); }
+
+    public void imprimir (boolean cabecalho) {
+        if (cabecalho) {
+            System.out.println("===== Lista Flexível =====");
+            System.out.print("Lista: ");
+        }
+
+        System.out.print("[");
 
         for (Celula<T> i = primeiro.prox; i != null; i = i.prox)
             System.out.printf("%s%s",i.elemento,(i.prox != null ? ", " : ""));

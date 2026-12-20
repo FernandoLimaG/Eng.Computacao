@@ -124,8 +124,7 @@ public class Main
                 }
 
                 default: {
-                    //Auxiliar.opcaoInvalida();
-                    System.out.println("[INOP]");
+                    Auxiliar.opcaoInvalida();
                     break;
                 }
             }

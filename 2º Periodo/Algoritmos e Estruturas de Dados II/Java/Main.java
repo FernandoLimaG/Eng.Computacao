@@ -1,21 +1,24 @@
 import auxiliar.Menu;
 import auxiliar.Auxiliar;
 
-// -- Estruturas
+// --[[ ===== Pacotes =====]]--
+// -- Estruturas 
 //  0. Interface Genérica
-import estrutura.interfaces.Estrutura;
+import estrutura.interfaces.*;
 
 //  1. Lineares
 //      1.1. Pilha
 //      1.2. Fila
 //      1.3. Lista
-//import estrutura.linear.*;
+//      1.4. Lista Circular
+import estrutura.linear.*;
 
 //  2. Flexíveis
 //      2.1. Pilha
 //      2.2. Fila
 //      2.3. Lista
-//import estrutura.flexivel.*;
+//      2.4. Lista Duplamente Encadeada
+import estrutura.flexivel.*;
 
 //  3. Árvores
 //      3.1. Abp
@@ -35,6 +38,7 @@ import estrutura.arvore.arvore234.*;
 //      4.3. Tabela hash indireta c/ Lista simples
 import estrutura.hash.*;
 
+// --[[ ===== Java Libs =====]]--
 import java.util.Scanner;
 import java.util.function.Function;
 
@@ -53,42 +57,38 @@ public class Main
             if (op == 0) break;
 
             switch (op) {
+                case 1: {
+                    int classe = Menu.lineares(sc);
+                    System.out.println();
+                    int cap = Auxiliar.lerInt("Capacidade máxima da estrutura: ",sc);
+                    System.out.println();
+                    
+                    if (classe >= 1 && classe <= 4) escolherTipo(1,classe,cap,sc);
+                    else if (classe != 0) Auxiliar.opcaoInvalida();
+                    break;
+                }
+
+                case 2: {
+                    int classe = Menu.flexiveis(sc);
+                    System.out.println();
+
+                    if (classe >= 1 && classe <= 4) escolherTipo(2,classe,0,sc);
+                    else if (classe != 0) Auxiliar.opcaoInvalida();
+                    break;
+                }
+
                 case 3: {
                     int classe = Menu.arvores(sc);
                     System.out.println();
-                    switch (classe) {
-                        case 1: {
-                            Estrutura<Integer> obj = new Abp<Integer>();
-                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
-                            break;
-                        }
-                        case 2: {
-                            Estrutura<Integer> obj = new Avl<Integer>();
-                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
-                            break;
-                        }
-                        case 3: {
-                            Estrutura<Integer> obj = new Bicolor<Integer>();
-                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
-                            break;
-                        }
-                        case 4: {
-                            Estrutura<Integer> obj = new Arvore234<Integer>();
-                            Menu.executar(obj, s -> Integer.parseInt(s.trim()), sc);
-                            break;
-                        }
-                        case 5: {
-                            Estrutura<String> obj = new Trie();
-                            Menu.executar(obj, s -> s.trim(), sc);
-                            break;
-                        }
-                        default: {
-                            Auxiliar.opcaoInvalida();
-                            break;
-                        }
-                    }
+
+                    if (classe >= 1 && classe <= 4) escolherTipo(3,classe,0,sc);
+                    else if (classe == 5) {
+                        Estrutura<String> obj = new Trie();
+                        Menu.executar(obj, s -> s.trim(), sc);
+                    } else if (classe != 0) Auxiliar.opcaoInvalida();
                     break;
                 }
+
                 case 4:{
                     int classe = Menu.tabelas(sc);
                     System.out.println();
@@ -113,5 +113,107 @@ public class Main
 
         System.out.println("FIM DO PROGRAMA");
         sc.close();
+    }
+
+    // --[[ ===== Métodos Privados ===== ]]--
+    private static void escolherTipo (int categoria, int estrutura, int cap, Scanner sc)
+    {
+        int op = Auxiliar.lerInt("===== Tipo de Dado =====\n1. Integer\n2. Double\n3. String\nEscolha: ",sc);
+        System.out.println();
+
+        switch (op) {
+            case 1:
+                executar(categoria,estrutura,cap,Integer::parseInt,sc);
+                break;
+            case 2:
+                executar(categoria,estrutura,cap,Double::parseDouble,sc);
+                break;
+            case 3:
+                executar(categoria,estrutura,cap,s -> s,sc);
+                break;
+            default:
+                Auxiliar.opcaoInvalida();
+                break;
+        }
+    }
+
+    private static <T extends Comparable<T>> void executar (int categoria, int estrutura, int cap, Function<String,T> conversor, Scanner sc)
+    {
+        Estrutura<T> obj = null;
+
+        switch (categoria) {
+
+            // Estruturas Lineares
+            case 1:
+                switch (estrutura) {
+                    case 1:
+                        obj = new PilhaLinear<>(cap);
+                        break;
+                    case 2:
+                        obj = new FilaLinear<>(cap);
+                        break;
+                    case 3:
+                        obj = new FilaCircular<>(cap);
+                        break;
+                    case 4:
+                        obj = new ListaLinear<>(cap);
+                        break;
+                    default:
+                        Auxiliar.opcaoInvalida();
+                        break;
+                }
+                break;
+
+            // Estruturas Flexíveis
+            case 2:
+                switch (estrutura) {
+                    case 1:
+                        obj = new Pilha<>();
+                        break;
+                    case 2:
+                        obj = new Fila<>();
+                        break;
+                    case 3:
+                        obj = new Lista<>();
+                        break;
+                    case 4:
+                        obj = new ListaDupla<>();
+                        break;
+                    default:
+                        Auxiliar.opcaoInvalida();
+                        break;
+                }
+                break;
+
+            // Árvores
+            case 3:
+                switch (estrutura) {
+                    case 1:
+                        obj = new Abp<>();
+                        break;
+                    case 2:
+                        obj = new Avl<>();
+                        break;
+                    case 3:
+                        obj = new Bicolor<>();
+                        break;
+                    case 4:
+                        obj = new Arvore234<>();
+                        break;
+                    default:
+                        Auxiliar.opcaoInvalida();
+                        break;
+                }
+                break;
+
+            default:
+                Auxiliar.opcaoInvalida();
+                break;
+        }
+
+        if (obj instanceof OperacoesLista<T> lista)
+            Menu.executarLista(lista,conversor,sc);
+        else if (obj != null)
+            Menu.executar(obj,conversor,sc);
     }
 }

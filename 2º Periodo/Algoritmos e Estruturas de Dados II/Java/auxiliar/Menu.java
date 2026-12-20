@@ -5,6 +5,7 @@ import auxiliar.Auxiliar;
 import estrutura.interfaces.Estrutura;
 
 // Estruturas
+import estrutura.interfaces.OperacoesLista;
 import estrutura.interfaces.RemocaoPorValor;
 import estrutura.interfaces.RemocaoSequencial;
 
@@ -20,6 +21,20 @@ public class Menu
         System.out.println("===== Menu Estruturas =====");
         System.out.print("1. Lineares\n2. Flexíveis\n3. Árvores\n4. Tabelas Hash\n0. Sair\nEscolha: ");
         return Integer.parseInt(sc.nextLine().trim());
+    }
+
+    public static int lineares (Scanner sc )
+    {
+        System.out.println("===== Menu Estruturas: Lineares =====");
+        System.out.print("1. Pilha\n2. Fila\n3. Fila Circular\n4. Lista\n0. Retornar\nEscolha: ");
+        return Integer.parseInt(sc.nextLine());
+    }
+
+    public static int flexiveis (Scanner sc )
+    {
+        System.out.println("===== Menu Estruturas: Flexíveis =====");
+        System.out.print("1. Pilha\n2. Fila\n3. Lista\n4. Lista Dupla\n0. Retornar\nEscolha: ");
+        return Integer.parseInt(sc.nextLine());
     }
 
     public static int arvores (Scanner sc)
@@ -70,11 +85,68 @@ public class Menu
         }
     }
 
+    public static <T> void executarLista (OperacoesLista<T> lista, Function<String, T> conversor, Scanner sc)
+    {
+        while (true) {
+            int op = metodosLista(sc);
+            System.out.println();
+
+            if (op == 0) break;
+
+            try {
+                switch (op) {
+                    case 1:
+                        lista.inserirInicio(lerValor("Elemento para inserir: ",conversor,sc));
+                        break;
+                    case 2:
+                        lista.inserir(lerValor("Elemento para inserir: ",conversor,sc));
+                        break;
+                    case 3:
+                        T elemento = lerValor("Elemento para inserir: ",conversor,sc);
+                        int pos = Auxiliar.lerInt("Posição para inserir: ",sc);
+                        lista.inserirPos(elemento,pos);
+                        break;
+                    case 4:
+                        System.out.println("REMOVIDO: " + lista.removerInicio());
+                        break;
+                    case 5:
+                        System.out.println("REMOVIDO: " + lista.remover());
+                        break;
+                    case 6:
+                        System.out.println("REMOVIDO: " + lista.removerPos(Auxiliar.lerInt("Posição para remover: ",sc)));
+                        break;
+                    case 7:
+                        if (lista.pesquisar(lerValor("Elemento para pesquisar: ",conversor,sc))) {
+                            System.out.println("Elemento encontrado na estrutura");
+                        } else { System.out.println("Elemento não encontrado na estrutura"); }
+                        break;
+                    case 8:
+                        lista.imprimir();
+                        break;
+                    default:
+                        Auxiliar.opcaoInvalida();
+                        break;
+                }
+            } catch (Exception e) { System.out.println("Erro: " + e.getMessage()); }
+
+            System.out.println();
+        }
+    }
+
     // --[[ ===== Métodos Privados ===== ]]--
     private static int metodos (Scanner sc)
     {
         System.out.println("===== Métodos =====");
         return Auxiliar.lerInt("1. Inserir\n2. Remover\n3. Pesquisar\n4. Imprimir\n0. Retornar\nEscolha: ",sc);
+    }
+
+    private static int metodosLista (Scanner sc)
+    {
+        System.out.println("===== Métodos Lista =====");
+        System.out.println("1. Inserir Início\n2. Inserir Fim\n3. Inserir Posição");
+        System.out.println("4. Remover Início\n5. Remover Fim\n6. Remover Posição");
+        System.out.print("7. Pesquisar\n8. Imprimir\n0. Retornar\nEscolha: ");
+        return Integer.parseInt(sc.nextLine());
     }
 
     private static <T> void remover (Estrutura<T> estrutura, Function<String, T> conversor, Scanner sc)

@@ -2,6 +2,8 @@ package estrutura.linear;
 
 import estrutura.interfaces.RemocaoSequencial;
 
+import java.util.Arrays;
+
 public class FilaCircular<T extends Comparable<T>> implements RemocaoSequencial<T>
 {
     private T[] fila;
@@ -63,5 +65,12 @@ public class FilaCircular<T extends Comparable<T>> implements RemocaoSequencial<
         System.out.print("Fila: [");
         for (int i = 0; i < n; i++) System.out.printf("%s%s",fila[i],(i < n-1 ? ", " : ""));
         System.out.println("]");
+    }
+
+    // 5. Retorna Cópia dos dados internos 
+    //  - Mantém segurança para dados não serem passíveis de modificação externa.
+    @Override
+    public T[] getDados () {
+        return Arrays.copyOf(fila,n);
     }
 }

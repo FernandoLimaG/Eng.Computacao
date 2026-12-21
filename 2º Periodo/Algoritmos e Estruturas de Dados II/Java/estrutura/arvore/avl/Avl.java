@@ -4,9 +4,13 @@ import estrutura.interfaces.RemocaoPorValor;
 
 public class Avl<T extends Comparable<T>> implements RemocaoPorValor<T>
 {
+    private int n;
     private No<T> raiz;
 
-    public Avl () { this.raiz = null; }
+    public Avl () {
+        this.n = 0;
+        this.raiz = null;
+    }
 
     // --[[ ===== Métodos Privados ===== ]]--
     // Métodos Auxiliares
@@ -169,21 +173,30 @@ public class Avl<T extends Comparable<T>> implements RemocaoPorValor<T>
         }
     }
 
+    private int getDados (No<T> no, T[] dados, int i) {
+        if (no != null) {
+            dados[i++] = no.elemento;
+            i = getDados(no.esq,dados,i);
+            i = getDados(no.dir,dados,i);
+        }
+        return i;
+    }
+
     // --[[ ===== Métodos Públicos ===== ]]--
     @Override
     public void inserir (T elemento) {
-        if (elemento == null)
-            throw new RuntimeException("Elemento inválido");
+        if (elemento == null) throw new RuntimeException("Elemento inválido");
 
         this.raiz = inserir(elemento,raiz);
+        this.n++;
     }
 
     @Override
     public T remover (T elemento) {
-        if (elemento == null)
-            throw new RuntimeException("Elemento inválido");
+        if (elemento == null) throw new RuntimeException("Elemento inválido");
 
         this.raiz = remover(elemento,raiz);
+        this.n--;
 
         return elemento;
     }
@@ -210,5 +223,11 @@ public class Avl<T extends Comparable<T>> implements RemocaoPorValor<T>
         System.out.println("]");
     }
 
-    public String nome () { return "AVL"; }
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        T[] dados = (T[]) new Comparable<?>[n];
+        getDados(raiz,dados,0);
+        return dados;
+    }
 }

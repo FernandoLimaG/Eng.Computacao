@@ -105,4 +105,16 @@ public class Reserva implements RemocaoPorValor<String>
             System.out.println("================================");
         }
     }
+
+    @Override
+    public String[] getDados () {
+        int j = 0;
+        String[] dados = new String[n];
+
+        for (int i = 0; i < tabela.length; i++) {
+            if (tabela[i] != null) dados[j++] = tabela[i];
+        }
+
+        return dados;
+    }
 }

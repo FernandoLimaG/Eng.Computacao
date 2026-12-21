@@ -4,9 +4,13 @@ import estrutura.interfaces.RemocaoPorValor;
 
 public class Arvore234<T extends Comparable<T>> implements RemocaoPorValor<T>
 {
+    private int n;
     private No<T> raiz;
 
-    public Arvore234 () { this.raiz = null; }
+    public Arvore234 () {
+        this.n = 0;
+        this.raiz = null;
+    }
 
     // --[[ ===== Métodos Privados ===== ]]--
     // Métodos Auxiliares
@@ -280,6 +284,19 @@ public class Arvore234<T extends Comparable<T>> implements RemocaoPorValor<T>
         }
     }
 
+    //  8 getDados() pré-Ordem
+    private int getDados (No<T> no, T[] dados, int i) {
+        if (no != null) {
+            for (int j = 0; j < no.n; j++)
+                dados[i++] = no.elementos[j];
+
+            for (int j = 0; j <= no.n; j++)
+                i = getDados(no.filhos[j],dados,i);
+        }
+
+        return i;
+    }
+
     // --[[ ===== Métodos Públicos ===== ]]--
     @Override
     public void inserir (T elemento) {
@@ -302,6 +319,7 @@ public class Arvore234<T extends Comparable<T>> implements RemocaoPorValor<T>
         }
 
         inserir(elemento,raiz);
+        this.n++;
     }
 
     @Override
@@ -318,6 +336,8 @@ public class Arvore234<T extends Comparable<T>> implements RemocaoPorValor<T>
             if (raiz.folha) raiz = null;
             else raiz = raiz.filhos[0];
         }
+
+        this.n--;
 
         return elemento;
     }
@@ -342,5 +362,15 @@ public class Arvore234<T extends Comparable<T>> implements RemocaoPorValor<T>
         System.out.print("Pós Ordem: [ ");
         posOrdem(raiz);
         System.out.println("]");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        T[] dados = (T[]) new Comparable<?>[n];
+
+        getDados(raiz,dados,0);
+
+        return dados;
     }
 }

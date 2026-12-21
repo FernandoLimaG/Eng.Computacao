@@ -4,10 +4,12 @@ import estrutura.interfaces.RemocaoSequencial;
 
 public class Pilha<T extends Comparable<T>> implements RemocaoSequencial<T>
 {
+    private int n;
     private Celula<T> primeiro;
     private Celula<T> ultimo;
 
     public Pilha () {
+        this.n = 0;
         this.primeiro = new Celula<>();
         this.ultimo = this.primeiro;
     }
@@ -29,6 +31,7 @@ public class Pilha<T extends Comparable<T>> implements RemocaoSequencial<T>
 
         ultimo.prox = new Celula<>(elemento);
         ultimo = ultimo.prox;
+        n++;
     }
 
     @Override
@@ -44,6 +47,7 @@ public class Pilha<T extends Comparable<T>> implements RemocaoSequencial<T>
 
         ultimo = i;
         ultimo.prox = null;
+        n--;
 
         return elemento;
     }
@@ -65,5 +69,16 @@ public class Pilha<T extends Comparable<T>> implements RemocaoSequencial<T>
         System.out.print("Pilha: [");
         imprimir(primeiro.prox);
         System.out.println("]");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        int j = 0;
+        T[] dados = (T[]) new Comparable<?>[n];
+
+        for (Celula<T> i = primeiro.prox; i != null; i = i.prox) dados[j++] = i.elemento;
+
+        return dados;
     }
 }

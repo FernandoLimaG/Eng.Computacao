@@ -56,77 +56,82 @@ public class Main
             // --User Exit
             if (op == 0) break;
 
-            switch (op) {
-                case 1: {
-                    int classe = Menu.lineares(sc);
-                    System.out.println();
-                    int cap = Auxiliar.lerInt("Capacidade máxima da estrutura: ",sc);
-                    System.out.println();
-                    
-                    if (classe >= 1 && classe <= 4) escolherTipo(1,classe,cap,sc);
-                    else if (classe != 0) Auxiliar.opcaoInvalida();
-                    break;
-                }
-
-                case 2: {
-                    int classe = Menu.flexiveis(sc);
-                    System.out.println();
-
-                    if (classe >= 1 && classe <= 4) escolherTipo(2,classe,0,sc);
-                    else if (classe != 0) Auxiliar.opcaoInvalida();
-                    break;
-                }
-
-                case 3: {
-                    int classe = Menu.arvores(sc);
-                    System.out.println();
-
-                    if (classe >= 1 && classe <= 4) escolherTipo(3,classe,0,sc);
-                    else if (classe == 5) {
-                        Estrutura<String> obj = new Trie();
-                        Menu.executar(obj, s -> s.trim(), sc);
-                    } else if (classe != 0) Auxiliar.opcaoInvalida();
-                    break;
-                }
-
-                // Tabelas Hash
-                case 4: {
-                    int estrutura = Menu.tabelas(sc);
-                    System.out.println();
-
-                    switch (estrutura) {
-                        case 1:
-                            int principal = Auxiliar.lerInt("Capacidade principal: ",sc);
-                            int reserva = Auxiliar.lerInt("Capacidade reserva: ",sc);
-                            System.out.println();
-
-                            Estrutura<String> obj = new Reserva(principal,reserva);
-                            Menu.executar(obj,s -> s,sc);
-                            break;
-
-                        // -- Case 2 e 3 agrupados: Mesma chamada
-                        case 2:
-                        case 3:
-                            int tam = Auxiliar.lerInt("Capacidade da tabela: ",sc);
-                            System.out.println();
-
-                            escolherTipo(4,estrutura,tam,sc);
-                            break;
-
-                        case 0:
-                            break;
-
-                        default:
-                            Auxiliar.opcaoInvalida();
-                            break;
+            try {
+                switch (op) {
+                    case 1: {
+                        int classe = Menu.lineares(sc);
+                        System.out.println();
+                        int cap = Auxiliar.lerInt("Capacidade máxima da estrutura: ",sc);
+                        System.out.println();
+                        
+                        if (classe >= 1 && classe <= 4) escolherTipo(1,classe,cap,sc);
+                        else if (classe != 0) Auxiliar.opcaoInvalida();
+                        break;
                     }
-                    break;
-                }
 
-                default: {
-                    Auxiliar.opcaoInvalida();
-                    break;
+                    case 2: {
+                        int classe = Menu.flexiveis(sc);
+                        System.out.println();
+
+                        if (classe >= 1 && classe <= 4) escolherTipo(2,classe,0,sc);
+                        else if (classe != 0) Auxiliar.opcaoInvalida();
+                        break;
+                    }
+
+                    case 3: {
+                        int classe = Menu.arvores(sc);
+                        System.out.println();
+
+                        if (classe >= 1 && classe <= 4) escolherTipo(3,classe,0,sc);
+                        else if (classe == 5) {
+                            Estrutura<String> obj = new Trie();
+                            Menu.executar(obj, s -> s.trim(), sc);
+                        } else if (classe != 0) Auxiliar.opcaoInvalida();
+                        break;
+                    }
+
+                    // Tabelas Hash
+                    case 4: {
+                        int estrutura = Menu.tabelas(sc);
+                        System.out.println();
+
+                        switch (estrutura) {
+                            case 1:
+                                int principal = Auxiliar.lerInt("Capacidade principal: ",sc);
+                                int reserva = Auxiliar.lerInt("Capacidade reserva: ",sc);
+                                System.out.println();
+
+                                Estrutura<String> obj = new Reserva(principal,reserva);
+                                Menu.executar(obj,s -> s,sc);
+                                break;
+
+                            // -- Case 2 e 3 agrupados: Mesma chamada
+                            case 2:
+                            case 3:
+                                int tam = Auxiliar.lerInt("Capacidade da tabela: ",sc);
+                                System.out.println();
+
+                                escolherTipo(4,estrutura,tam,sc);
+                                break;
+
+                            case 0:
+                                break;
+
+                            default:
+                                Auxiliar.opcaoInvalida();
+                                break;
+                        }
+                        break;
+                    }
+
+                    default: {
+                        Auxiliar.opcaoInvalida();
+                        break;
+                    }
                 }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Erro: " + e.getMessage());
+                System.out.println();
             }
         }
 

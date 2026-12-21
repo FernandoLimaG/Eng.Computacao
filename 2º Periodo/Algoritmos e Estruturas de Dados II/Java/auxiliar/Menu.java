@@ -9,7 +9,11 @@ import estrutura.interfaces.OperacoesLista;
 import estrutura.interfaces.RemocaoPorValor;
 import estrutura.interfaces.RemocaoSequencial;
 
+// Ordenação
+import ordenacao.Ordenador;
+
 // Java Libs
+import java.util.Arrays;
 import java.util.Scanner;
 import java.util.function.Function;
 
@@ -51,7 +55,7 @@ public class Menu
         return Integer.parseInt(sc.nextLine().trim());
     }
 
-    public static <T> void executar (Estrutura<T> estrutura, Function<String, T> conversor, Scanner sc)
+    public static <T extends Comparable<T>> void executar (Estrutura<T> estrutura, Function<String, T> conversor, Scanner sc)
     {
         while (true) {
             int op = metodos(sc);
@@ -75,6 +79,9 @@ public class Menu
                     case 4:
                         estrutura.imprimir();
                         break;
+                    case 5:
+                        executarOrdenacao(estrutura,sc);
+                        break;
                     default:
                         Auxiliar.opcaoInvalida();
                         break;
@@ -83,9 +90,11 @@ public class Menu
 
             System.out.println();
         }
+
+        System.out.println("FIM: " + estrutura.getClass().getSimpleName() + "\n");
     }
 
-    public static <T> void executarLista (OperacoesLista<T> lista, Function<String, T> conversor, Scanner sc)
+    public static <T extends Comparable<T>> void executarLista (OperacoesLista<T> lista, Function<String, T> conversor, Scanner sc)
     {
         while (true) {
             int op = metodosLista(sc);
@@ -123,6 +132,9 @@ public class Menu
                     case 8:
                         lista.imprimir();
                         break;
+                    case 9:
+                        executarOrdenacao(lista,sc);
+                        break;
                     default:
                         Auxiliar.opcaoInvalida();
                         break;
@@ -131,13 +143,15 @@ public class Menu
 
             System.out.println();
         }
+
+        System.out.println("FIM: " + lista.getClass().getSimpleName() + "\n");
     }
 
     // --[[ ===== Métodos Privados ===== ]]--
     private static int metodos (Scanner sc)
     {
         System.out.println("===== Métodos =====");
-        return Auxiliar.lerInt("1. Inserir\n2. Remover\n3. Pesquisar\n4. Imprimir\n0. Retornar\nEscolha: ",sc);
+        return Auxiliar.lerInt("1. Inserir\n2. Remover\n3. Pesquisar\n4. Imprimir\n5. Ordenar\n0. Retornar\nEscolha: ",sc);
     }
 
     private static int metodosLista (Scanner sc)
@@ -145,8 +159,14 @@ public class Menu
         System.out.println("===== Métodos Lista =====");
         System.out.println("1. Inserir Início\n2. Inserir Fim\n3. Inserir Posição");
         System.out.println("4. Remover Início\n5. Remover Fim\n6. Remover Posição");
-        System.out.print("7. Pesquisar\n8. Imprimir\n0. Retornar\nEscolha: ");
+        System.out.println("7. Pesquisar\n8. Imprimir\n9. Ordenar\n0. Retornar");
+        System.out.print("Escolha: ");
         return Integer.parseInt(sc.nextLine());
+    }
+
+    private static int metodosOrdenacao (Scanner sc) {
+        System.out.println("===== Métodos de Ordenação =====");
+        return Auxiliar.lerInt("1. Bubble Sort\n2. Selection Sort\n3. Insertion Sort\n4. Merge Sort\n5. Heap Sort\n6. Quick Sort\n0. Retornar\nEscolha: ",sc);
     }
 
     private static <T> void remover (Estrutura<T> estrutura, Function<String, T> conversor, Scanner sc)
@@ -160,6 +180,62 @@ public class Menu
         } else throw new UnsupportedOperationException("Remoção não suportada pela estrutura");
 
         if (out != null) System.out.println("REMOVIDO: " + out);
+    }
+
+    private static <T extends Comparable<T>> void executarOrdenacao (Estrutura<T> estrutura, Scanner sc)
+    {
+        while (true) {
+            int op = metodosOrdenacao(sc);
+            System.out.println();
+
+            if (op == 0) break;
+
+            try {
+                T[] ordenado;
+                String metodo;
+
+                switch (op) {
+                    case 1:
+                        metodo = "Bubble Sort";
+                        ordenado = Ordenador.bubbleSort(estrutura);
+                        break;
+                    case 2:
+                        metodo = "Selection Sort";
+                        ordenado = Ordenador.selectionSort(estrutura);
+                        break;
+                    case 3:
+                        metodo = "Insertion Sort";
+                        ordenado = Ordenador.insertionSort(estrutura);
+                        break;
+                    case 4:
+                        metodo = "Merge Sort";
+                        ordenado = Ordenador.mergeSort(estrutura);
+                        break;
+                    case 5:
+                        metodo = "Heap Sort";
+                        ordenado = Ordenador.heapSort(estrutura);
+                        break;
+                    case 6:
+                        metodo = "Quick Sort";
+                        ordenado = Ordenador.quickSort(estrutura);
+                        break;
+                    default:
+                        Auxiliar.opcaoInvalida();
+                        continue;
+                }
+
+                System.out.println("===== Ordenação =====");
+                System.out.println("Vetor original: " + Arrays.toString(estrutura.getDados()));
+                System.out.println(metodo + ": " + Arrays.toString(ordenado));
+
+            } catch (Exception e) {
+                System.out.println("Erro: " + e.getMessage());
+            }
+
+            System.out.println();
+        }
+
+        System.out.println("FIM: Ordenação");
     }
 
     private static <T> T lerValor (String s, Function<String, T> conversor, Scanner sc)

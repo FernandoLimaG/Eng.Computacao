@@ -4,9 +4,11 @@ import estrutura.interfaces.RemocaoPorValor;
 
 public class Trie implements RemocaoPorValor<String>
 {
+    private int n;
     private No raiz;
 
     public Trie () {
+        this.n = 0;
         this.raiz = new No();
     }
 
@@ -14,19 +16,21 @@ public class Trie implements RemocaoPorValor<String>
     // 1. Inserir
     @Override
     public void inserir (String elemento) {
-        if (elemento == null || elemento.isEmpty())
-            throw new RuntimeException("Elemento inválido");
+        if (elemento == null || elemento.isEmpty()) throw new RuntimeException("Elemento inválido");
 
         inserir(elemento,0,this.raiz);
+        this.n++;
     }
 
     // 2. Remover
     @Override
     public String remover (String elemento) {
-        if (elemento == null || elemento.isEmpty())
-            throw new RuntimeException("Elemento inválido");
+        if (elemento == null || elemento.isEmpty()) throw new RuntimeException("Elemento inválido");
 
-        return remover(elemento,0,this.raiz);
+        String out = remover(elemento,0,this.raiz);
+        this.n--;
+
+        return out;
     }
 
     // 3. Pesquisar
@@ -45,6 +49,16 @@ public class Trie implements RemocaoPorValor<String>
     public void imprimir () {
         System.out.println("===== Árvore TRIE =====");
         imprimir("",this.raiz);
+    }
+
+    // 5. getDados()
+    @Override
+    public String[] getDados () {
+        String[] dados = new String[n];
+
+        getDados("",raiz,dados,0);
+
+        return dados;
     }
 
     // --[[ ===== Métodos Privados ===== ]]--
@@ -111,5 +125,19 @@ public class Trie implements RemocaoPorValor<String>
             if (filho != null)
                 imprimir(s+filho.getElemento(),filho);
         }
+    }
+
+    private int getDados (String s, No no, String[] dados, int i) {
+        if (no.getFolha())
+            dados[i++] = s;
+
+        for (int j = 0; j < no.getHash(); j++) {
+            No filho = no.getFilho((char) j);
+
+            if (filho != null)
+                i = getDados(s+filho.getElemento(),filho,dados,i);
+        }
+
+        return i;
     }
 }

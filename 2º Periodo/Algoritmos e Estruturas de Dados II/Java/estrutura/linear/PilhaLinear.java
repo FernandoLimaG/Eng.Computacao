@@ -2,6 +2,8 @@ package estrutura.linear;
 
 import estrutura.interfaces.RemocaoSequencial;
 
+import java.util.Arrays;
+
 public class PilhaLinear<T extends Comparable <T>> implements RemocaoSequencial<T>
 {
     private T[] pilha;
@@ -51,5 +53,10 @@ public class PilhaLinear<T extends Comparable <T>> implements RemocaoSequencial<
         System.out.print("Pilha: [");
         for (int i = n-1; i >= 0; i--) System.out.printf("%s%s",pilha[i],(i > 0 ? ", " : ""));
         System.out.println("]");
+    }
+
+    @Override
+    public T[] getDados () {
+        return Arrays.copyOf(pilha,n);
     }
 }

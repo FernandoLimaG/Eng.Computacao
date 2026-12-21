@@ -5,18 +5,19 @@ import estrutura.interfaces.RemocaoPorValor;
 
 public class Indireta<T extends Comparable<T>> implements RemocaoPorValor<T>
 {
-    private Lista<T>[] tabela;
+    private int n;
     private int tam;
+    private Lista<T>[] tabela;
 
     @SuppressWarnings("unchecked")
     public Indireta (int tam) {
         if (tam < 3) throw new IllegalArgumentException("Erro de instância: Capacidade inválida");
 
+        this.n = 0;
         this.tam = tam;
         this.tabela = (Lista<T>[]) new Lista<?>[tam];
 
-        for (int i = 0; i < tam; i++)
-            this.tabela[i] = new Lista<>();
+        for (int i = 0; i < tam; i++) this.tabela[i] = new Lista<>();
     }
 
     // --[[ ===== Métodos Privados ===== ]]--
@@ -42,6 +43,7 @@ public class Indireta<T extends Comparable<T>> implements RemocaoPorValor<T>
         int pos = hash(elemento);
 
         tabela[pos].inserir(elemento);
+        this.n++;
     }
 
     @Override
@@ -49,8 +51,11 @@ public class Indireta<T extends Comparable<T>> implements RemocaoPorValor<T>
         if (!validar(elemento)) throw new IllegalArgumentException("Parâmetro de remoção inválido");
 
         int pos = hash(elemento);
+        T out = tabela[pos].remover(elemento);
 
-        return tabela[pos].remover(elemento);
+        if (out != null) this.n--;
+
+        return out;
     }
 
     @Override
@@ -75,5 +80,20 @@ public class Indireta<T extends Comparable<T>> implements RemocaoPorValor<T>
         }
 
         System.out.println("================================");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        int k = 0;
+        T[] dados = (T[]) new Comparable<?>[n];
+
+        for (int i = 0; i < tam; i++) {
+            T[] lista = tabela[i].getDados();
+
+            for (int j = 0; j < lista.length; j++) dados[k++] = lista[j];
+        }
+
+        return dados;
     }
 }

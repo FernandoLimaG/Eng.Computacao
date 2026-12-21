@@ -2,17 +2,19 @@ package estrutura.hash;
 
 import estrutura.interfaces.RemocaoPorValor;
 
-public class Rehash<T> implements RemocaoPorValor<T>
+public class Rehash<T extends Comparable<T>> implements RemocaoPorValor<T>
 {
-    private T[] tabela;
+    private int n;
     private int tam;
+    private T[] tabela;
 
     @SuppressWarnings("unchecked")
     public Rehash (int tam) {
         if (tam < 3) throw new IllegalArgumentException("Erro de instância: Capacidade inválida");
 
+        this.n = 0;
         this.tam = tam;
-        this.tabela = (T[]) new Object[tam];
+        this.tabela = (T[]) new Comparable<?>[tam];
     }
 
     // --[[ ===== Métodos Privados ===== ]]--
@@ -47,15 +49,22 @@ public class Rehash<T> implements RemocaoPorValor<T>
     public void inserir (T elemento) {
         if (!validar(elemento)) throw new IllegalArgumentException("Parâmetro de inserção inválido");
 
+        boolean add = false;
         int pos = hash(elemento);
 
-        if (isPosLivre(pos)) tabela[pos] = elemento;
-        else {
+        if (isPosLivre(pos)) {
+            tabela[pos] = elemento;
+            add = true;
+        } else {
             pos = rehash(elemento);
 
-            if (isPosLivre(pos)) tabela[pos] = elemento;
-            else throw new RuntimeException("Colisão: Hash e Rehash ocupados");
+            if (isPosLivre(pos)) {
+                tabela[pos] = elemento;
+                add = true;
+            } else throw new RuntimeException("Colisão: Hash e Rehash ocupados");
         }
+
+        if (add) this.n++;
     }
 
     @Override
@@ -77,6 +86,8 @@ public class Rehash<T> implements RemocaoPorValor<T>
                 tabela[pos] = null;
             }
         }
+
+        if (out != null) this.n--;
 
         return out;
     }
@@ -118,5 +129,18 @@ public class Rehash<T> implements RemocaoPorValor<T>
         }
 
         System.out.println("================================");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        int j = 0;
+        T[] dados = (T[]) new Comparable<?>[n];
+
+        for (int i = 0; i < tam; i++) {
+            if (tabela[i] != null) dados[j++] = tabela[i];
+        }
+
+        return dados;
     }
 }

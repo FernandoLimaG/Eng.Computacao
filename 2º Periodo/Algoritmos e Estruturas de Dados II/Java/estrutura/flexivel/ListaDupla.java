@@ -4,14 +4,14 @@ import estrutura.interfaces.OperacoesLista;
 
 public class ListaDupla<T extends Comparable<T>> implements OperacoesLista<T>
 {
+    private int n;
     private CelulaDupla<T> primeiro;
     private CelulaDupla<T> ultimo;
-    private int n;
 
     public ListaDupla () {
+        this.n = 0;
         this.primeiro = new CelulaDupla<>();
         this.ultimo = this.primeiro;
-        this.n = 0;
     }
 
     // --[[ ===== Métodos Privados ===== ]]--
@@ -139,5 +139,16 @@ public class ListaDupla<T extends Comparable<T>> implements OperacoesLista<T>
             System.out.printf("%s%s",i.elemento,(i.prox != null ? ", " : ""));
 
         System.out.println("]");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        T[] dados = (T[]) new Comparable<?>[n];
+
+        int j = 0;
+        for (CelulaDupla<T> i = primeiro.prox; i != null; i = i.prox) dados[j++] = i.elemento;
+
+        return dados;
     }
 }

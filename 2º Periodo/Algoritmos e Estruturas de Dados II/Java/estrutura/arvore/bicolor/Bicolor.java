@@ -5,11 +5,15 @@ import estrutura.interfaces.RemocaoPorValor;
 // Implementação Rubro-Negra: Left-Leaning Red-Black Tree (LLRB)
 public class Bicolor<T extends Comparable<T>> implements RemocaoPorValor<T>
 {
+    private int n;
     private No<T> raiz;
     private static final boolean VERMELHO = true;
     private static final boolean PRETO = false;
 
-    public Bicolor () { this.raiz = null; }
+    public Bicolor () { 
+        this.n = 0;
+        this.raiz = null;
+    }
 
     // --[[ ===== Métodos Privados ===== ]]--
     // Métodos Auxiliares
@@ -213,31 +217,39 @@ public class Bicolor<T extends Comparable<T>> implements RemocaoPorValor<T>
         }
     }
 
+    //  8 GetDados() pré-ordem
+    private int getDados (No<T> no, T[] dados, int i) {
+        if (no != null) {
+            dados[i++] = no.elemento;
+            i = getDados(no.esq,dados,i);
+            i = getDados(no.dir,dados,i);
+        }
+        return i;
+    }
+
     // --[[ ===== Métodos Públicos ===== ]]--
     @Override
     public void inserir (T elemento) {
-        if (elemento == null)
-            throw new RuntimeException("Elemento inválido");
+        if (elemento == null) throw new RuntimeException("Elemento inválido");
 
         this.raiz = inserir(elemento,raiz);
         this.raiz.cor = PRETO;
+        this.n++;
     }
 
     @Override
     public T remover (T elemento) {
-        if (elemento == null)
-            throw new RuntimeException("Elemento inválido");
+        if (elemento == null) throw new RuntimeException("Elemento inválido");
 
-        if (!pesquisar(elemento))
-            throw new RuntimeException("Elemento não encontrado na estrutura");
+        if (!pesquisar(elemento)) throw new RuntimeException("Elemento não encontrado na estrutura");
 
-        if (!vermelho(raiz.esq) && !vermelho(raiz.dir))
-            raiz.cor = VERMELHO;
+        if (!vermelho(raiz.esq) && !vermelho(raiz.dir)) raiz.cor = VERMELHO;
 
         this.raiz = remover(elemento,raiz);
 
-        if (raiz != null)
-            raiz.cor = PRETO;
+        if (raiz != null) raiz.cor = PRETO;
+
+        this.n--;
 
         return elemento;
     }
@@ -264,5 +276,11 @@ public class Bicolor<T extends Comparable<T>> implements RemocaoPorValor<T>
         System.out.println("]");
     }
 
-    public String nome () { return "Bicolor"; }
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        T[] dados = (T[]) new Comparable<?>[n];
+        getDados(raiz,dados,0);
+        return dados;
+    }
 }

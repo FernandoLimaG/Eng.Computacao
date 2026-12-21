@@ -7,6 +7,7 @@ import java.util.Scanner;
 
 public class Abp<T extends Comparable<T>> implements RemocaoPorValor<T>
 {
+    private int n;
     private No<T> raiz;
 
     public Abp () { this.raiz = null; }
@@ -86,14 +87,27 @@ public class Abp<T extends Comparable<T>> implements RemocaoPorValor<T>
             System.out.print(no.elemento + " ");
         }
     }
+
+    private int getDados (No<T> no, T[] dados, int i) {
+        if (no != null) {
+            dados[i++] = no.elemento;
+            i = getDados(no.esq,dados,i);
+            i = getDados(no.dir,dados,i);
+        }
+        return i;
+    }
     
     // --[[ ===== Métodos Públicos ===== ]]--
     @Override
-    public void inserir (T elemento) { this.raiz = inserir (elemento,raiz); }
+    public void inserir (T elemento) { 
+        this.raiz = inserir (elemento,raiz); 
+        this.n++;
+    }
 
     @Override
     public T remover (T elemento) {
         this.raiz = remover(elemento,this.raiz);
+        this.n--;
         return elemento;
     }
 
@@ -115,5 +129,13 @@ public class Abp<T extends Comparable<T>> implements RemocaoPorValor<T>
             System.out.print("Pós Ordem: [ ");
             posOrdem(raiz);
             System.out.println("]");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public T[] getDados () {
+        T[] dados = (T[]) new Comparable<?>[n];
+        getDados(raiz,dados,0);
+        return dados;
     }
 }

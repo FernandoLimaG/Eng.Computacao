@@ -2,6 +2,8 @@ package estrutura.linear;
 
 import estrutura.interfaces.OperacoesLista;
 
+import java.util.Arrays;
+
 public class ListaLinear<T extends Comparable<T>> implements OperacoesLista<T>
 {
     private T[] lista;
@@ -99,5 +101,12 @@ public class ListaLinear<T extends Comparable<T>> implements OperacoesLista<T>
         System.out.print("Lista: [");
         for (int i = 0; i < n; i++) System.out.printf("%s%s",lista[i],(i < n-1 ? ", " : ""));
         System.out.println("]");
+    }
+
+    // 5. Retorna Cópia dos dados internos 
+    //  - Mantém segurança para dados não serem passíveis de modificação externa.
+    @Override
+    public T[] getDados () {
+        return Arrays.copyOf(lista,n);
     }
 }

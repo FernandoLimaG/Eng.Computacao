@@ -1,5 +1,8 @@
 # Lista de Exercícios — RISC-V Assembly
 
+> [!NOTE]
+> Essa lista foi desenvolvida por IA (ChatGPT 6.2 em raciocínio médio) para estudo da linguagem Assembly com enfoque na arquitetura RISC-V 32 bits.
+
 Arquitetura de Computadores II | 20 questões
 
 Objetivo: desenvolver algoritmos em RISC-V Assembly utilizando operações com números inteiros, entrada e saída de dados, estruturas condicionais, laços de repetição, vetores, procedimentos, pilha (stack) e alocação dinâmica de memória (heap).

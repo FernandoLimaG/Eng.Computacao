@@ -142,7 +142,7 @@ b) Imprima o vetor ordenado.
 
 c) Conte quantas trocas de elementos foram realizadas durante a ordenação.
 
-d) Determine o segundo maior valor distinto do vetor, caso exista.
+d) Determine o segundo maior valor do vetor.
 
 Não utilize procedimentos externos de ordenação.
 
